@@ -1,3 +1,1 @@
-## LICENSE: ##
-
-* https://creativecommons.org/licenses/by-sa/4.0/
+* Source: http://github.com/rzr/webthing-iotjs
