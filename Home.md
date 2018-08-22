@@ -23,8 +23,7 @@ This material is expected to be presented at MozFest 2018:
 
 ## DEMO: ##
 
-To have a overview on the demo, please visit [Demo Concept and Architecture](https://github.com/TizenTeam/webthing-iotjs/wiki/Demo-Concept-and-Architecture).
-
+To have a overview on the demo, please visit [[Concept]] page.
 
 I shared this short video about different webthings working along.
 
