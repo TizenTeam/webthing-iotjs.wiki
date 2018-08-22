@@ -1,10 +1,22 @@
 # WEBAPP #
 
-## EXTRA: WEBTHINGS-WEBAPP: ##
+Mozilla's IoT [[Gateway]] is providing a UI (using SVG widgets),
+it's pretty usable on any modern devices,
+but nothing prevent to create other webapps to control webthings.
 
-For front end developers, can also try this webapp 
-originally designed as Tizen app (wgt)
+
+## WEBTHINGS-WEBAPP: ##
+
+Users can also install and use a standalone webapp (disconnected from the internet),
+check repo's README for up to date info:
+
+* https://github.com/rzr/webthings-webapp
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
+
+
+### TIZEN:MOBILE ###
+
+Originally designed as Tizen app (wgt) using Tizen Advanced UI Framework (TAU)
 
 It was tested on Tizen:5 on TM1,
 WiFi needs to be enabled again, 
@@ -21,6 +33,12 @@ is expecting recent browsers.
 
 * https://bugs.tizen.org/browse/TRE-1963
 
+
+[![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://vimeo.com/273037442#webthing-esp8266-webapp-20180602rzr "webthing-esp8266-webapp-20180602rzr")
+
+
+### PROGRESSIVE WEB APPLICATION: (PWA) ###
+
 Then the application was then "ported" to Android using Progressive Web App (PWA)
 for Samsung Internet browser, just open those links:
 
@@ -36,6 +54,13 @@ Used repository:
 
 
 [![webthing-webapp-pwa-20180629rzr](https://i.vimeocdn.com/video/710493435.jpg)](https://player.vimeo.com/video/277663462 "webthing-webapp-pwa-20180629rzr")
+
+[![screenshot](https://raw.githubusercontent.com/rzr/webthings-webapp/master/docs/screenshot.png)](https://player.vimeo.com/video/285833060#webthings-samsung-internet-20180629rzr "webthings-samsung-internet-20180629rzr")
+
+
+## RESOURCES: ##
+
+* https://s-opensource.org/2018/06/21/webthing-iotjs/
 
 
 ## LICENSE ##

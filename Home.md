@@ -2,6 +2,9 @@
 
 * URL: https://github.com/rzr/webthing-iotjs
 
+[![GitHub forks](https://img.shields.io/github/forks/rzr/webthing-iotjs.svg?style=social&label=Fork&maxAge=2592000)](https://GitHub.com/rzr/webthing-iotjs/network/)
+
+
 ## STATUS: WORK IN PROGRESS ##
 
 This document is still in draft state, but review is always welcome,
@@ -108,7 +111,7 @@ See next chapters for details.
 
 ### USING IOTJS ON GNU/LINUX: ###
 
-Only snapshot version if currently supported,
+Only snapshot version is currently supported,
 if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 
 
@@ -270,7 +273,7 @@ Like previously explained on Edison, you can also try a blinky example on x86:
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
 
-[![webthing-iotjs-20180621rzr](https://i.vimeocdn.com/video/708774087.jpg?mw=960&mh=540)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
+[![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
 
 ### IOTJS ON TIZENRT: ###
