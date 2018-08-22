@@ -33,10 +33,11 @@ I shared this short video about different webthings working along.
 Many technologies were involved:
 
 * mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
+* webthing-node: used on Linux as mastodon thing (see [[Extra]] page)
+* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
 * webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
 * webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
 * mozilla-iot-generic-sensor-adapter: I2C [[Sensors]] on RaspberryPI
-* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
