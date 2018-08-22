@@ -659,3 +659,8 @@ Used repository:
 * https://s-opensource.org/tag/mozilla
 * https://s-opensource.org/category/internet-of-things/
 * https://www.npmjs.com/~rzr
+
+
+## LICENCE ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
