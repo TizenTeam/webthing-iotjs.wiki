@@ -23,7 +23,9 @@ This material is expected to be presented at MozFest 2018:
 
 ## DEMO: ##
 
-Recently I shared this short video about different webthings working along.
+Recently to illustrate "Privacy by Design [[Concept]]",
+
+I shared this short video about different webthings working along.
 
 Many technologies were involved, among them webthing-iotjs (ARTIK's LED at end of video)
 
