@@ -27,7 +27,13 @@ For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
 
 I shared this short video about different webthings working along.
 
-Many technologies were involved, among them webthing-iotjs (ARTIK's LED at end of video)
+Many technologies were involved:
+
+* mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
+* webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
+* webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
+* mozilla-iot-generic-sensor-adapter: I2C [[Sensors]] on RaspberryPI
+* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
@@ -70,11 +76,11 @@ It can run on many devices such as regular Linux system but maybe not your favor
 other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
 you could try to compare to Arduino, but I wouldn't dare.
 
-ARTIK05x are running full featured OS, called Tizen:RT,
+ARTIK05x are running full featured OS, called [[TizenRT]],
 don't confuse with Linux Based Tizen, this one has a different kernel
 and is targeting lower class architecture.
 
-One key feature of Tizen:RT is "native javascript" support, using
+One key feature of [[TizenRT]] is "native javascript" support, using
 JerryScript and IoT.js runtime.
 
 Because IoT.js tries to align the most to nodejs's design and conventions
