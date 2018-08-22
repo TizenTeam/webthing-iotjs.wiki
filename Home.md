@@ -27,6 +27,9 @@ For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
 
 I shared this short video about different webthings working along.
 
+[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
+* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+
 Many technologies were involved:
 
 * mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
@@ -39,10 +42,6 @@ This Web of Thing demo "world first smart orchid ever" is not that new, I am sur
 but I hope those hints will inspire you to create different projects, let it know.
 
 * https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/
-
-[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
-
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
 
 ## DISCLAIMER: ##
@@ -87,8 +86,8 @@ Because IoT.js tries to align the most to nodejs's design and conventions
 I was tempted to try to port the Mozilla's webthing-node SDK to
 IoT.js and it worked !
 
-Note that features were removed, a
-nd the code has been downgraded to earlier ECMA standards,
+Note that features were removed,
+and the code has been downgraded to earlier ECMA standards,
 since the code base was very small that task was done manually
 to avoid generated overhead using transpiliers such as babel.
 
