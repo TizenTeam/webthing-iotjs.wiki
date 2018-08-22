@@ -23,7 +23,8 @@ This material is expected to be presented at MozFest 2018:
 
 ## DEMO: ##
 
-Recently to illustrate "Privacy by Design [[Concept]]",
+To have a overview on the demo, please visit [Demo Concept and Architecture](https://github.com/TizenTeam/webthing-iotjs/wiki/Demo-Concept-and-Architecture).
+
 
 I shared this short video about different webthings working along.
 
