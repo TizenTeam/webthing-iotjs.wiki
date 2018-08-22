@@ -33,7 +33,7 @@ I shared this short video about different webthings working along.
 Many technologies were involved:
 
 * mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
-* webthing-node: used on Linux as mastodon thing (see [[Extra]] page)
+* webthing-node: used on Linux as clap [[Sensor]] thing and mastodon thing (see [[Extra]] page)
 * mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
 * webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
 * webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
