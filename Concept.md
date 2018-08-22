@@ -1,3 +1,5 @@
+# Demo Concept and Architecture #
+
 ## Introduction
 
 Imagine that you are on your way to a rented holiday home you have booked. The weather is changing and you might start wondering about temperature settings in the holiday home. A question might pop up in you mind: “Can I change the holiday home settings to my own preference before reaching there?”
@@ -48,4 +50,8 @@ The demo has created a PWA as “Things” Controller. In PWAs, **you can only r
 All details on demo setups can be access at:
 https://github.com/rzr/webthing-iotjs/blob/master/docs/README.md
 
+
+## LICENSE: ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
 
