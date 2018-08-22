@@ -63,11 +63,26 @@ ie:
 
     make menuconfig demo machine=artik053s tty=/dev/ttyUSB1
 
-More info about thoses devices:
+Note IP from terminal log:
 
+
+Then device can be added from [[Gateway]]'s dashboard:
+
+* Got to settings page of [[Gateway]]
+* Add "Web Thing : Native web thing support" plugin listed on "addon page"
+* Check that adapter is loaded in "adapter page" : ThingURLAdapter thing-url-adapter 
+* Add thing by URL: http://$ip:$port
+
+![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
+
+
+## RESOURCES: ##
+
+* Relate to: [[Extra]], [[Gateway]], [[MCU]], [[Sensors]]
 * https://www.artik.io/
+* https://developer.artik.io/documentation/artik-05x/getting-started/board-ref.html# (Pinout)
 
 
-## LICENSE ##
+## LICENSE: ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
