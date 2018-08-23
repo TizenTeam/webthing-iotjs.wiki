@@ -197,7 +197,7 @@ And message posted to the WWW:
 
 ## RULE ENGINE: ##
 
-All the magic is the "rule engine" that 
+All the magic is [[Gateway]]'s "rule engine" that 
 link the [[Extra]] "Arduino [[Sensor]]"
 to the "Social Actuator" (to post a user message).
 
