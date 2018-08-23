@@ -154,6 +154,8 @@ on a RaspberryPi v3 (same as [[Gateway]] or other host)
 
 * https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
 
+Node was used, it's very similar (note that hardcoded strings are differing):
+
 ```sh
 project='webthing-node'
 url="https://github.com/tizenteam/$project"
@@ -192,7 +194,12 @@ And message posted to the WWW:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
-All the magic is the rule engine to link the [[Extra]] "Arduino [[Sensor]]" to the "Social Actuator" (to post a user message).
+
+## RULE ENGINE: ##
+
+All the magic is the "rule engine" that 
+link the [[Extra]] "Arduino [[Sensor]]"
+to the "Social Actuator" (to post a user message).
 
 So you need to logically "wire" [[Sensor]] to Actuator on the [[Gateway]] dashboard, 
 (I used <20 condition).
@@ -205,3 +212,6 @@ Watch linked video on other I2C sensors this is the same UI:
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
 
+## LICENSE ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
