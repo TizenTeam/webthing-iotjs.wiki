@@ -20,13 +20,13 @@ This guide will focus mostly on using iotjs to build webthings (on Linux or [[Ti
 Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for using IoT.js
 or [[Extra]] parts (to use [[Sensor]], [[WebApp]])
 
+WARNING: Developement branches could break over time.
 
-Instead of freezing "quick and dirty" demo code.
-I preferred to split demo in several smaller independents parts and upstream the most I can
-and then provide support on mainline branches.
+Instead of maintaining "quick and dirty" demo code,
+I decived to split demo in smaller independents parts (which can reused)
+and I am upstreaming the most I can.
 
-Upstreaming can be a slow process,
-so I will be also share some development branches,
-but they are expected to move,
-since I am continuously catching up upstream.
+Then support can be done on mainline branches (or released versions).
 
+Note that, Upstreaming can be a slow process,
+so snapshots links remains until code is 100% upstreamed.
