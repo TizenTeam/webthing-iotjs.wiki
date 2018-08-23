@@ -136,4 +136,4 @@ For more infos creating rules check video (using [[Sensor]] adapter):
 * https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
-[![mozilla-iot-gateway-sensors-20180406rzr.webm](https://i.vimeocdn.com/video/693119286.jpg)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "Video Demo")
+[![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
