@@ -241,10 +241,11 @@ More details at:
 
 #### WEBTHING-IOTJS ON DOCKER: ####
 
-For developer conveinance previous instructions are also verified in a docker container
+For developer conveinance previous instructions are also verified in a docker container:
 
 ```sh
 sudo=sudo # if docker not configured for user
+sudo apt-get install docker # Or adapt
 project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
 branch="sandbox/rzr/iotjs/master"
