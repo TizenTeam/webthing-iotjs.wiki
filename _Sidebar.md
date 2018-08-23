@@ -5,5 +5,5 @@
 * [[Gateway]]: Getting started with Mozilla IoT gateway
 * [[TizenRT]]: webthing-iotjs on ARTIK05x
 * [[Extra]]: Extra hints
-* [[Sensors]]: Physical interactions
+* [[Sensor]]: Physical interactions
 * [[WebApp]]: Alternate browser (Tizen and PWA)
