@@ -7,7 +7,7 @@ There is no doubt that the Web became a platform of choice for online social int
 but it can be also used in IoT context (see [[Concept]]).
 
 To mininmize privacy concerns, the open web prefers
-decentralized technology or services operators.
+decentralized technology or services operators and rely on user controlled [[Gateway]].
 
 W3C published a "Activity Pub" specification, it was then implemented into Mastodon FLOSS
 (also GNUsocial, StatusNet ...).
