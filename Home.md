@@ -154,6 +154,24 @@ sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
 ```
 
+Expected log:
+```
+web_1  | 2018-08-23 09:58:08.088 HTTP server listening on port 8080
+```
+
+Then you can browse the welcome page on unprivileged port 8080 (on loopback or host's IPs):
+
+* URL: http://localhost:8080/
+
+```
+Welcome
+
+Choose a secure web address for your gateway:
+.mozilla-iot.org
+
+Skip 
+```
+
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile
 * https://hub.docker.com/_/debian/
