@@ -1,6 +1,6 @@
 ## STATUS: WORK IN PROGRESS ##
 
-This document is still in draft state, but review is always welcome,
+This document is still in draft state, but reviews are always welcome,
 if you try to replicate it and stuck on missing instructions
 I would appreciate that you file issues
 or even better make pull request (just edit in github) that insert "TODO marks" in following chapters, like:
