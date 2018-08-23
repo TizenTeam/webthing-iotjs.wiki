@@ -104,7 +104,7 @@ To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1
 
 ```sh
 git clone https://github.com/rzr/mastodon-lite
-iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThing hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @TizenHelper'
+iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThings hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @TizenHelper'
 ```
 
 Message also published:
