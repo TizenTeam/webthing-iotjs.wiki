@@ -412,7 +412,8 @@ curl http://localhost:8888 | jq
 ```
 
 
-This time a new example is running, it is implenting Hardware Input/Output (GPIO) of the device itself,
+This time a new example is running,
+it is implenting Hardware Input/Output (GPIO) of the device itself,
 so you can control "on board" LEDs and Buttons of the "connected" ARTIK7 board
 from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
 
