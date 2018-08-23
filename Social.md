@@ -82,11 +82,11 @@ Run it with a message as first argument then it will post a public message to th
 npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case cc: @TizenHelper'
 ```
 
-Message will be then visible to public (and followers notified)
+Message will be then visible to public (and followers notified):
 
 * https://mastodon.social/@tizenhelper/100600584825546990
 
-For more info, related infos on how to use and setup account:
+For more details check explanations on how to use and setup account:
 
 * https://github.com/rzr/mastodon-lite
 
