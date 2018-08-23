@@ -85,7 +85,10 @@ We can skip it for now:
 
     URL: http://gateway.local/connecting
     WiFi setup skipped
-    The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
+    The gateway is now being started.
+    Navigate to gateway.local in your web browser
+     while connected to same network 
+     as the gateway to continue setup.
     (Skip)
 
 After a short delay, the user should be able to reconnect to the entry page:
@@ -195,7 +198,7 @@ While developing I made my own docker file:
 
 * [Dockerfile](https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile#TODO)
 
-Usage is straightfoward, install docker and run from source it will pull a OS layer and install gateway in container.
+Usage is straightforward, install docker and run from source it will pull a OS layer and install gateway in container.
 
 
 ```sh
