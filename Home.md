@@ -5,33 +5,13 @@
 [![GitHub forks](https://img.shields.io/github/forks/rzr/webthing-iotjs.svg?style=social&label=Fork&maxAge=2592000)](https://GitHub.com/rzr/webthing-iotjs/network/)
 
 
-## DEMO: ##
-
-For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
-
-I shared this short video about different webthings working along.
-
-[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
-
-Many technologies were involved:
-
-* mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
-* webthing-node: used on Linux as clap [[Sensor]] thing and mastodon thing (see [[Extra]] page)
-* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
-* webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
-* webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
-* mozilla-iot-generic-sensor-adapter: I2C [[Sensor]] on RaspberryPI
-
-This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
-but I hope those hints will inspire you to create different projects, let it know.
-
-* https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/
-
-
 ## INTRODUCTION: ##
 
-Webthing-iotjs is a fork of webthing-node adapted for IoT.js runtime.
+So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT),
+Mozilla Thing project is providing a [[Gateway]] and various SDK for several languages, including javascript.
+
+Webthing-iotjs is a fork of webthing-node (designed for Node.js)
+that was adapted for IoT.js runtime (powered by JerryScript engine for constrained devices) :
 
 * https://github.com/mozilla-iot/webthing-node
 * http://www.iotjs.net/
@@ -63,6 +43,30 @@ since the code base was very small that task was done manually
 to avoid generated overhead using transpiliers such as babel.
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
+
+
+## DEMO: ##
+
+For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
+
+I shared this short video about different webthings working along.
+
+[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
+* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+
+Many technologies were involved:
+
+* mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
+* webthing-node: used on Linux as clap [[Sensor]] thing and mastodon thing (see [[Extra]] page)
+* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
+* webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
+* webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
+* mozilla-iot-generic-sensor-adapter: I2C [[Sensor]] on RaspberryPI
+
+This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
+but I hope those hints will inspire you to create different projects, let it know.
+
+* https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/
 
 
 ## USAGE: ##
