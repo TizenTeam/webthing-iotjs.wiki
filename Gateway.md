@@ -268,6 +268,22 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up
 ```
 
+Expected log:
+
+```sh
+# web_1  | 2018-08-23 08:49:17.469 HTTP server listening on port 8080
+```
+
+
+* TODO: build a docker image on ARTIK720 (armhf) device:
+
+```sh
+time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
+time $sudo docker-compose up
++ npm install yarn
+Illegal instruction (core dumped)
+```
+
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
 
@@ -310,14 +326,6 @@ the generic sensor adapter ARM binaries should work too:
 
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
-* TODO: build a docker image on device:
-
-```sh
-time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
-time $sudo docker-compose up
-+ npm install yarn
-Illegal instruction (core dumped)
-```
 
 Expected:
 
