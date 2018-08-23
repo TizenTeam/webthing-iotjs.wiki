@@ -1,39 +1,117 @@
-# EXTRA #
+# EXTRA: MCUs #
 
-## EXTRA: ARDUINO AND ESP: ##
+
+## MICRO CONTROLLERS: ##
+
+In IoT domain Micro controllers (MCU) are very popular,
+because of low cost and low consumption.
+
+Arduino boards are very popular in academics or DiY communities,
+then API were ported to other micro controllers than Atmel,
+like espresif ESP8266, ESP32 etc.
+
+Mozilla's is supporting Arduino API trough this SDK project:
+
+* https://github.com/mozilla-iot/webthing-arduino
+
+
+The supported language to program MCU webthings is currently C/C++.
+
+Note that IoT.js is also targeting constrained devices
+(like ARTIK05x on [[TizenRT]] or STM32 on NuttX).
+
+
+## DEMO: ##
+
+"Smart Orchid Demo" showed a light controller and arduino moisture sensor:
+
+A moisture sensor is just plugged on analog pin
+(and +5v GND, the digital pin was not used here,
+but it can be used for other boards without analog like RaspberryPi 
+and use potentiometer as "hardware threshold").
+
+Watch video for more:
+
+[![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "webthing-esp8266-webapp-20180602rzr Demo video")
+
+* https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10
+
+
+## RGB LAMP: ON ESP8266 ##
 
 Developing webthing on Arduino APIs or compatible platforms
 such as Espressif ESP8266 or ESP32
 
 Once your have setup build tool,
-Developing is pretty straight forward, and it has been covered earlier:
+Developing is pretty straight forward, and it has been covered elsewhere:
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
-* https://github.com/mozilla-iot/webthing-arduino
-
-"Smart Orchid Demo" showed a light controller and arduino moisture sensor:
+* https://www.crowdsupply.com/anavi-technology/light-controller/updates/connecting-anavi-light-controller-to-mozilla-iot-gateway
+* http://esp8266.net/
+* http://esp32.net/
 
 The RGB Lamp code is upstreamed at:
 
 * https://github.com/mozilla-iot/webthing-arduino/tree/master/examples/RGBLamp
 
+
+## LEVELSENSOR: ON ARDUINO ##
+
 Since I shared a slightly more advanced example that handle ADC port,
-it was used to monitor the moisture of the ground of a plant.
+it was used to monitor the moisture of the ground of a plant, or any analogic sensor:
 
 * https://github.com/mozilla-iot/webthing-arduino/tree/master/examples/LevelSensor
 
-Hardware side, I used an Arduino mega with Ethernet Shield
-(<a href='https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/41'>same one in this IoTivity 1.2 "arduino switch" demo</a>)
 
-A moisture sensor is just plugged on analog pin (and +5v GND, the digital pin was not used here, but it can be used for other boards without analog like RaspberryPi and use potentiometer as "hardware threshold").
+To rebuild, just use GNU make: 
 
-* TODO: refactor to handle Arduino's WiFi shield too
+```sh
+git clone https://github.com/mozilla-iot/webthing-arduino ; cd webthing-arduino
+make
+```
 
-* TODO: port iotjs to arduino and compare perfs
+for reference a docker file has been upstreamed:
+
+* https://github.com/mozilla-iot/webthing-arduino/blob/master/Dockerfile
+
+```sh
+sudo apt-get install docker.io # Or adapt
+$sudo docker build https://github.com/mozilla-iot/webthing-arduino.git
+# AVR Memory Usage
+# ----------------
+# Device: atmega2560
+# Program:   40136 bytes (15.3% Full)
+# (.text + .data + .bootloader)
+# Data:       1451 bytes (17.7% Full)
+# (.data + .bss + .noinit)
+```
+
+If you prefer you can setup IDE and do the manual configuration.
+
+Note, hardware side, I used an Arduino mega with Ethernet Shield
+
+(
+<a href='https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/41'>
+same one in this IoTivity 1.2 "arduino switch" demo
+</a>
+)
+
+
+## STATUS ##
+
+Related Upstreamed contributions:
+
+* https://github.com/mozilla-iot/webthing-arduino/pull/8
+* https://github.com/mozilla-iot/webthing-arduino/pull/23
+* https://github.com/mozilla-iot/webthing-arduino/pull/24
+* https://github.com/mozilla-iot/webthing-arduino/pull/25
+* https://github.com/mozilla-iot/webthing-arduino/pull/26
 
 For reference code was developed in this repo: (but most of it is upstreamed)
 
 * https://github.com/TizenTeam/webthing-esp8266
 
-[![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "Demo video")
+Possible open tasks:
 
+* TODO: refactor to handle Arduino's WiFi shield too
+* TODO: port iotjs to arduino/ESP and compare performance
