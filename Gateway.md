@@ -73,6 +73,7 @@ which is running on port 80 (and also 8080):
 It will redirect you to a page to configure WiFi:
 
 * URL: http://gateway.local/
+
     Welcome
     Connect to a WiFi network?
     FreeWifi_secure
@@ -84,6 +85,7 @@ It will redirect you to a page to configure WiFi:
 We can skip it for now:
 
 * URL: http://gateway.local/connecting
+
     WiFi setup skipped
     The gateway is now being started.
     Navigate to gateway.local in your web browser
@@ -93,13 +95,14 @@ We can skip it for now:
 
 After a short delay, the user should be able to reconnect to the entry page:
 
-* http://gateway.local/
+* URL: http://gateway.local/
 
 The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
 
 Then administrator is now welcome to register new users:
 
 * URL: http://gateway.local/signup/
+
     Mozilla IoT
     Welcome
     Create your first user account:
@@ -112,6 +115,7 @@ Then administrator is now welcome to register new users:
 And we’re ready to use it:
 
 * URL: http://gateway.local/things
+
     Mozilla IoT
     No devices yet. Click + to scan for available devices.
     Things
@@ -132,6 +136,7 @@ First hit the “burger menu” icon, go to settings page, and then go to the ad
 Here you can enable a “Virtual Things” adapter:
 
 * URL: http://gateway.local/settings/addons/
+
     virtual-things-adapter 0.1.4
     Mozilla IoT Virtual Things Adapter
     by Mozilla IoT
@@ -139,6 +144,7 @@ Here you can enable a “Virtual Things” adapter:
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
 * URL: http://gateway.local/settings/adapters
+
     VirtualThingsAdapter
     virtual-things
     ThingURLAdapter
@@ -149,6 +155,7 @@ You can then go back to the 1st Things page (it’s the first entry in the menu)
 We can start adding “things” by pressing the bottom menu.
 
 * URL: http://gateway.local/things
+
     Virtual On/Off Color Light
     Color Light
     Save
@@ -251,7 +258,7 @@ sudo docker run \
 
 So rebuild from my branch:
 
-```
+```sh
 sudo="sudo"
 project="gateway-docker"
 url="https://github.com/tizenteam/gateway-docker"
@@ -304,7 +311,7 @@ the generic sensor adapter ARM binaries should work too:
 
 * TODO: build a docker image on device:
 
-```
+```sh
 time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 time $sudo docker-compose up
 + npm install yarn
@@ -350,7 +357,6 @@ git config --global user.name "Your Name"
 cd ~/mozilla-iot/gateway
 wget -c https://github.com/TizenTeam/gateway/commit/104738a9066b9a8887889967b2f3770e8566bc12.patch
 git am -i 104738a9066b9a8887889967b2f3770e8566bc12.patch
-
 
 wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
