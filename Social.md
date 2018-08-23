@@ -79,7 +79,7 @@ Run again it will list online activities in JSON.
 run it with a message as argument then it will post a message:
 
 ```js
-npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case'
+npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case cc: @TizenHelper'
 ```
 
 Message will be then visible to public (and followers notified)
@@ -101,7 +101,7 @@ To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1
 
 ```sh
 git clone https://github.com/rzr/mastodon-lite
-iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThing hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing'
+iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThing hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @TizenHelper'
 ```
 
 Message also published:
