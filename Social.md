@@ -76,7 +76,7 @@ Then update the template file with your credentials:
 
 Run again it will list online activities in JSON.
 
-run it with a message as argument then it will post a message:
+Run it with a message as first argument then it will post a public message to the web:
 
 ```js
 npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case cc: @TizenHelper'
