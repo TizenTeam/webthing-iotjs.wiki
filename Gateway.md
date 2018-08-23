@@ -73,7 +73,7 @@ which is running on port 80 (and also 8080):
 It will redirect you to a page to configure WiFi:
 
 * URL: http://gateway.local/
-
+```
     Welcome
     Connect to a WiFi network?
     FreeWifi_secure
@@ -81,18 +81,18 @@ It will redirect you to a page to configure WiFi:
     OpenBar
     ...
     (skip)
-
+```
 We can skip it for now:
 
 * URL: http://gateway.local/connecting
-
+```
     WiFi setup skipped
     The gateway is now being started.
     Navigate to gateway.local in your web browser
      while connected to same network 
      as the gateway to continue setup.
     (Skip)
-
+```
 After a short delay, the user should be able to reconnect to the entry page:
 
 * URL: http://gateway.local/
