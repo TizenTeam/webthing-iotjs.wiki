@@ -1,7 +1,7 @@
 ## INDEX ##
 
-* [[Home]]: Welcome page to build WebThing using IoT.js
 * [[Concept]]: Demo Concept and Architecture
+* [[Home]]: Welcome page to build WebThings using IoT.js
 * [[Gateway]]: Getting started with Mozilla IoT gateway
 * [[Social]]: Notification service using Mastodon FLOSS
 * [[TizenRT]]: webthing-iotjs on ARTIK05x
