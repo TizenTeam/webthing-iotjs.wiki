@@ -8,13 +8,18 @@
 ## INTRODUCTION: ##
 
 So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT),
-Mozilla Thing project is providing a [[Gateway]] and various SDK for several languages, including javascript.
+Mozilla Thing project is providing a [[Gateway]] and various SDK for several languages (including javascript).
+
+For more insights on this "Privacy by design" IoT project, read [[Concept]] page.
 
 Webthing-iotjs is a fork of webthing-node (designed for Node.js)
-that was adapted for IoT.js runtime (powered by JerryScript engine for constrained devices) :
+that was adapted for IoT.js runtime
+(powered by JerryScript engine for constrained devices):
 
+* https://iot.mozilla.org/
 * https://github.com/mozilla-iot/webthing-node
 * http://www.iotjs.net/
+* http://jerryscript.net/
 
 Although it is functional, it has some limitations that worth to be known:
 
