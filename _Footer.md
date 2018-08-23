@@ -2,7 +2,7 @@
 
 This guide will focus mostly on using iotjs to build webthings (on Linux or [[TizenRT]]),
 Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for using IoT.js
-then [[Extra]] parts (to use [[Sensor]], [[WebApp]])
+then [[Social]] and [[Sensor]], or just [[WebApp]].
 
 
 ## STATUS: WORK IN PROGRESS ##
