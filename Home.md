@@ -411,6 +411,14 @@ curl http://localhost:8888 | jq
 }
 ```
 
+
+This time a new example is running, it is implenting Hardware Input/Output (GPIO) of the device itself,
+so you can control "on board" LEDs and Buttons of the "connected" ARTIK7 board
+from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
+
+[![artik710.png](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu.jpg)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
+
+
 * TODO: Fix to support schemas:
   * https://iot.mozilla.org/schemas/
 
@@ -418,13 +426,12 @@ More info about this device:
 
 * https://www.artik.io/
 
-[![artik710.png](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu.jpg)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
-
 
 
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
 
-Like previously explained on Edison, you can also try a blinky example on x86:
+You can also try a blinky example on Intel Edison (x86),
+by following instructions on this blog post:
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
 
@@ -438,11 +445,14 @@ Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
 
 ### USING NODEJS: ###
 
-For debugging purposes, code is also compatible with nodejs but with stubbed IO functions,
-in longer term I plan to align iotjs API for IO modules for node.
+Generic code is also compatible with nodejs, 
+and IO modules can be stubbed.
 
-* TODO: upstream into webthing-node (reusable part)
+For future I plan to try align iotjs API for IO modules for node,
+or provide wrappers, to be tracked:
+
 * https://github.com/TizenTeam/GpiO
+* https://github.com/tizenteam/bh1750
 
 
 ### EXTRA: ###
@@ -452,7 +462,7 @@ Here are [[Extra]] hints for demos parts not specific to IoT.js:
 * [[Web App]] : Tizen apps or PWA apps using SamsungInternet for Android
 * [[Sensor]] : Using sensors as adapter or webthings
 * [[MCU]] : Other microcontrolers like Arduino or ESP8266
-* [[ActivityPub]] : Notification service
+* [[Social]] : Notification service using W3C ActivityPub and Mastodon FLOSS
 
 
 ## TODO: ##
