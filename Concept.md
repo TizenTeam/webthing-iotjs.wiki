@@ -1,19 +1,24 @@
 # Demo Concept and Architecture #
 
-## Introduction
+
+## Introduction ##
 
 Imagine that you are on your way to a rented holiday home you have booked. The weather is changing and you might start wondering about temperature settings in the holiday home. A question might pop up in you mind: “Can I change the holiday home settings to my own preference before reaching there?”
 
 The End to end Web IoT demo is designed to allow an authorized user to access “things” that might be owned by another person, locally and remotely. The design of the demo intends to address “Privacy by design” principle that has been advocated by **GDPR**. **GDPR** is a new European Regulation on personal privacy. It has come into force across European Union (EU) and the European Economic Area (EEA) since from the 25th of May 2018. **GDPR** has far-reaching consequences on how personal data is collected, stored and used in the Internet of Things (IoT) world and across the web. ****Now it is law for IoT solutions to be GDPR compliant in EU and EEA!****
 
-## Demo Architecture
-### Overview
+
+## Demo Architecture ##
+
+
+### Overview ###
 
 The demo has three parts: the home gateway that runs **Mozilla gateway framework**, Webthings (or “things”) that connect to gateway as **"Things" add-ons**, and a **PWA (Progressive [[WebApp]])** to control “things”. [[Gateway]] is connected to either Mozilla cloud or your own cloud if you have one. All “things” were designed as add-ons for gateway following Web of Things proposals. To control “things”, we have created a PWA (Progressive Web Application) that runs on mobile devices.
 
 ![overview.png](./file/image/overview.png)
 
-### “Things” Add-ons
+
+### “Things” Add-ons ###
 
 “Things” Add-ons
 The “Things Project” has introduced an add-on system, which is loosely modeled after the add-on system in Firefox, to allow for the addition of new features or devices such as an adapter to the Things [[Gateway]].
@@ -22,11 +27,14 @@ Mozilla IoT has support for gateway framework on **Raspberry Pi 3** and provides
 
 ![addons.png](./file/image/addons.png)
 
-### “Privacy by Design”
+
+### “Privacy by Design” ###
 
 When making choices on technologies for the demo, we intend to have “privacy awareness” in mind. Some of the security and privacy issues have been or being addressed at gateway and “Things” controller application. 
 
-#### The Things Gateway
+
+#### The Things Gateway ####
+
 Mozilla “Project Things” aims at “building a decentralized ‘Internet of Things’ that is focused on security, privacy, and interoperability”, as stated by the company. 
 
 The framework has provided solution for secure remote access. **Secure remote access is achieved using HTTPS via encrypted tunneling**. Basically, the “Things Project” provides a TLS tunnelling service via its registration server to allow people to easily **set up a secure subdomain during first time setup** . An SSL certificate is generated via [LetsEncrypt](https://letsencrypt.org/) and a secure tunnel from a Mozilla cloud server to the gateway is set up using [PageKite](https://pagekite.net/).
@@ -41,17 +49,21 @@ The diagram below shows an example of User Interface from our demo on a third pa
 
 ![ui.png](./file/image/ui.png)
 
-#### PWA for “Things” Controller
+
+#### PWA for “Things” Controller ####
+
 The demo has created a PWA as “Things” Controller. In PWAs, **you can only register service workers on pages served over HTTPS**. Since service workers process all network requests from the web app in the background, this is essential to prevent a man-in-the-middle attack. PWAs can **work offline**. From privacy perspective, this potentially offers us possibilities to:
 *** Minimize Collecting, storing, and using user data as much as possible.**
 *** Know where the data resides.**
 
-## Demo Setup
+
+## Demo Setup ##
+
 All details on demo setups can be access at:
-https://github.com/rzr/webthing-iotjs/blob/master/docs/README.md
+
+* https://github.com/rzr/webthing-iotjs/wiki
 
 
 ## LICENSE: ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
-
