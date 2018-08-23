@@ -313,7 +313,7 @@ So rebuild from my branch:
 sudo="sudo"
 project="gateway-docker"
 url="https://github.com/tizenteam/gateway-docker"
-branch="master"
+branch="sandbox/rzr/review/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up
 ```
@@ -332,6 +332,10 @@ time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 + npm install yarn
 Illegal instruction (core dumped)
 ```
+
+Status: Pending review
+
+* https://github.com/mozilla-iot/gateway-docker/pull/9
 
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
