@@ -1,52 +1,206 @@
 # MOZILLA IOT GATEWAY #
 
-## PREREQUISITE: SETUP MOZILLA IOT GATEWAY ##
 
-Since Mozilla Gateway 0.5 has been just released,
-so it should be easy to install on RaspberryPi.
+## MOZILLA IOT GATEWAY IS A PREREQUISITE FOR WEBTHING-IOTJS ##
 
-* TODO: There is bug in current (or all previous) release 
-  with several properties of same type,
-  so the gateway should be rebuild until my patch is merged:
+WebThings are not standalone, even if they are serving REST API,
+they must be connected to a Gateway to become smarter and behave along others things, events 
+or just user control thought the Web GUI or [[WebApp]].
 
-  * https://github.com/mozilla-iot/gateway/issues/1148
-  * https://github.com/mozilla-iot/gateway/pull/1249
-  * https://github.com/tizenteam/gateway
+Gatewy is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
 
-Once installed, you can check by installing "virtual-adapter" as explained before:
+The Raspberry Pi 3 is the reference platform,
+but it should be possible to port to other single board computers (like ARTIK, etc).
 
-* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+To avoid any missconfiguration, it is recommended to flash to RaspberryPi,
+but more hints will shared anyway.
+
+Once installed, we will check by adding virtual things to dashboard (using "virtual-adapter").
+
+
+### USING MOZILLA IOT GATEWAY ###
+
+
+#### PREPARE SD CARD FOR RASPBERRYPI ####
+
+Mozilla Gateway 0.5 has been just released, here are the step to install it on RaspberryPi 3 (or 2).
+
+You need to download the Raspbian based gateway-0.5.0.img.zip and dump it to SD card.
+
+```
+version='0.5.0' # file is 0.9GiB but expended to 2.98GiB
+url="$baseurl/download/${version}/gateway-${version}.img.zip"
+disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
+wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
+sync
+```
+
+Then place sdcard in RPi, and let it boot, 
+if ethernet is wired, after some minutes you should be able to login.
+
+The post will explain how to get started and how to establish basic automation using I2C sensors and actuators on gateway’s device (without any cloud connectivity).
+
+To get started, first install the gateway according to these straightforward instructions:
+Prepare SD Card
+
+You need to download the Raspbian based gateway-0.4.0.img.zip (1GB archive) and dump it to SD card (2.6GB min).
+
+lsblk # Identify your sdcard adapter ie:
+disk=/dev/disk/by-id/usb-Generic-TODO
+url=https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
+wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
+
+
+#### FIRST BOOT: ####
+
+Next, install the SD card in your Raspberry PI 3 (Older RPis could work too, particularly if you have a wifi adapter).
+
+When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using mDNS (multicast DNS)
+
+```
+ping gateway.local
+```
+
+#### LOG IN: ####
+
+
+You should now be able to access the web server, which is running on port 8080 (earlier version used 80):
+
+* http://gateway.local:8080/
+
+It will redirect you to a page to configure wifi:
+
+    URL: http://gateway.local:8080/
+    Welcome
+    Connect to a WiFi network?
+    FreeWifi_secure
+    FreeWifi
+    OpenBar
+    ...
+    (skip)
+
+We can skip it for now:
+
+    URL: http://gateway.local:8080/connecting
+    WiFi setup skipped
+    The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
+    (Skip)
+
+After a short delay, the user should be able to reconnect to the entry page:
+
+* http://gateway.local:8080/
+
+The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
+
+Then administrator is now welcome to register new users:
+
+    URL: http://gateway.local:8080/signup/
+    Mozilla IoT
+    Welcome
+    Create your first user account:
+    user: user
+    email: user@localhost
+    password: password
+    password: password
+    Next
+
+And we’re ready to use it:
+
+    URL: http://gateway.local:8080/things
+    Mozilla IoT
+    No devices yet. Click + to scan for available devices.
+    Things
+    Rules
+    Floorplan
+    Settings
+    Log out
+
+
+#### FILLING DASHBOARD ####
+
+Filling dashboard
+
+You can start filling your dashboard with Virtual Resources,
+
+First hit the “burger menu” icon, go to settings page, and then go to the addons page.
+
+Here you can enable a “Virtual Things” adapter:
+
+    URL: http://gateway.local:8080/settings/addons/
+    virtual-things-adapter 0.1.4
+    Mozilla IoT Virtual Things Adapter
+    by Mozilla IoT
+
+Once enabled It should be listed along ThingURLAdapter on the adapters page:
+
+    URL: http://gateway.local:8080/settings/adapters
+    VirtualThingsAdapter
+    virtual-things
+    ThingURLAdapter
+    thing-url-adapter
+
+You can then go back to the 1st Things page (it’s the first entry in the menu):
+
+We can start adding “things” by pressing the bottom menu.
+
+    URL: http://gateway.local:8080/things
+    Virtual On/Off Color Light
+    Color Light
+    Save
+
+Then press “Done” at bottom.
+
+From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.
 
 ![virtual-things](https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png)
 
 
-### MOZILLA IOT GATEWAY ON RASPBERRYPI (RASPBIAN): ###
+#### ADAPTERS: ###
 
-Just install released image on RaspberryPi 2 or 3,
+The gateway is extensible by design using adapters, to bridge to other technologies,
+previously we used the "VirtualThingsAdapter" which is good for testing.
+
+To interact with the physical work, extra adapters can be installed and configured:
+
+* "GPIO adapter" is generally used for binary input or output (switch or LED, Relay etc)
+* "Generic Sensor" support of couple of I2C [Sensors.md]] that can be connected to gateway
+
+More details:
+
+* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+
 
 
 ### MOZILLA IOT GATEWAY ON GNU/LINUX: ###
 
+Gateway can also be installed on regular system.
+For instance on Debian based system (ie: Ubuntu-18.04 LTS):
 
-* TODO: document
+```sh
+sudo apt-get install npm git curl sudo
+mkdir -p ~/mozilla-iot ; cd ~/mozilla-iot
+git clone --recursive https://github.com/mozilla-iot/gateway ; cd gateway
+npm install yarn
+yarn
+```
 
 
 ### MOZILLA IOT GATEWAY ON DOCKER: ###
 
 While developing I made my own docker file:
 
-* [Dockerfile](../Dockerfile)
+* [Dockerfile](https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile#TODO)
 
-Usage is straightfoward, install docker and run from source
+Usage is straightfoward, install docker and run from source it will pull a OS layer and install gateway in container.
 
 
-```bash
-sudo=sudo # unless docker properly configured
-project="webthing-node"
+```sh
+# sudo=sudo # if docker not configured for user
+project="gateway"
 url="https://github.com/tizenteam/${project}"
 branch="sandbox/rzr/devel/artik/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
-image="debian:latest"
+image="ubuntu:18.04" # or debian:latest
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
 ```
@@ -55,6 +209,11 @@ On benefit of having docker files in sources,
 is that project can be built on reference OS,
 and be deployed on any as long as docker is supported.
 
+This could be good also for tracking regressions (using git-bisect ?).
+
+
+### USE DOCKER IMAGE: ###
+
 For deeper integration, maybe you should try out 
 upstream's docker images:
 
@@ -62,8 +221,10 @@ upstream's docker images:
 * https://github.com/mozilla-iot/gateway-docker
 
 
-* TODO: image is currently broken, I have upstreamed fixes
-  * https://github.com/mozilla-iot/gateway-docker/pull/9
+### USING DOCKERHUB IMAGE: TODO ####
+
+* TODO: image is currently broken, I am upstreaming fixes
+  * https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: In progress)
 
 
 ```shell
@@ -78,6 +239,9 @@ sudo docker run \
     mozillaiot/gateway:arm
 ```
 
+
+### REBUILD DOCKER IMAGE ###
+
 So rebuild from my branch:
 
 ```
@@ -88,10 +252,6 @@ branch="master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up
 ```
-
-
-* http://artik.local:8080
-* TODO check and confirm it is working as explained
 
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
@@ -137,10 +297,16 @@ the generic sensor adapter ARM binaries should work too:
 
 * TODO: build a docker image on device:
 
-    timer $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
-    time $sudo docker-compose up
-    + npm install yarn
-    Illegal instruction (core dumped)
+```
+time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
+time $sudo docker-compose up
++ npm install yarn
+Illegal instruction (core dumped)
+```
+
+Expected:
+
+* http://artik.local:8080
 
 
 More info about this device:
@@ -150,7 +316,42 @@ More info about this device:
 
 ### MOZILLA IOT ON OTHERS: ###
 
-I can share more hints later, just ask, tell me more on your setup.
+More hints can be shared later, just tell me more about your setup.
+
+
+
+## HOTFIXING BUGS ##
+
+There is UI bug in current (or all previous) release 
+
+click events are not triggering the desired widget 
+if a thing contain several properties of same type,
+this issue is not visible for all supported examples.
+
+
+Anyway I've found a workaound:
+
+* https://github.com/mozilla-iot/gateway/issues/1148
+  * https://github.com/mozilla-iot/gateway/pull/1249# (Status: In progress)
+
+
+It can be applied on current release 0.5.0 :
+
+```sh
+git config --global user.email "you@example.com"
+git config --global user.name "Your Name"
+cd ~/mozilla-iot/gateway
+wget -c https://github.com/TizenTeam/gateway/commit/104738a9066b9a8887889967b2f3770e8566bc12.patch
+git am -i 104738a9066b9a8887889967b2f3770e8566bc12.patch
+
+
+wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87c083328c6c46.patch
+git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
+```
+
+Or rebuild the gateway (as explained earlier) from this development branch:
+
+* https://github.com/tizenteam/gateway/tree/sandbox/rzr/devel/review/master#
 
 
 ## LICENSE ##
