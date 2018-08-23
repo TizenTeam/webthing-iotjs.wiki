@@ -1,5 +1,6 @@
 # SOCIAL WEB OF THING #
 
+
 ## INTRODUCTION: ##
 
 There is no doubt that the Web became a platform of choice for online social interactions,
@@ -52,7 +53,7 @@ cd node_modules/mastodon-lite && npm test
 Then update the template file with your credentientials:
 
 ```js
-.mastodon-lite.json 
+// cat .mastodon-lite.json 
 {
   "access_token": "[TODO: Update with app token at https://mastodon.social/settings/applications]",
   "host": "mastodon.social",
@@ -62,9 +63,9 @@ Then update the template file with your credentientials:
 }
 ```
 
-Run again it will list online activities
+Run again it will list online activities in JSON.
 
-run it  message as arg it will post posted like:
+run it with a message as argurment then it will post a message:
 
 ```js
 npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case'
@@ -83,19 +84,29 @@ Note, If you want to use earlier GNU social instance
 it should work same or easy to adapt.
 
 
-#### USING MASTODON-LITE WITH IOTJS: ####
+### USING MASTODON-LITE WITH IOTJS: ###
 
 To run it using iotjs (or even [[TizenRt]]) it's the very same just change the 1st command from node to iots.
 
-Then it's also easy to implement thing that post generic messages to the social media:
+```sh
+git clone https://github.com/rzr/mastodon-lite
+iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThing hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing'
+```
+
+Message also published:
+
+* https://mastodon.social/@tizenhelper/100600685708109789
+
+
+Then it's also easy to implement a webthing that post generic messages to the social media:
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/mastodon-thing.js
 
-It works either with iotjs or node, and just broadcast a generic "value' to public:
 
-And hardcoded some strings "Smart Orchid" notification service
+This webthing works either with iotjs or node, and just broadcast a generic "value' like demonstrated earlier.
 
-* https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
+
+All the magic is the rule engine to trigger event (here if too dry (arduino [[Sensor]]) then post a user message)
 
 Message was posted to:
 
@@ -105,6 +116,7 @@ Message was posted to:
 For reference following developement branch was deployed 
 on a RaspberryPI3 (same as [[Gateway]] or other host)
 
+* https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
 
 ```sh
 project='webthing-node'
@@ -115,3 +127,13 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 ```
 
 Then just update credentials file: ~/mozilla-iot/webthing-node/.mastodon-lite (or in ~/)
+
+Note, "Smart Orchid" strings were hardcoded, but a string property could be changed from WoT.
+
+
+For more infos creating rules check video (using [[Sensor]] adapter):
+
+* https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr
+* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+
+[![mozilla-iot-gateway-sensors-20180406rzr.webm](https://i.vimeocdn.com/video/693119286.jpg)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "Video Demo")
