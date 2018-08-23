@@ -31,10 +31,13 @@ Then support can be done on mainline branches (or released versions).
 Note that, Upstreaming can be a slow process,
 so snapshots links remains until code is 100% upstreamed.
 
+
+## SOURCE: ##
+
 Reference documentation is at:
 
 * http://github.com/rzr/webthing-iotjs/wiki/
 
-Community contributions welcome at:
+Community contributions are welcome at:
 
 * https://github.com/tizenteam/webthing-iotjs/wiki
