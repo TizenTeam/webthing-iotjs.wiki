@@ -21,8 +21,8 @@ it was then implemented into Mastodon FLOSS
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
 
-The social part of the "Smart Orchid" demo is when a rule [[Gateway]] 
-monitors the moisture of plant's ground ([[Sensor]] on Arduino)
+The social part of the "Smart Orchid" demo is when a [[Gateway]]'s rule 
+monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] Arduino)
 and if too dry it triggers automatically a notification to user's neighbor
 (here message is public for demo purposes, but it should be private for privacy concerns).
 
