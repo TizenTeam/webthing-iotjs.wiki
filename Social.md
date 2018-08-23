@@ -116,14 +116,13 @@ Then it's also easy to implement a webthing actuator which post generic messages
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/mastodon-thing.js
 
 
-This webthing works either with iotjs or node, and just broadcast a generic "value' like demonstrated earlier.
-
-
-All the magic is the rule engine to trigger event (here if too dry (Arduino [[Sensor]]) then post a user message)
+This webthing just broadcast a generic "value' like demonstrated earlier, on demo it worked on node (but it should be trivial to rebase on webthing-iotjs).
 
 Message was posted to:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
+
+All the magic is the rule engine to trigger event (here if too dry (Arduino [[Sensor]]) then post a user message).
 
 
 For reference following development branch was deployed 
