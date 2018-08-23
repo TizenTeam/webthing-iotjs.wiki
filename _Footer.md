@@ -5,7 +5,7 @@ Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for us
 then [[Social]] and [[Sensor]], or just [[WebApp]].
 
 
-## FEEDBACK WELCOME ##
+## FEEDBACK: WELCOME ##
 
 This document is still in draft state, but reviews are always welcome,
 if you try to replicate it and stuck on missing instructions
