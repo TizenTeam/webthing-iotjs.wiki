@@ -241,17 +241,15 @@ More details at:
 
 #### WEBTHING-IOTJS ON DOCKER: ####
 
-For developer conveinance previous instructions are also verified in a docker container:
+For developer convenience previous instructions are also verified in a docker container:
 
 ```sh
-sudo=sudo # if docker not configured for user
-sudo apt-get install docker # Or adapt
+sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
+# sudo=sudo # if docker not configured for user
 project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
 branch="sandbox/rzr/iotjs/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
-image="ubuntu:18.04" # Or debian:latest ...
-sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
 ```
 
@@ -282,7 +280,6 @@ web_1  | iotjs example/multiple-things.js
 web_1  | setting new humidity level: 8.178182286316906
 web_1  | setting new humidity level: 3.371208683777668
 web_1  | setting new humidity level: 22.527728818490377
-
 ```
 
 For reference check docker file source:
@@ -466,13 +463,20 @@ Here are [[Extra]] hints for demos parts not specific to IoT.js:
 * [[Social]] : Notification service using W3C ActivityPub and Mastodon FLOSS
 
 
-## TODO: ##
+## STATUS: ##
 
-* Fix Things description
+IoT.js port of webthing node is published at:
+
+* https://github.com/rzr/webthing-iotjs
+
+Current base is webthing-node-0.7.0 and it will be continuously rebased until next release:
+So for now consider this master branch unstable.
+
+
+### TODO: ####
+
+* Fix Things descriptions using schemas
 * Upstream the most I can to webthing-node
-* Rename webthing-node to webthing-iotjs
-* Relocate to https://github.com/rzr/webthing-iotjs
-* Transpile webthing-node for IoT.js (using babel?)
 * Support Tizen
 
 
