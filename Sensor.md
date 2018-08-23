@@ -24,7 +24,7 @@ community implemented drivers,
 which are supported by NPM community,
 since my fixes were upstreamed.
 
-[![mozilla-iot-gateway-sensors-20180406rzr.webm](https://i.vimeocdn.com/video/693119286.jpg)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "Video Demo")
+[![mozilla-iot-gateway-sensors-20180406rzr.webm](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "Video Demo")
 
 For the record I used this PiHat, and modified it to plug additional sensor in (clap):
 
