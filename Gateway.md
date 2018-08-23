@@ -176,7 +176,7 @@ previously we used the "VirtualThingsAdapter" which is good for testing.
 To interact with the physical work, extra adapters can be installed and configured:
 
 * "GPIO adapter" is generally used for binary input or output (switch or LED, Relay etc)
-* "Generic Sensor" support of couple of I2C [[Sensors.md]] that can be connected to gateway
+* "Generic Sensor" support of couple of I2C [[Sensors]] that can be connected to gateway
 
 More details explained in this blog post:
 
