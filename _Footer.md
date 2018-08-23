@@ -5,7 +5,7 @@ Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for us
 then [[Social]] and [[Sensor]], or just [[WebApp]].
 
 
-## STATUS: WORK IN PROGRESS ##
+## FEEDBACK WELCOME ##
 
 This document is still in draft state, but reviews are always welcome,
 if you try to replicate it and stuck on missing instructions
@@ -13,6 +13,11 @@ I would appreciate that you file issues
 or even better make pull request (just edit in github) that insert "TODO marks" in following chapters, like:
 
 * TODO: please explain more this chapter and then remove this TODO line
+
+Community contributions are welcome at:
+
+* https://github.com/tizenteam/webthing-iotjs/wiki
+
 
 Support is also possible, ask in:
 
@@ -35,16 +40,11 @@ Note that, Upstreaming can be a slow process,
 so snapshots links remains until code is 100% upstreamed.
 
 
-## SOURCE: ##
+Licence: 
+
+* https://creativecommons.org/licenses/by-sa/4.0/
+
 
 Reference documentation is at:
 
 * http://github.com/rzr/webthing-iotjs/wiki/
-
-Community contributions are welcome at:
-
-* https://github.com/tizenteam/webthing-iotjs/wiki
-
-Licence: 
-
-* https://creativecommons.org/licenses/by-sa/4.0/
