@@ -38,7 +38,7 @@ and I am upstreaming the most I can.
 Then support can be done on mainline branches (or released versions).
 
 Note that, Upstreaming can be a slow process,
-so snapshots links remains until code is 100% upstreamed.
+so snapshots links will remain until 100% of code upstreamed.
 
 
 Licence: 
