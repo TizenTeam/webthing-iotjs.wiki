@@ -21,7 +21,7 @@ Many technologies were involved:
 * mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
 * webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
 * webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
-* mozilla-iot-generic-sensor-adapter: I2C [[Sensors]] on RaspberryPI
+* mozilla-iot-generic-sensor-adapter: I2C [[Sensor]] on RaspberryPI
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
@@ -318,7 +318,7 @@ in longer term I plan to align iotjs API for IO modules for node.
 Here are [[Extra]] hints for demos parts not specific to IoT.js:
 
 * [[Web App]] : Tizen apps or PWA apps using SamsungInternet for Android
-* [[Sensors]] : Using sensors as adapter or webthings
+* [[Sensor]] : Using sensors as adapter or webthings
 * [[MCU]] : Other microcontrolers like Arduino or ESP8266
 * [[ActivityPub]] : Notification service
 
