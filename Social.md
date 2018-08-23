@@ -1,4 +1,4 @@
-# SOCIAL WEB OF THING #
+# SOCIAL WEB OF THINGS #
 
 
 ## INTRODUCTION: ##
@@ -6,10 +6,12 @@
 There is no doubt that the Web became a platform of choice for online social interactions,
 but it can be also used in IoT context (see [[Concept]]).
 
-To mininmize privacy concerns, the open web prefers
-decentralized technology or services operators and rely on user controlled [[Gateway]].
+To minimize privacy concerns, the open web prefers
+decentralized technology or services operators 
+and in IoT Context rely on user's controlled [[Gateway]].
 
-W3C published a "Activity Pub" specification, it was then implemented into Mastodon FLOSS
+W3C published a "Activity Pub" specification,
+it was then implemented into Mastodon FLOSS
 (also GNUsocial, StatusNet ...).
 
 
@@ -26,7 +28,7 @@ Note, in longer term it could make sense to ship this feature into [[Gateway]] a
 
 ## MASTODON-LITE: ##
 
-Originally when I discovered IoT.js's https module,
+Originally when I discovered IoT.js's HTTPS module,
 I made a simple command line client to post to the Mastodon social network:
 
 * https://github.com/rzr/mastodon-lite
@@ -50,7 +52,7 @@ cd node_modules/mastodon-lite && npm test
 
 ```
 
-Then update the template file with your credentientials:
+Then update the template file with your credentials:
 
 ```js
 // cat .mastodon-lite.json 
@@ -65,7 +67,7 @@ Then update the template file with your credentientials:
 
 Run again it will list online activities in JSON.
 
-run it with a message as argurment then it will post a message:
+run it with a message as argument then it will post a message:
 
 ```js
 npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case'
@@ -86,7 +88,7 @@ it should work same or easy to adapt.
 
 ### USING MASTODON-LITE WITH IOTJS: ###
 
-To run it using iotjs (or even [[TizenRt]]) it's the very same just change the 1st command from node to iots.
+To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1st command from node to iotjs.
 
 ```sh
 git clone https://github.com/rzr/mastodon-lite
@@ -106,15 +108,15 @@ Then it's also easy to implement a webthing that post generic messages to the so
 This webthing works either with iotjs or node, and just broadcast a generic "value' like demonstrated earlier.
 
 
-All the magic is the rule engine to trigger event (here if too dry (arduino [[Sensor]]) then post a user message)
+All the magic is the rule engine to trigger event (here if too dry (Arduino [[Sensor]]) then post a user message)
 
 Message was posted to:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
 
-For reference following developement branch was deployed 
-on a RaspberryPI3 (same as [[Gateway]] or other host)
+For reference following development branch was deployed 
+on a RaspberryPi v3 (same as [[Gateway]] or other host)
 
 * https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
 
@@ -128,7 +130,7 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 
 Then just update credentials file: ~/mozilla-iot/webthing-node/.mastodon-lite (or in ~/)
 
-Note, "Smart Orchid" strings were hardcoded, but a string property could be changed from WoT.
+Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
 
 
 For more infos creating rules check video (using [[Sensor]] adapter):
