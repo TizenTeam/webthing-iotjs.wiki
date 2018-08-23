@@ -65,13 +65,14 @@ and you can connect to it too to configure WiFi credentials to onboard it in you
 
 #### LOG IN: ####
 
-After a couple of minutes you should be able to access the web server, which is running on port 8080 (earlier version used 80):
+After a couple of minutes you should be able to access the web server,
+which is running on port 80 (and also 8080):
 
-* http://gateway.local:8080/
+* http://gateway.local/
 
-It will redirect you to a page to configure wifi:
+It will redirect you to a page to configure WiFi:
 
-    URL: http://gateway.local:8080/
+    URL: http://gateway.local/
     Welcome
     Connect to a WiFi network?
     FreeWifi_secure
@@ -82,20 +83,20 @@ It will redirect you to a page to configure wifi:
 
 We can skip it for now:
 
-    URL: http://gateway.local:8080/connecting
+    URL: http://gateway.local/connecting
     WiFi setup skipped
     The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
     (Skip)
 
 After a short delay, the user should be able to reconnect to the entry page:
 
-* http://gateway.local:8080/
+* http://gateway.local/
 
 The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
 
 Then administrator is now welcome to register new users:
 
-    URL: http://gateway.local:8080/signup/
+    URL: http://gateway.local/signup/
     Mozilla IoT
     Welcome
     Create your first user account:
@@ -107,7 +108,7 @@ Then administrator is now welcome to register new users:
 
 And we’re ready to use it:
 
-    URL: http://gateway.local:8080/things
+    URL: http://gateway.local/things
     Mozilla IoT
     No devices yet. Click + to scan for available devices.
     Things
@@ -127,14 +128,14 @@ First hit the “burger menu” icon, go to settings page, and then go to the ad
 
 Here you can enable a “Virtual Things” adapter:
 
-    URL: http://gateway.local:8080/settings/addons/
+    URL: http://gateway.local/settings/addons/
     virtual-things-adapter 0.1.4
     Mozilla IoT Virtual Things Adapter
     by Mozilla IoT
 
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
-    URL: http://gateway.local:8080/settings/adapters
+    URL: http://gateway.local/settings/adapters
     VirtualThingsAdapter
     virtual-things
     ThingURLAdapter
@@ -144,7 +145,7 @@ You can then go back to the 1st Things page (it’s the first entry in the menu)
 
 We can start adding “things” by pressing the bottom menu.
 
-    URL: http://gateway.local:8080/things
+    URL: http://gateway.local/things
     Virtual On/Off Color Light
     Color Light
     Save
@@ -170,6 +171,8 @@ More details:
 
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
+
+[![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "mozilla-iot-gateway-sensors-20180406rzr")
 
 
 ### MOZILLA IOT GATEWAY ON GNU/LINUX: ###
@@ -330,7 +333,7 @@ if a thing contain several properties of same type,
 this issue is not visible for all supported examples.
 
 
-Anyway I've found a workaound:
+Anyway I've found a workaround:
 
 * https://github.com/mozilla-iot/gateway/issues/1148
   * https://github.com/mozilla-iot/gateway/pull/1249# (Status: In progress)
