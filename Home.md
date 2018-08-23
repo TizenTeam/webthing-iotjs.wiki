@@ -65,7 +65,7 @@ Many components were demonstrated as proof of [[Concept]]:
 * [[Social]]: mastodon-lite running on IoT.js (notification alert on RaspbberyPi)
 * [[TizenRT]]: webthing-iotjs running on ARTIK05x (LEDs at end of video)
 * [[Sensor]]: webthing-node used to monitor the clap [[Sensor]] (on RaspbberyPi/Linux)
-** Also mozilla-iot-generic-sensor-adapter is used for AmbientLight and Temperature on (RaspberryPi I2C)
+  * Also mozilla-iot-generic-sensor-adapter is used for AmbientLight and Temperature on (RaspberryPi I2C)
 * [[Extra]]: webthing-arduino for moisture sensor and RGB lamp on ESP8266,
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
