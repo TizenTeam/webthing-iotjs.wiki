@@ -20,7 +20,16 @@ it was then implemented into Mastodon FLOSS
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
-Following chapters are explaining this "Social IoT" case,
+
+The social part of the "Smart Orchid" demo is when a rule [[Gateway]] 
+monitors the moisture of plant's ground ([[Sensor]] on Arduino)
+and if too dry it triggers automatically a notification to user's neighbor
+(here message is public for demo purposes, but it should be private for privacy concerns).
+
+* https://mastodon.social/@tizenhelper/100360825080018419
+
+
+Following chapters are explaining this "Social IoT" case 
 and how to replicate the "notification" service, here demonstrated as proof of [[Concept]].
 
 Note, in longer term it could make sense to ship this feature into [[Gateway]] as adapter.
