@@ -109,7 +109,9 @@ Message also published:
 * https://mastodon.social/@tizenhelper/100600685708109789
 
 
-Then it's also easy to implement a webthing that post generic messages to the social media:
+### MAKING A WEBTHING ACTUATOR ###
+
+Then it's also easy to implement a webthing actuator which post generic messages to the social media:
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/mastodon-thing.js
 
@@ -131,20 +133,52 @@ on a RaspberryPi v3 (same as [[Gateway]] or other host)
 
 ```sh
 project='webthing-node'
-url=https://github.com/tizenteam/$project#TODO'
-branch='sandbox/tizenteam/devel/demo/master'
+url="https://github.com/tizenteam/$project"
+branch='sandbox/rzr/devel/demo/master'
 mkdir ~/mozilla-iot/
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+npm install
+```
+Then update credentials file: ~/mozilla-iot/webthing-node/.mastodon-lite and run:
+
+```sh
+NODE_PATH=. node example/mastodon-thing
+Usage:
+node ~/mozilla-iot/webthing-node/example/mastodon-thing [port]
+Try:
+curl -H "Content-Type: application/json" http://localhost:8042/properties/level
+
+```
+In other shell read and update the level value:
+
+```sh
+url=http://localhost:8042/properties/level
+curl -H "Content-Type: application/json" $url
+# {"level":0}
+curl -X PUT -H 'Content-Type: application/json' --data '{"level": 42}' "$url"
 ```
 
-Then just update credentials file: ~/mozilla-iot/webthing-node/.mastodon-lite (or in ~/)
+Expected to be printed in node's shell:
 
-Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
+```sh
+NODE_PATH=. node example/mastodon-thing
+@rzr@mastodon.social 's plants are drying (42) ! Can neighboor @TizenHelper water them ?
+```
+
+And message posted to the WWW:
+
+* https://mastodon.social/@tizenhelper/100360825080018419
 
 
-For more infos creating rules check video (using [[Sensor]] adapter):
+Then logically "wire" the [[Sensor]] to this Actuator using [[Gateway]] rule engine (I used <20 condition) ,
+as previously shown using other I2C sensors:
+
 
 * https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
+
+
+Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
+
