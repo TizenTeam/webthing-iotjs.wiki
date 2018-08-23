@@ -12,7 +12,12 @@ and in IoT Context rely on user's controlled [[Gateway]].
 
 W3C published a "Activity Pub" specification,
 it was then implemented into Mastodon FLOSS
-(also GNUsocial, StatusNet ...).
+(also GNUsocial, StatusNet ...), this is what is going to be explained.
+
+But if you don't know about it you're welcome to join now and practice it:
+
+* https://joinmastodon.org/
+* https://en.wikipedia.org/wiki/Mastodon_(software)
 
 
 ## DEMO: ##
@@ -41,8 +46,6 @@ Originally when I discovered IoT.js's HTTPS module,
 I made a simple command line client to post to the Mastodon social network:
 
 * https://github.com/rzr/mastodon-lite
-* https://joinmastodon.org/
-* https://en.wikipedia.org/wiki/Mastodon_(software)
 
 
 ### USING MASTODON-LITE WITH NODE: ###
