@@ -414,7 +414,7 @@ it is implenting Hardware Input/Output (GPIO) of the device itself,
 so you can control "on board" LEDs and Buttons of the "connected" ARTIK7 board
 from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
 
-[![artik710](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu?format=jpg&name=900x900#.jpg)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
+[![artik710](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu?name=900x900&format=png#artik710.png)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
 
 
 * TODO: Fix to support schemas:
