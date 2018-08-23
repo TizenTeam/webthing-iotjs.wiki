@@ -37,24 +37,3 @@ For reference code was developed in this repo: (but most of it is upstreamed)
 
 [![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "Demo video")
 
-
-### EXTRA: ACTIVITY PUB: ###
-
-For the "Smart Orchid" notification service, it's relying on W3C Activity Pub and Mastodon FLOSS.
-
-To try IoT.js, I made a simple command line client to the mastodon network, it's also compatible with node,
-check related infos to use and setup account:
-
-* https://github.com/rzr/mastodon-lite
-* https://www.npmjs.com/package/mastodon-lite
-
-Then I implemented a thing (works with node or iotjs):
-
-* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/actuator-mastodon.js
-* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/mastodon-thing.js
-
-
-Note, If you want to use earlier GNU social instance
-it should work same or be easy to adapt.
-
-* TODO: Create adapter for gateway
