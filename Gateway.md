@@ -102,7 +102,7 @@ The gateway can be registered on mozilla.org for remote management, but we can s
 Then administrator is now welcome to register new users:
 
 * URL: http://gateway.local/signup/
-
+```
     Mozilla IoT
     Welcome
     Create your first user account:
@@ -111,11 +111,11 @@ Then administrator is now welcome to register new users:
     password: password
     password: password
     Next
-
+```
 And we’re ready to use it:
 
 * URL: http://gateway.local/things
-
+```
     Mozilla IoT
     No devices yet. Click + to scan for available devices.
     Things
@@ -123,7 +123,7 @@ And we’re ready to use it:
     Floorplan
     Settings
     Log out
-
+```
 
 #### FILLING DASHBOARD ####
 
@@ -136,29 +136,30 @@ First hit the “burger menu” icon, go to settings page, and then go to the ad
 Here you can enable a “Virtual Things” adapter:
 
 * URL: http://gateway.local/settings/addons/
-
+```
     virtual-things-adapter 0.1.4
     Mozilla IoT Virtual Things Adapter
     by Mozilla IoT
-
+```
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
 * URL: http://gateway.local/settings/adapters
-
+```
     VirtualThingsAdapter
     virtual-things
     ThingURLAdapter
     thing-url-adapter
-
+```
 You can then go back to the 1st Things page (it’s the first entry in the menu):
 
 We can start adding “things” by pressing the bottom menu.
 
 * URL: http://gateway.local/things
-
+```
     Virtual On/Off Color Light
     Color Light
     Save
+```
 
 Then press “Done” at bottom.
 
@@ -175,9 +176,9 @@ previously we used the "VirtualThingsAdapter" which is good for testing.
 To interact with the physical work, extra adapters can be installed and configured:
 
 * "GPIO adapter" is generally used for binary input or output (switch or LED, Relay etc)
-* "Generic Sensor" support of couple of I2C [Sensors.md]] that can be connected to gateway
+* "Generic Sensor" support of couple of I2C [[Sensors.md]] that can be connected to gateway
 
-More details:
+More details explained in this blog post:
 
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
