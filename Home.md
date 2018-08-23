@@ -5,25 +5,6 @@
 [![GitHub forks](https://img.shields.io/github/forks/rzr/webthing-iotjs.svg?style=social&label=Fork&maxAge=2592000)](https://GitHub.com/rzr/webthing-iotjs/network/)
 
 
-## STATUS: WORK IN PROGRESS ##
-
-This document is still in draft state, but review is always welcome,
-if you try to replicate it and stuck on missing instructions
-I would appreciate that you file issues
-or even better make pull request (just edit in github) that insert "TODO marks" in following chapters, like:
-
-* TODO: please explain more this chapter and then remove this TODO line
-
-Support is also possible, ask in:
-
-* https://github.com/rzr/webthing-iotjs
-* irc://irc.mozilla.org/#iot
-
-This material is expected to be presented at MozFest 2018:
-
-* https://github.com/MozillaFestival/mozfest-program-2018/issues/690
-
-
 ## DEMO: ##
 
 For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
@@ -46,20 +27,6 @@ This Web of Thing demo "world first smart orchid ever" is not that new, I am sur
 but I hope those hints will inspire you to create different projects, let it know.
 
 * https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/
-
-
-## DISCLAIMER: ##
-
-This guide will focus mostly on using iotjs to build webthings, but more hints are shared for [[Extra]] parts.
-
-Instead of freezing "quick and dirty" demo code.
-I preferred to split demo in several smaller independents parts and upstream the most I can
-and then provide support on mainline branches.
-
-Upstreaming can be a slow process,
-so I will be also share some development branches,
-but they are expected to move,
-since I am continuously catching up upstream.
 
 
 ## INTRODUCTION: ##
@@ -323,6 +290,7 @@ Here are [[Extra]] hints for demos parts not specific to IoT.js:
 * https://s-opensource.org/tag/mozilla
 * https://s-opensource.org/category/internet-of-things/
 * https://www.npmjs.com/~rzr
+* https://github.com/MozillaFestival/mozfest-program-2018/issues/690
 
 
 ## LICENSE ##
