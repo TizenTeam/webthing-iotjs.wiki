@@ -350,14 +350,14 @@ Anyway I've found a workaround:
   * https://github.com/mozilla-iot/gateway/pull/1249# (Status: In progress)
 
 
-It can be applied on current release 0.5.0 :
+Those patches can be applied on current release 0.5.0 without rebuilding (just reboot once).
 
 ```sh
 git config --global user.email "you@example.com"
 git config --global user.name "Your Name"
 cd ~/mozilla-iot/gateway
 wget -c https://github.com/TizenTeam/gateway/commit/104738a9066b9a8887889967b2f3770e8566bc12.patch
-git am -i 104738a9066b9a8887889967b2f3770e8566bc12.patch
+git am 104738a9066b9a8887889967b2f3770e8566bc12.patch
 
 wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
