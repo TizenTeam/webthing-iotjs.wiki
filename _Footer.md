@@ -44,3 +44,7 @@ Reference documentation is at:
 Community contributions are welcome at:
 
 * https://github.com/tizenteam/webthing-iotjs/wiki
+
+Licence: 
+
+* https://creativecommons.org/licenses/by-sa/4.0/
