@@ -125,6 +125,97 @@ version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n 
 sudo apt-get install -y --allow-unauthenticated iotjs-snapshot=$version iotjs=$version
 ```
 
+You can check if IoT.js is properly installed using:
+
+```sh
+cat example.js
+console.log(process);
+
+iotjs example.js
+```
+
+It will just log some environment info:
+
+```
+{
+  "env": {
+    "HOME": "/home/rzr",
+    "IOTJS_PATH": "",
+    "IOTJS_ENV": "",
+    "IOTJS_EXTRA_MODULE_PATH": "",
+    "IOTJS_WORKING_DIR_PATH": ""
+  },
+  "builtin_modules": {
+    "adc": true,
+// (...)
+}
+```
+
+```sh
+iotjs example/simplest-thing.js 
+# Usage:
+# 
+# iotjs example/simplest-thing.js [port]
+# 
+# Try:
+# curl -X PUT -H 'Content-Type: application/json' --data '{"on": true }' http://localhost:8888/properties/on
+```
+
+In other shell, you can query the thing description with a single HTTP request:
+
+```sh
+curl http://localhost:8888 | jq
+
+{
+  "name": "ActuatorExample",
+  "href": "/",
+  "@context": "https://iot.mozilla.org/schemas",
+  "@type": [
+    "OnOffSwitch"
+  ],
+  "properties": {
+    "on": {
+      "@type": "OnOffProperty",
+      "label": "On/Off",
+      "type": "boolean",
+      "description": "Whether the output is changed",
+      "href": "/properties/on"
+    }
+  },
+  "links": [
+    {
+      "rel": "properties",
+      "href": "/properties"
+    }
+  ],
+  "description": "An actuator example that just log"
+}
+```
+
+The description is composed of a name, type and a single property which can be read used using HTTP GET verb:
+
+```sh
+curl http://localhost:8888/properties/on
+# {"on": true}
+```
+
+Or changed using HTTP PUT verb:
+
+```sh
+curl -X PUT -H 'Content-Type: application/json' --data '{"on": false }' http://localhost:8888/properties/on
+# {"on":false}
+```
+Then check more advanced examples: 
+* single-thing: simulating a lamp
+* multiple-things: simulating a humidity [[Sensor]]:
+
+```sh
+iotjs example/multiple-things
+# setting new humidity level: 2.5340406503664528
+# setting new humidity level: 3.0056843458792635
+# (...)
+```
+
 
 #### WEBTHING-IOTJS ON RASPBIAN: ####
 
@@ -145,9 +236,9 @@ For developer conveinance previous instructions are also verified in a docker co
 
 ```sh
 sudo=sudo # if docker not configured for user
-project="gateway"
-url="https://github.com/tizenteam/${project}"
-branch="sandbox/rzr/devel/docker/master"
+project="webthing-iotjs"
+url="https://github.com/rzr/${project}"
+branch="sandbox/rzr/iotjs/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 image="ubuntu:18.04" # Or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
@@ -155,25 +246,38 @@ time $sudo docker-compose up
 ```
 
 Expected log:
-```
-web_1  | 2018-08-23 09:58:08.088 HTTP server listening on port 8080
-```
-
-Then you can browse the welcome page on unprivileged port 8080 (on loopback or host's IPs):
-
-* URL: http://localhost:8080/
 
 ```
-Welcome
+Creating network "webthingiotjs_default" with the default driver
+Building web
+Step 1/15 : FROM ubuntu:18.04
+(...)
+Step 12/15 : RUN echo "#log: ${project}: Preparing sources"   && set -x   && make setup   && make   && make check   && sync
+ ---> Running in b69facc67b6e
++ make setup
+#log: webthing-iotjs: Preparing sources
+iotjs -h || echo "log: Should have printed iotjs's usage..."
+Usage: iotjs [options] {FILE | FILE.js} [arguments]
+(...)
+ ---> Running in d2428c8468b8
+Removing intermediate container d2428c8468b8
+ ---> de6408a5d31f
+Successfully built de6408a5d31f
+Successfully tagged webthingiotjs_web:latest
 
-Choose a secure web address for your gateway:
-.mozilla-iot.org
+Creating webthingiotjs_web_1 ... 
+Creating webthingiotjs_web_1 ... done
+Attaching to webthingiotjs_web_1
+web_1  | iotjs example/multiple-things.js
+web_1  | setting new humidity level: 8.178182286316906
+web_1  | setting new humidity level: 3.371208683777668
+web_1  | setting new humidity level: 22.527728818490377
 
-Skip 
 ```
 
+For reference check docker file source:
 
-* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile
+* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/master/Dockerfile
 * https://hub.docker.com/_/debian/
 
 
