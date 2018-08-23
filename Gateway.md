@@ -279,7 +279,6 @@ Expected log:
 
 ```sh
 time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
-time $sudo docker-compose up
 + npm install yarn
 Illegal instruction (core dumped)
 ```
