@@ -423,7 +423,8 @@ from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
 More info about this device:
 
 * https://www.artik.io/
-
+* https://www.artik.io/modules/artik-710/
+* https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/
 
 
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
