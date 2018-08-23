@@ -59,14 +59,14 @@ I shared this short video about different webthings working along.
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
-Many technologies were involved:
+Many components were demonstrated as proof of [[Concept]]:
 
-* mozilla-iot-gateway: [[Gateway]] on RaspberryPI (or ARTIK720)
-* webthing-node: used on Linux as clap [[Sensor]] thing and mastodon thing (see [[Extra]] page)
-* mastodon-lite: on RaspberryPI or IoT.js (see [[Extra]] page)
-* webthing-iotjs: on [[TizenRT]] on ARTIK's LED at end of video
-* webthing-arduino: on ESP8266 and Arduino (see [[Extra]] page)
-* mozilla-iot-generic-sensor-adapter: I2C [[Sensor]] on RaspberryPI
+* [[Gateway]]: using mozilla-iot-gateway on RaspberryPI (or ARTIK7)
+* [[Social]]: mastodon-lite running on IoT.js (notification alert on RaspbberyPi)
+* [[TizenRT]]: webthing-iotjs running on ARTIK05x (LEDs at end of video)
+* [[Sensor]]: webthing-node used to monitor the clap [[Sensor]] (on RaspbberyPi/Linux)
+** Also mozilla-iot-generic-sensor-adapter is used for AmbientLight and Temperature on (RaspberryPi I2C)
+* [[Extra]]: webthing-arduino for moisture sensor and RGB lamp on ESP8266,
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
