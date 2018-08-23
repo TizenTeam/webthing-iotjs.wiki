@@ -197,7 +197,12 @@ mkdir -p ~/mozilla-iot ; cd ~/mozilla-iot
 git clone --recursive https://github.com/mozilla-iot/gateway ; cd gateway
 npm install yarn
 yarn
+yarn start
 ```
+
+Then you can browse the welcome page on unprivileged port 8080 (on loopback or host's IPs):
+
+* URL: http://localhost:8080/
 
 
 ### MOZILLA IOT GATEWAY ON DOCKER: ###
@@ -215,16 +220,62 @@ project="gateway"
 url="https://github.com/tizenteam/${project}"
 branch="sandbox/rzr/devel/artik/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
-image="ubuntu:18.04" # or debian:latest
+image="ubuntu:18.04" # or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
 ```
 
-On benefit of having docker files in sources, 
-is that project can be built on reference OS,
-and be deployed on any as long as docker is supported.
 
-This could be good also for tracking regressions (using git-bisect ?).
+Expected log:
+```
+Starting gateway_web_1 ... 
+Starting gateway_web_1
+(...)
++ nvm_echo 0.33.8
++ command printf '%s\n' 0.33.8
+0.33.8
++ echo 'node version'
++ node --version
+node version
+v8.11.4
+npm version
++ echo 'npm version'
++ npm --version
+5.6.0
++ echo 'Starting gateway ...'
++ npm start -- --check-wifi
+Starting gateway ...
+
+> things-gateway@0.5.0 start /root/mozilla-iot/gateway
+> webpack && node build/gateway.js "--check-wifi"
+(...)
+web_1  | 2018-08-23 10:06:21.249 HTTP server listening on port 8080
+web_1  | 2018-08-23 10:06:21.262 DNS config is: fb2d8ee911af
+web_1  | 2018-08-23 10:06:21.262 Service Discovery: changing profile - local domain is now: fb2d8ee911af
+web_1  | 2018-08-23 10:06:21.310 Service Discovery: state changed to: true
+web_1  | 2018-08-23 10:06:31.262 Checking for add-on updates...
+(...)
+```
+
+Then you can browse the welcome page on unprivileged port 8080 (on loopback or host's IPs):
+
+* URL: http://localhost:8080/
+
+```
+Welcome
+
+Choose a secure web address for your gateway:
+.mozilla-iot.org
+
+Skip 
+```
+
+
+    On benefit of having docker files in sources, 
+    is that project can be built on reference OS,
+    and be deployed on any as long as docker is supported.
+
+    This could be good also for tracking regressions (using git-bisect ?).
 
 
 ### USE DOCKER IMAGE: ###
