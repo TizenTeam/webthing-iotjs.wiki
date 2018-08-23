@@ -116,16 +116,37 @@ Message also published:
 
 Then it's also easy to implement a webthing actuator which post generic messages to the social media:
 
-* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/mastodon-thing.js
+* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/mastodon-thing/mastodon-thing.js
 
 
-This webthing just broadcast a generic "value' like demonstrated earlier, on demo it worked on node (but it should be trivial to rebase on webthing-iotjs).
+This webthing just broadcast a generic "value' like demonstrated earlier, 
+on demo it worked on node but I am going to explain how to use it using IoT.js:
 
-Message was posted to:
+
+```sh
+project='webthing-iotjs'
+url="https://github.com/rzr/$project"
+branch='sandbox/rzr/iotjs/devel/master'
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+make -C example/mastodon-thing run
+```
+
+It will install modules setup env run start server and reuse your credentials file created earlier:
+
+```
+IOTJS_EXTRA_MODULE_PATH=~/webthing-iotjs/example/mastodon-thing/../..:node_modules iotjs mastodon-thing.js
+Usage:
+
+ iotjs mastodon-thing.js [port]
+
+Try:
+
+curl -X PUT -H 'Content-Type: application/json' --data '{"level": 42}' "http://localhost:8888/properties/level"
+```
+
+As suggested you can try and see posted message at:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
-
-All the magic is the rule engine to trigger event (here if too dry (Arduino [[Sensor]]) then post a user message).
 
 
 For reference following development branch was deployed 
@@ -171,10 +192,12 @@ And message posted to the WWW:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
-Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
+All the magic is the rule engine to link the [[Extra]] "Arduino [[Sensor]]" to the "Social Actuator" (to post a user message).
 
-Then logically "wire" the [[Sensor]] to this Actuator using [[Gateway]] rule engine (I used <20 condition) ,
-as previously shown using other I2C sensors, watch linked video:
+So you need to logically "wire" [[Sensor]] to Actuator on the [[Gateway]] dashboard, 
+(I used <20 condition).
+
+Watch linked video on other I2C sensors this is the same UI:
 
 * https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
