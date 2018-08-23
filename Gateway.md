@@ -72,7 +72,7 @@ which is running on port 80 (and also 8080):
 
 It will redirect you to a page to configure WiFi:
 
-    URL: http://gateway.local/
+* URL: http://gateway.local/
     Welcome
     Connect to a WiFi network?
     FreeWifi_secure
@@ -83,7 +83,7 @@ It will redirect you to a page to configure WiFi:
 
 We can skip it for now:
 
-    URL: http://gateway.local/connecting
+* URL: http://gateway.local/connecting
     WiFi setup skipped
     The gateway is now being started.
     Navigate to gateway.local in your web browser
@@ -99,7 +99,7 @@ The gateway can be registered on mozilla.org for remote management, but we can s
 
 Then administrator is now welcome to register new users:
 
-    URL: http://gateway.local/signup/
+* URL: http://gateway.local/signup/
     Mozilla IoT
     Welcome
     Create your first user account:
@@ -111,7 +111,7 @@ Then administrator is now welcome to register new users:
 
 And we’re ready to use it:
 
-    URL: http://gateway.local/things
+* URL: http://gateway.local/things
     Mozilla IoT
     No devices yet. Click + to scan for available devices.
     Things
@@ -131,14 +131,14 @@ First hit the “burger menu” icon, go to settings page, and then go to the ad
 
 Here you can enable a “Virtual Things” adapter:
 
-    URL: http://gateway.local/settings/addons/
+* URL: http://gateway.local/settings/addons/
     virtual-things-adapter 0.1.4
     Mozilla IoT Virtual Things Adapter
     by Mozilla IoT
 
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
-    URL: http://gateway.local/settings/adapters
+* URL: http://gateway.local/settings/adapters
     VirtualThingsAdapter
     virtual-things
     ThingURLAdapter
@@ -148,7 +148,7 @@ You can then go back to the 1st Things page (it’s the first entry in the menu)
 
 We can start adding “things” by pressing the bottom menu.
 
-    URL: http://gateway.local/things
+* URL: http://gateway.local/things
     Virtual On/Off Color Light
     Color Light
     Save
