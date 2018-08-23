@@ -7,7 +7,7 @@ WebThings are not standalone, even if they are serving REST API,
 they must be connected to a Gateway to become smarter and behave along others things, events 
 or just user control thought the Web GUI or [[WebApp]].
 
-Gatewy is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
+Gateway is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
 
 The Raspberry Pi 3 is the reference platform,
 but it should be possible to port to other single board computers (like ARTIK, etc).
@@ -25,9 +25,13 @@ Once installed, we will check by adding virtual things to dashboard (using "virt
 
 Mozilla Gateway 0.5 has been just released, here are the step to install it on RaspberryPi 3 (or 2).
 
-You need to download the Raspbian based gateway-0.5.0.img.zip and dump it to SD card.
+To get started,
+first download Raspbian based archive gateway-0.5.0.img.zip
+and then dump it to SD card
+according to these straightforward instructions:
 
-```
+```sh
+sudo apt-get install funzip wget sudo time # TODO: adapt on other OS different than Debian
 version='0.5.0' # file is 0.9GiB but expended to 2.98GiB
 url="$baseurl/download/${version}/gateway-${version}.img.zip"
 disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
@@ -38,33 +42,30 @@ sync
 Then place sdcard in RPi, and let it boot, 
 if ethernet is wired, after some minutes you should be able to login.
 
-The post will explain how to get started and how to establish basic automation using I2C sensors and actuators on gateway’s device (without any cloud connectivity).
-
-To get started, first install the gateway according to these straightforward instructions:
-Prepare SD Card
-
-You need to download the Raspbian based gateway-0.4.0.img.zip (1GB archive) and dump it to SD card (2.6GB min).
-
-lsblk # Identify your sdcard adapter ie:
-disk=/dev/disk/by-id/usb-Generic-TODO
-url=https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
-wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
 
 
 #### FIRST BOOT: ####
 
-Next, install the SD card in your Raspberry PI 3 (Older RPis could work too, particularly if you have a wifi adapter).
+Next, place the SD card in your Raspberry PI 3
+(Older RPis could work too, particularly if you have a wifi adapter, but it's not mandatory).
 
-When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using mDNS (multicast DNS)
+When it has completed the first boot,
+you can check that the Avahi daemon is registering "gateway.local" using mDNS (multicast DNS):
 
 ```
 ping gateway.local
+# PING gateway.local (192.168.1.28) 56(84) bytes of data.
+# 64 bytes from b827XXXXXXXX.mac (192.168.1.28): icmp_seq=1 ttl=64 time=0.758 ms
 ```
+
+Note that If a WiFi adapter is available a WiFi open acess point should be visible too
+and you can connect to it too to configure WiFi credentials to onboard it in your LAN
+(we'll skip this for now).
+
 
 #### LOG IN: ####
 
-
-You should now be able to access the web server, which is running on port 8080 (earlier version used 80):
+After a couple of minutes you should be able to access the web server, which is running on port 8080 (earlier version used 80):
 
 * http://gateway.local:8080/
 
