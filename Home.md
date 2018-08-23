@@ -84,18 +84,88 @@ if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 
 #### IOTJS ON DEBIAN: ####
 
-Even if iotjs-1.0 landed in debian,
-we'll use a snapshot version
-(<a href='https://github.com/Samsung/iotjs/pull/1400'>to enable all features in full profile</a>)
+Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
 
 * https://packages.qa.debian.org/i/iotjs.html
+* https://launchpad.net/ubuntu/+source/iotjs
+* http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
+
+
+We'll use a snapshot version 
+(
+<a href='https://github.com/Samsung/iotjs/pull/1400'>
+to enable all features in full profile
+</a>
+)
+
+The snapshot package can be installed from community repo:
+
 * https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
+
+
+Let's add a third party source and install snapshot package
+(that would eventually "downgrade" iotjs to unreleased version):
+
+
+```sh
+sudo sync 
+sudo apt-get update -y
+sudo apt-get install -y gnupg
+cat /etc/os-release
+distro="Debian_9.0" # TODO: or adapt to supported OS
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
+file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
+echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
+curl "$url/Release.key" | apt-key add -
+sudo apt-get update -y
+apt-cache show iotjs
+apt-cache show iotjs-snapshot
+package=iotjs-snapshot
+version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-unauthenticated iotjs-snapshot=$version iotjs=$version
+```
+
+
+#### WEBTHING-IOTJS ON RASPBIAN: ####
+
+Just install IoT.js snapshot package like we did for Debian
+but using this repository as source:
+
+* https://dl.bintray.com/rzr/raspbian-9-armhf/
+
+More details at:
+
+* https://s-opensource.org/2018/03/13/using-iotjs-raspberrypi0/
+* https://s-opensource.org/2018/04/20/iot-js-landed-raspbian/
+
+
+#### WEBTHING-IOTJS ON DOCKER: ####
+
+For developer conveinance previous instructions are also verified in a docker container
+
+```sh
+sudo=sudo # if docker not configured for user
+project="gateway"
+url="https://github.com/tizenteam/${project}"
+branch="sandbox/rzr/devel/docker/master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="ubuntu:18.04" # Or debian:latest ...
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+time $sudo docker-compose up
+```
+
+
+* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile
+* https://hub.docker.com/_/debian/
+
 
 
 #### IOTJS ON ARTIK710: ####
 
-Several OS are supported on this device, mine was on Fedora-24, now support moved to Ubuntu,
-some might also use Tizen too,
+Several OS are supported on this device, mine was on Fedora-24, 
+now support moved to Ubuntu,
+some might also use Tizen too.
+
 So for now we'll use Debian in a docker container mounted on external USB disk (4GB) and an other for swap
 
 ```shell
@@ -218,20 +288,6 @@ More info about this device:
 
 [![artik710.png](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu.jpg)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
 
-
-#### WEBTHING-IOTJS ON RASPBIAN: ####
-
-Just install IoT.js
-
-* https://s-opensource.org/2018/03/13/using-iotjs-raspberrypi0/
-* https://dl.bintray.com/rzr/raspbian-9-armhf/
-
-See general instructions above.
-
-
-#### WEBTHING-IOTJS ON DOCKER: ####
-
-* https://hub.docker.com/_/debian/
 
 
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
