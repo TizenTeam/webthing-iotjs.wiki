@@ -171,15 +171,14 @@ And message posted to the WWW:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
+Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
 
 Then logically "wire" the [[Sensor]] to this Actuator using [[Gateway]] rule engine (I used <20 condition) ,
-as previously shown using other I2C sensors:
-
+as previously shown using other I2C sensors, watch linked video:
 
 * https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
-Note, "Smart Orchid" strings were hard coded, but a string property could be changed from WoT.
 
