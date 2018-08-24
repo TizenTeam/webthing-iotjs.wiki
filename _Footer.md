@@ -1,9 +1,11 @@
 ## LOST ? ##
 
 Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for using IoT.js
-then [[Social]] and [[Sensor]], or [[Extra]] parts like [[WebApp]] (for Tizen or PWA).
+then [[Social]] and [[Sensor]], 
+or [[Extra]] parts like [[WebApp]] (for Tizen or PWA)
+or [[MCU]] info about running on other microcontrollers not supported by [[TizenRT]].
 
-While [[Home]] will focus mostly on using iotjs to build webthings (on GNU/Linux or [[TizenRT]] for ARTIK05X devices).
+While [[Home]] focus mostly on using iotjs to build webthings (on GNU/Linux or [[TizenRT]] for ARTIK05X devices).
 
 
 ## FEEDBACK: WELCOME ##
