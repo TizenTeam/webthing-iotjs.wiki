@@ -25,7 +25,7 @@ Although it is functional, it has some limitations that worth to be known:
 
 * MDNS is not supported yet, so no auto discovery of devices so URL should be added from UI.
 * Websockets are not implemented yet, while IoT.js recently introduced WS, it's not used yet.
-* Actions and Events are also dropped as not critical.
+* Actions and Events are also dropped (it's not critical for basic use).
 
 It can run on many devices such as regular Linux system but maybe not your favorite MCU
 other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
@@ -52,14 +52,14 @@ to avoid generated overhead using transpiliers such as babel.
 
 ## DEMO: ##
 
-For [Demo Concept and Architecture](Concept), please visit [[Concept]] page
+For [Demo Concept and Architecture](Concept) overview, please visit [[Concept]] page
 
 I shared this short video about different webthings working along.
 
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
-Many components were demonstrated as proof of [[Concept]]:
+Many components were demonstrated as proof of [[Concept]], each will be documented separately:
 
 * [[Gateway]]: using mozilla-iot-gateway on RaspberryPI (or ARTIK7)
 * [[Social]]: mastodon-lite running on IoT.js (notification alert on RaspbberyPi)
@@ -232,6 +232,45 @@ Just install IoT.js snapshot package like we did for Debian
 but using this repository as source:
 
 * https://dl.bintray.com/rzr/raspbian-9-armhf/
+
+
+Precompiled package can be installed to system using those commands:
+
+```sh
+url='https://dl.bintray.com/rzr/raspbian-9-armhf'
+source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
+package="iotjs"
+
+echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
+sudo apt-get update -y
+apt-cache search ${package=}
+version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-unauthenticated ${package}-snapshot=$version ${package}=$version
+
+/usr/bin/iotjs
+Usage: iotjs [options] {script | script.js} [arguments]
+```
+
+Then we can run a webthing server, this one is simulating a switch actuator
+that can be changed with HTTP PUT request:
+
+```sh
+iotjs  example/simplest-thing
+
+curl -X PUT -H 'Content-Type: application/json' --data '{"on": false }' http://localhost:8888/properties/on
+# {"on":false}
+
+curl http://localhost:8888/properties/on
+# {"on":false}
+```
+
+Back to the "Smart Orchid" demo,
+while showing interactions between the RaspberryPi's button 
+and ARTIK05x's on board LED (also running an a webthing-iot on [[TizenRT]].
+
+Note that when real time monitoring is needed (for [[Sensors]])
+you may consider to use webthing-node which is fully supporting websockets.
+this is demonstrated by "Clap [[Sensor]]" part of "Smart Orchid" demo
 
 More details at:
 
@@ -429,10 +468,20 @@ More info about this device:
 
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
 
-You can also try a blinky example on Intel Edison (x86),
+You can also try a blinky example on Intel Edison (x86) on Jubilinux (a community Debian port)
 by following instructions on this blog post:
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
+
+For reference the simplest thing was used as base to manage GPIO (as output):
+
+````sh
+project=webthing-node
+url=https://github.com/tizenteam/webthing-node
+branch=sandbox/rzr/devel/iotjs/master
+git clone $url -b $branch --recursive --depth 1 $url ; cd $project
+iotjs example/simplest-thing.js
+```
 
 [![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
@@ -497,6 +546,6 @@ So for now consider this master branch unstable.
 * https://github.com/MozillaFestival/mozfest-program-2018/issues/690
 
 
-## LICENSE ##
+## LICENSE: CC-BY-SA-4.0  ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
