@@ -7,5 +7,5 @@
 * [[TizenRT]]: webthing-iotjs on ARTIK05x
 * [[Sensor]]: Physical interactions
 * [[Extra]]: Extra hints:
-  * [[MCU]] : About microcontrollers not supported by [[TizenRT]
+  * [[MCU]] : About microcontrollers not supported by [[TizenRT]]
   * [[WebApp]]: Alternate browser (Tizen and PWA)
