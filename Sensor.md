@@ -89,7 +89,7 @@ If using nodejs and gpio's module this example can be used as base on GPIO11 (he
 
 ### CLAP SENSOR: ###
 
-"Smart Orchid Demo" showed a "Clap sensor", which is basically just a GPIO input of KY-037's digital pin
+"Smart Orchid Demo" showed a "Clap sensor", which is basically just a GPIO input of KY-037's digital pin:
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/toggle-gpio-binary-sensor-thing.js
 
