@@ -93,7 +93,8 @@ Many components were demonstrated as proof of [[Concept]], each will be document
 * [[TizenRT]]: webthing-iotjs running on ARTIK05x (LEDs at end of video)
 * [[Sensor]]: webthing-node used to monitor the clap [[Sensor]] (on RaspbberyPi/Linux)
   * Also mozilla-iot-generic-sensor-adapter is used for AmbientLight and Temperature on (RaspberryPi I2C)
-* [[Extra]]: webthing-arduino for moisture sensor and RGB lamp on ESP8266,
+* [[MCU]]: webthing-arduino for moisture sensor and RGB lamp on ESP8266,
+* [[WebApp]]: webthings-webapp as standalone WebApp, for browsers supporting PWA (SamsungInternet), or Tizen/WGT local app.
 
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
