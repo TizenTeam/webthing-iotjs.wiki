@@ -27,6 +27,9 @@ Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
 (this is demonstrated by "Clap Sensor" part of "Smart Orchid" demo).
 
+* https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/11
+* https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-11-638.jpg
+
 
 ## DEMO: ##
 
@@ -137,6 +140,8 @@ since my fixes were upstreamed.
 
 Now you can try to create webthings,
 I suggest to start making them for supported Node.js and then port to IoT.js (in development).
+
+* https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/12
 
 
 ## STATUS: UPSTREAMING ##
