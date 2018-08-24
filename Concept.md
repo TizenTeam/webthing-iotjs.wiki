@@ -67,7 +67,7 @@ Basically we have created a rental holiday use case to discuss **"things" owners
 
 ![uc.png](./file/image/uc.png)
 
-The diagram below shows an example of User Interface from our demo on a third party application requesting consent from the Things' owner.
+The diagram below shows an example of User Interface from our demo on a third party application requesting consent from the Things' owner ([[Sensor]] and actuators).
 
 ![ui.png](./file/image/ui.png)
 
