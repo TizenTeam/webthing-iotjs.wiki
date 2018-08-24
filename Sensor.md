@@ -112,10 +112,9 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 
 Note: It's possible to use I2C sensors on IoT.js
 but since some sensors changes are not yet upstreamed
+this chapter starts to explain the currently supported use.
 
-This chapter start to explain to current supported use:
-
-I2C sensors were connected to RaspberryPi's bus of [[Gateway]] (using Node,js runtime),
+In "Smart Orchid demo" "I2C sensors were connected to RaspberryPi's bus of [[Gateway]] (using Node,js runtime),
 then the "Generic sensors adapter" was installed as [[Gateway]]'s addon (released since mozilla-iot-gateway-0.4).
 
 * https://github.com/rzr/mozilla-iot-generic-sensors-adapter/
@@ -123,9 +122,8 @@ then the "Generic sensors adapter" was installed as [[Gateway]]'s addon (release
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
-
 The adapter is built on a high level wrapper abstract drivers,
-So "generic-sensor-lite" module can be also used outside [[Gateway]],
+o "generic-sensor-lite" module can be also used outside [[Gateway]],
 check more detail on project page:
 
 * https://github.com/rzr/generic-sensors-lite
@@ -137,9 +135,8 @@ community implemented drivers,
 which are supported by NPM community,
 since my fixes were upstreamed.
 
-
 Now you can try to create webthings,
-I suggest to start making them for supported Node.js and then port to IoT.js (in developement).
+I suggest to start making them for supported Node.js and then port to IoT.js (in development).
 
 
 ## IO RESOURCES: ##
