@@ -21,6 +21,7 @@ but more hints will shared anyway.
 
 Once installed, we will check by adding virtual things to dashboard (using "virtual-adapter").
 
+
 ### USING MOZILLA IOT GATEWAY ###
 
 
