@@ -14,7 +14,7 @@ W3C published a "Activity Pub" specification,
 it was then implemented into Mastodon FLOSS
 (also GNUsocial, StatusNet ...), this is what is going to be explained.
 
-But if you don't know about it you're welcome to join now and practice it:
+But if you don't know about it you're welcome to join now and practice it (ping @TizenHelper):
 
 * https://joinmastodon.org/
 * https://en.wikipedia.org/wiki/Mastodon_(software)
