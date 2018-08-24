@@ -13,16 +13,17 @@ In 2017 Mozilla announced intentions to provide a framework to connect “things
 
 [![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
 
-In early 2018 [[Gateway]] was released to public and SDK to connect nodes things.
-
+In early 2018 [[Gateway]] was released to public and SDK to connect things to it.
+    
 [![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
-So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT).
+So called Webthings are serving resources using Web technologies (WebOfThings or WoT).
 
-Several languages are supported including javascript:
+Several languages are supported (including javascript):
 
-* https://github.com/mozilla-iot/webthing-node
 * https://iot.mozilla.org/
+* https://iot.mozilla.org/things/
+* https://github.com/mozilla-iot/webthing-node
 
 Node.js is used to build and run WebThings that are designed to be connected to [[Gateway]] 
 and controled by only owner or eventually shared.
@@ -42,11 +43,8 @@ targeting constrained devices for IoT applications.
 
 [![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
 
-
 As IoT.js try to mimic Node.js, this Webthing library wants to align to webthing-node (designed for Node.js)
 too, so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
-
-
 
 Although it is functional, it has some limitations that worth to be known:
 
