@@ -326,7 +326,7 @@ Expected log:
 
 
 * TODO: build a docker image on ARTIK720 (armhf) device:
-
+  
 ```sh
 time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 + npm install yarn
