@@ -7,19 +7,43 @@
 
 ## INTRODUCTION: ##
 
-So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT),
-Mozilla Thing project is providing a [[Gateway]] and various SDK for several languages (including javascript).
-
 For more insights on this "Privacy by design" Thing project, read [[Concept]] page.
 
-Webthing-iotjs is a fork of webthing-node (designed for Node.js)
-that was adapted for IoT.js runtime
-(powered by JerryScript engine for constrained devices):
+In 2017 Mozilla announced intentions to provide a framework to connect “things” to the web in a safe, secure and interoperable way.
 
-* https://iot.mozilla.org/
+[![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
+
+In early 2018 [[Gatweway]] was released to public and SDK to connect nodes things.
+
+[![ThingsGateway])(https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)(https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
+
+
+So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT).
+
+Several languages are supported including javascript:
+
 * https://github.com/mozilla-iot/webthing-node
+* https://iot.mozilla.org/
+
+Node.js is used to build and run WebThings that are designed to be connected to [[Gateway]] 
+and controled by only owner or eventually shared.
+
+Technically Node.js is working fine a many single board computers running on GNU/Linux 
+like popular RaspberryPi or high range ARTIK boards (5, 10, 7 etc but not 0 series).
+
+Mozilla is also supporting low range [[MCU]] like Arduino or ESP
+but using baremetal development (using a different language: C/C++).
+
+Webthing-iotjs project is trying to support both range of devices with the same code base,
+this is possible thanks to IoT.js runtime powered by Jerryscript engine 
+targeting constrained devices.
+
 * http://www.iotjs.net/
 * http://jerryscript.net/
+
+
+As IoT.js try to mimic Node.js, this Webthing library wants to align to webthing-node (designed for Node.js)
+too, so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
 
 Although it is functional, it has some limitations that worth to be known:
 
@@ -27,7 +51,7 @@ Although it is functional, it has some limitations that worth to be known:
 * Websockets are not implemented yet, while IoT.js recently introduced WS, it's not used yet.
 * Actions and Events are also dropped (it's not critical for basic use).
 
-It can run on many devices such as regular Linux system but maybe not your favorite MCU
+It can run on many devices such as regular Linux system but maybe not your favorite [[MCU]]
 other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
 you could try to compare to Arduino, but I wouldn't dare.
 
