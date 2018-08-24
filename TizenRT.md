@@ -8,9 +8,9 @@ with rich rendering, it's not designed to target low end IoT devices or baterry 
 
 Tizen:RT wants to address more devices and reusing API or concepts deployed in his older brother.
 
-[![TizenRT](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-6-638.jpg#tizenrt)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/10)
-
 If you are interested for a summary overview check this short presentation of TizenRT:
+
+[![TizenRT](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-6-638.jpg#tizenrt)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/6)
 
 * https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices
 * https://archive.fosdem.org/2018/schedule/event/tizen_rt/
@@ -40,7 +40,7 @@ you'll have to manually do extra following steps:
 
 ### SETUP TIZEN:RT ENV ###
 
-If hurry you can skip this step and rely on helper scripts explaines in next ARTIK chapter.
+If hurry you can skip this step and rely on helper scripts explaines in later ARTIK chapter.
 
 Or follow the supported documentation, to install tools and build and deploy sample image.
 
