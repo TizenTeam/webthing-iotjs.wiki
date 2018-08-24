@@ -48,23 +48,24 @@ To recap here are all elements we will explain in following chapters:
 * Actuator RGB Lamp on ESP8266
 
 
-### ON/OFF ACTUATORS ###
+### ON/OFF ACTUATORS: ###
 
-## LED ###
+## LED ACTUATOR: ###
 
 There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
 
 
-## RELAY ##
+## RELAY ACTUATOR: ##
 
-If you can turn on a LED then it is easy to control a relay, that can power an other device,
-
-Demo was using [[Gateway]]'s GPIO Adapter, and demo's USB fan is self powered and controled by "Flex RaspberryPi's hat",
-you can also make an electronic circuit or use standalone module.
+If you can turn on a LED then code is same to control a relay that can power an other device.
+All you need is to use or build an electronic circuit or use standalone module, like "Flex RaspberryPi's hat":
 
 [![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
+
+
+"Smart Orchid Demo" was using [[Gateway]]'s GPIO Adapter, and relay is turning an USB fan (powered by 5V source).
 
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
@@ -73,9 +74,9 @@ Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it
 * https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/28
 
 
-## ON/OFF SENSORS ##
+## ON/OFF SENSORS: ##
 
-### BUTTONS SENSOR ###
+### BUTTONS SENSOR: ###
 
 There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
@@ -86,7 +87,7 @@ If using nodejs and gpio's module this example can be used as base on GPIO11 (he
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/gpio-binary-sensor-thing.js
 
 
-### CLAP SENSOR ###
+### CLAP SENSOR: ###
 
 "Smart Orchid Demo" showed a "Clap sensor", which is basically just a GPIO input of KY-037's digital pin
 
@@ -107,7 +108,7 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 
 
 
-## GENERIC SENSORS ADAPTER ##
+## GENERIC SENSORS: ##
 
 Note: It's possible to use I2C sensors on IoT.js
 but since some sensors changes are not yet upstreamed
