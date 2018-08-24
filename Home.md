@@ -17,7 +17,6 @@ In early 2018 [[Gatweway]] was released to public and SDK to connect nodes thing
 
 [![ThingsGateway])(https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)(https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
-
 So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT).
 
 Several languages are supported including javascript:
@@ -36,14 +35,18 @@ but using baremetal development (using a different language: C/C++).
 
 Webthing-iotjs project is trying to support both range of devices with the same code base,
 this is possible thanks to IoT.js runtime powered by Jerryscript engine 
-targeting constrained devices.
+targeting constrained devices connected to the IoT.
 
 * http://www.iotjs.net/
 * http://jerryscript.net/
 
+[![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
+
 
 As IoT.js try to mimic Node.js, this Webthing library wants to align to webthing-node (designed for Node.js)
 too, so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
+
+
 
 Although it is functional, it has some limitations that worth to be known:
 
