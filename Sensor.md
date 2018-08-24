@@ -44,7 +44,7 @@ To recap here are all elements we will explain in following chapters:
   (connected to earlier Actuator via [[Gateway]])
 * "Clap sensor" using webthing-node (on RaspberryPI)
 * "Ambient Light" and "Temperature" using generic-sensor-lite connected to RaspberryPi
-* "Moisture" Level Sensor on [[Extra]] Arduino board
+* "Moisture" Level Sensor on [[Extra]] Arduino [[MCU]] board
 * Actuator RGB Lamp on ESP8266
 
 
