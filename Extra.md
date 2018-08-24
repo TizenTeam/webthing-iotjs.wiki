@@ -7,9 +7,9 @@ This wiki contain extra documentation not specific to WebThings on IoT.js :
 * [[WebApp]] gives hints about creating offline webapps for browsing [[Gateway]]'s things
 * [[MCU]] page is listing some developements on Microcontrollers (Arduino, ESP, but not [[TizenRT]])
 
-While those pages mention use of IoT.js not not only.
+While those pages mention use of IoT.js not not only:
 
-* [[TizenRT]] explain how to use IoT.js on contrained devices (MPU)
-* [[Social]] explain how IoT can interact with humans with user's data contol
+* [[TizenRT]] explains how to use IoT.js on contrained devices (MPU)
+* [[Social]] explains how IoT can interact with humans with user's data contol
 * [[Sensor]] page gives more hints interacting with physical world
 
