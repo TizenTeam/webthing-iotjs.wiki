@@ -54,9 +54,8 @@ Originally when I discovered IoT.js's HTTPS module,
 I made a simple command line client to post to the Mastodon social network:
 
 * https://github.com/rzr/mastodon-lite
-* https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/10
 
-https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-10-638.jpg?cb=1521213770
+[![mastodon-lite](https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-10-638.jpg)](https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/10)
 
 
 ### USING MASTODON-LITE WITH NODE: ###
