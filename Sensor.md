@@ -139,12 +139,24 @@ Now you can try to create webthings,
 I suggest to start making them for supported Node.js and then port to IoT.js (in development).
 
 
-## IO RESOURCES: ##
+## STATUS: UPSTREAMING ##
 
+* https://github.com/miroRucka/bh1750/pull/15# (Under review)
+* https://github.com/miroRucka/bh1750/pull/14# (Merged)
+* https://github.com/miroRucka/bh1750/pull/13# (Merged)
+* https://github.com/miroRucka/bh1750/pull/10# (Released)
+
+For the record following repos were used:
+
+* https://github.com/TizenTeam/bh1750
 * https://github.com/TizenTeam/node-blinkt
 * https://github.com/TizenTeam/iotjs-modules
 * https://github.com/rzr/iotjs-async
 * https://github.com/TizenTeam/bmp085-sensor
 * https://github.com/TizenTeam/bmp085
-* https://github.com/TizenTeam/bh1750
 * https://github.com/TizenTeam/gateway
+
+
+## LICENSE: CC-BY-SA-4.0  ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
