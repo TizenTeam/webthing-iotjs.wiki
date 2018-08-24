@@ -79,10 +79,11 @@ to avoid generated overhead using transpiliers such as babel.
 
 For [Demo Concept and Architecture](Concept) overview, please visit [[Concept]] page
 
-I shared this short video about different webthings working along.
+Watch this short video about different webthings working along:
+
+* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
 Many components were demonstrated as proof of [[Concept]], each will be documented separately:
 
