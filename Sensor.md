@@ -51,16 +51,16 @@ To recap here are all elements we will explain in following chapters:
 * Actuator RGB Lamp on ESP8266
 
 
-### ON/OFF ACTUATORS: ###
+## ON/OFF ACTUATORS: ##
 
-## LED ACTUATOR: ###
+### LED ACTUATOR: ####
 
 There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
 
 
-## RELAY ACTUATOR: ##
+### RELAY ACTUATOR: ###
 
 If you can turn on a LED then code is same to control a relay that can power an other device.
 All you need is to use or build an electronic circuit or use standalone module, like "Flex RaspberryPi's hat":
@@ -85,7 +85,7 @@ There are two onboard buttons that can be used on ARTIK 05x board, check followi
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
 
-If using nodejs and gpio's module this example can be used as base on GPIO11 (here used for "Flex RaspberryPi hat"):
+If using Node.js and GPIO's module this example can be used as base on GPIO11 (here used for "Flex RaspberryPi hat"):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/gpio-binary-sensor-thing.js
 
@@ -108,7 +108,6 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 * https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/
 
 [![clap-sensing](https://hacks.mozilla.org/files/2018/02/header-500x160.png)](https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/ "Clap-sensing")
-
 
 
 ## GENERIC SENSORS: ##
