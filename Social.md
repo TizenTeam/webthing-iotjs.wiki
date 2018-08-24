@@ -33,10 +33,9 @@ Watch social part of the "Smart Orchid" demo:
 
 * When a [[Gateway]]'s rule monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] [[MCU]] Arduino)
 * When too dry rule triggers automatically a notification to user's neighbor (registered to mastodon social network)
-
-[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
+[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 
 Note, here message is public for demo purposes, but it should be private for privacy concerns
 
