@@ -10,7 +10,7 @@ Arduino boards are very popular in academics or DiY communities,
 then API were ported to other micro controllers than Atmel,
 like espresif ESP8266, ESP32 etc.
 
-Mozilla's is supporting Arduino API trough this SDK project:
+Mozilla's is supporting Arduino API for through this SDK project:
 
 * https://github.com/mozilla-iot/webthing-arduino
 
