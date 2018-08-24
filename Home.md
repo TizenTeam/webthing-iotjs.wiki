@@ -35,7 +35,7 @@ but using baremetal development (using a different language: C/C++).
 
 Webthing-iotjs project is trying to support both range of devices with the same code base,
 this is possible thanks to IoT.js runtime powered by Jerryscript engine 
-targeting constrained devices connected to the IoT.
+targeting constrained devices for IoT applications.
 
 * http://www.iotjs.net/
 * http://jerryscript.net/
