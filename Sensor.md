@@ -3,24 +3,25 @@
 
 ## INTRODUCTION: ##
 
-In IoT and embeeded world, sensors and actuators
+In IoT and embedded world, sensors and actuators
 are key components to interact with the external physical world,
-which is the base of many use case or [[Concept]].
+which is the base of many use cases or [[Concept]]s.
 
 While there is only two types of operations:
 
 * READ: Measuring some physical energy 
 * WRITE: Delivering some energy to some device that can alter an established situation
 
-Some devices are combining both, that's the reason often actuators are sometimes mixed into sensors
+Some devices are combining both,
+that's the reason sometimes actuators are sometimes mixed with sensors.
 
 To avoid any ambiguity I'll use those 2 terms:
 
-* Sensor for sensing (READ INPUT)
-* Actuator acting (WRITE OUTPUT)
+* Sensor for reading input data (sensing)
+* Actuator for writing outout data (acting)
 
-In WoT context, those 2 elements are defines as properties which could be readable or writable,
-other sementics are also used : OnOffProperty, BinarySensor, OnOffSwitch...
+In WoT context, those two elements are defined as properties which could be readable or writable,
+other semantics are also used: OnOffProperty, BinarySensor, OnOffSwitch, don't be confused.
 
 Note that when real time monitoring is needed (for [[Sensors]])
 you may consider to use webthing-node which is fully supporting websockets
@@ -43,7 +44,7 @@ To recap here are all elements we will explain in following chapters:
   (connected to earlier Actuator via [[Gateway]])
 * "Clap sensor" using webthing-node (on RaspberryPI)
 * "Ambient Light" and "Temperature" using generic-sensor-lite connected to RaspberryPi
-* "Moisture" Level Sensor on [[Extra]] arduino board
+* "Moisture" Level Sensor on [[Extra]] Arduino board
 * Actuator RGB Lamp on ESP8266
 
 
@@ -85,7 +86,7 @@ If using nodejs and gpio's module this example can be used as base on GPIO11 (he
 
 ### CLAP SENSOR ###
 
-"Smart Orchid Demo" showed a clapsensor, which is basically just a GPIO input of KY-037's digital pin
+"Smart Orchid Demo" showed a "Clap sensor", which is basically just a GPIO input of KY-037's digital pin
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/toggle-gpio-binary-sensor-thing.js
 
@@ -97,6 +98,12 @@ For the record I used this PiHat, and modified it to plug additional sensor in (
 * https://github.com/AnaviTechnology/anavi-flex/issues/1#issuecomment-274616910
 
 [![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
+
+If curious check Mozilla blog post about an alternative way to build a "Clap sensing webthing" :
+
+* https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/
+
+[![clap-sensing](https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/)](https://hacks.mozilla.org/files/2018/02/header-500x160.png "Clap-sensing")
 
 
 
