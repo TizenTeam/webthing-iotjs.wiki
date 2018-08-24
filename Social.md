@@ -22,14 +22,23 @@ But if you don't know about it you're welcome to join now and practice it:
 
 ## DEMO: ##
 
+To illustrate [[Concept]], let's try to address a generic problem:
+
+How to notify a trusted peer about a given situation ?
+
+For example, I want to send a reminder to my neighbor that my plants should 
+be watered when away for home.
+
+Watch social part of the "Smart Orchid" demo:
+
+* When a [[Gateway]]'s rule monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] Arduino)
+* When too dry rule triggers automatically a notification to user's neighbor (registered to mastodon social network)
+
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
 
 
-The social part of the "Smart Orchid" demo is when a [[Gateway]]'s rule 
-monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] Arduino)
-and if too dry it triggers automatically a notification to user's neighbor
-(here message is public for demo purposes, but it should be private for privacy concerns).
+Note, here message is public for demo purposes, but it should be private for privacy concerns
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
@@ -127,8 +136,11 @@ on demo it worked on node but I am going to explain how to use it using IoT.js:
 project='webthing-iotjs'
 url="https://github.com/rzr/$project"
 branch='sandbox/rzr/iotjs/devel/master'
-git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+mkdir -p "~/mozilla-iot/$project" ; cd "~/mozilla-iot/$project" 
+git clone --recursive --depth 1 -b "$branch" "$url" .
+cat ~/.mastodon-lite.json # Insert previously created credentials file
 make -C example/mastodon-thing run
+
 ```
 
 It will install modules setup env run start server and reuse your credentials file created earlier:
@@ -160,8 +172,8 @@ Node was used, it's very similar (note that hardcoded strings are differing):
 project='webthing-node'
 url="https://github.com/tizenteam/$project"
 branch='sandbox/rzr/devel/demo/master'
-mkdir ~/mozilla-iot/
-git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+mkdir -p "~/mozilla-iot/$project" ; cd "~/mozilla-iot/$project" 
+git clone --recursive --depth 1 -b "$branch" "$url" .
 npm install
 ```
 Then update credentials file: ~/mozilla-iot/webthing-node/.mastodon-lite and run:
