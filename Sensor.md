@@ -27,16 +27,16 @@ Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
 (this is demonstrated by "Clap Sensor" part of "Smart Orchid" demo).
 
-* https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/11
-* https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-11-638.jpg
+[![IO.js](https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-11-638.jpg)](https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/11)
 
 
 ## DEMO: ##
 
 To illustrate [[Concept]], watch Sensor part of the "Smart Orchid" demo video:
 
-[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 * https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+
+[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 
 The simplest use case is just basic interaction from the RaspberryPi's button to the artik ARTIK05x's LED.
 
