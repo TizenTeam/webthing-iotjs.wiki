@@ -1,10 +1,89 @@
-# SENSORS #
+# SENSORS AND ACTUATORS #
 
 
-## EXTRA: USING SENSORS AND ACTUATORS: ##
+## INTRODUCTION: ##
 
-Note: It's possible to use I2C sensors on IoT.js but since some sensors changes are not yet upstreamed,
-this chapter will explain using node.
+In IoT and embeeded world, sensors and actuators
+are key components to interact with the external physical world,
+which is the base of many use case or [[Concept]].
+
+While there is only two types of operations:
+
+* READ: Measuring some physical energy 
+* WRITE: Delivering some energy to some device that can alter an established situation
+
+Some devices are combining both, that's the reason often actuators are sometimes mixed into sensors
+
+To avoid any ambiguity I'll use those 2 terms:
+
+* Sensor for sensing (READ INPUT)
+* Actuator acting (WRITE OUTPUT)
+
+In WoT context, those 2 elements are defines as properties which could be readable or writable,
+other sementics are also used : OnOffProperty, BinarySensor, OnOffSwitch...
+
+Note that when real time monitoring is needed (for [[Sensors]])
+you may consider to use webthing-node which is fully supporting websockets
+(this is demonstrated by "Clap Sensor" part of "Smart Orchid" demo).
+
+
+## DEMO: ##
+
+To illustrate [[Concept]], watch Sensor part of the "Smart Orchid" demo video:
+
+[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
+* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+
+The simplest use case is just basic interaction from the RaspberryPi's button to the artik ARTIK05x's LED.
+
+To recap here are all elements we will explain in following chapters:
+
+* ARTIK05s on board LED is simplest Actuator running on IoT.js and [[TizenRT]]
+* "Button sensor" on RaspberryPi is simplest sensor running on IoT.js on RaspberryPi, 
+  (connected to earlier Actuator via [[Gateway]])
+* "Clap sensor" using webthing-node (on RaspberryPI)
+* "Ambient Light" and "Temperature" using generic-sensor-lite connected to RaspberryPi
+* "Moisture" Level Sensor on [[Extra]] arduino board
+* Actuator RGB Lamp on ESP8266
+
+
+### ON/OFF ACTUATORS ###
+
+## LED ###
+
+There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
+
+* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
+
+
+## RELAY ##
+
+If you can turn on a LED then it is easy to control a relay, that can power an other device,
+
+Demo was using [[Gateway]]'s GPIO Adapter, and demo's USB fan is self powered and controled by "Flex RaspberryPi's hat",
+you can also make an electronic circuit or use standalone module.
+
+Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
+
+* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/26
+* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/27
+* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/28
+
+
+## ON/OFF SENSORS ##
+
+### BUTTONS SENSOR ###
+
+There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
+
+* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
+
+If using nodejs and gpio's module this example can be used as base on GPIO11 (here used for "Flex RaspberryPi hat"):
+
+* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/gpio-binary-sensor-thing.js
+
+
+### CLAP SENSOR ###
 
 "Smart Orchid Demo" showed a clapsensor, which is basically just a GPIO input of KY-037's digital pin
 
@@ -12,31 +91,47 @@ this chapter will explain using node.
 
 I used it on a Raspberry Pi using node, but it should work on any other device.
 
-
-Demo also feature some I2C sensors, they were using nodejs runtime:
-
-Check supported sensors in this high level wrapper to drivers:
-
-* https://github.com/rzr/generic-sensors-lite
-
-For now I recommend to use either BH1650 or BMP082 modules,
-community implemented drivers,
-which are supported by NPM community,
-since my fixes were upstreamed.
-
-[![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
-
 For the record I used this PiHat, and modified it to plug additional sensor in (clap):
 
 * https://www.tindie.com/products/anavi/anavi-flex-raspberry-pi-hat-for-iot/
 * https://github.com/AnaviTechnology/anavi-flex/issues/1#issuecomment-274616910
 
-Note that "generic-sensor-lite" module can be also used on gateway using this adapter already released since mozilla-iot-gateway-0.4:
+[![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
+
+
+
+## GENERIC SENSORS ADAPTER ##
+
+Note: It's possible to use I2C sensors on IoT.js
+but since some sensors changes are not yet upstreamed
+
+This chapter start to explain to current supported use:
+
+I2C sensors were connected to RaspberryPi's bus of [[Gateway]] (using Node,js runtime),
+then the "Generic sensors adapter" was installed as [[Gateway]]'s addon (released since mozilla-iot-gateway-0.4).
 
 * https://github.com/rzr/mozilla-iot-generic-sensors-adapter/
 * https://github.com/TizenTeam/addon-list
 
-[![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
+[![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
+
+
+The adapter is built on a high level wrapper abstract drivers,
+So "generic-sensor-lite" module can be also used outside [[Gateway]],
+check more detail on project page:
+
+* https://github.com/rzr/generic-sensors-lite
+* https://www.npmjs.com/package/generic-sensors-lite
+
+Check supported sensors 
+For now I recommend to use either BH1650 or BMP082 modules,
+community implemented drivers,
+which are supported by NPM community,
+since my fixes were upstreamed.
+
+
+Now you can try to create webthings,
+I suggest to start making them for supported Node.js and then port to IoT.js (in developement).
 
 
 ## IO RESOURCES: ##
