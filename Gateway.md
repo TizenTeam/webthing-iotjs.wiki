@@ -7,6 +7,10 @@ WebThings are not standalone, even if they are serving REST API,
 they must be connected to a Gateway to become smarter and behave along others things, events 
 or just user control thought the Web GUI or [[WebApp]].
 
+Technically, Things project is architectecured using RESTful principles:
+
+[![RESTful](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/11)](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg "RESTful")
+
 Gateway is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
 
 The Raspberry Pi 3 is the reference platform,
@@ -16,7 +20,6 @@ To avoid any missconfiguration, it is recommended to flash to RaspberryPi,
 but more hints will shared anyway.
 
 Once installed, we will check by adding virtual things to dashboard (using "virtual-adapter").
-
 
 ### USING MOZILLA IOT GATEWAY ###
 
