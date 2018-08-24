@@ -13,7 +13,7 @@ In 2017 Mozilla announced intentions to provide a framework to connect “things
 
 [![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
 
-In early 2018 [[Gatweway]] was released to public and SDK to connect nodes things.
+In early 2018 [[Gateway]] was released to public and SDK to connect nodes things.
 
 [![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
