@@ -107,19 +107,28 @@ ie:
 
     make menuconfig demo machine=artik053s tty=/dev/ttyUSB1
 
-Note IP from terminal log.
+Default configuration connecting to "public" hotspot might not work,
+so you'll have to change settings to set your WiFi router credentials 
+(typically for WPA2 set Auth=5 
+You need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4)
 
-Then device can be added from [[Gateway]]'s dashboard:
+* https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
+
+Then on reboot, if connecting, note IP from terminal's log.
+
+Then device can be then added to [[Gateway]] from the Web dashboard:
 
 * Got to settings page of [[Gateway]]
-* Add "Web Thing : Native web thing support" plugin listed on "addon page"
-* Check that adapter is loaded in "adapter page" : ThingURLAdapter thing-url-adapter 
-* Add thing by URL: http://$ip:$port
+* Check that adapter is loaded in "adapter page"
+* It not then add "Web Thing : Native web thing support" plugin listed on "addon page"
+* Then in the thing menu press the (+) button to add thing, at bottom of page click "add by URL"
+* Enter http://$ip:$port and save and add, it should be displayed minimized on main screen or expended form:
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
 
 
-## RESOURCES: ##
+
+## MORE RESOURCES: ###
 
 * https://www.artik.io/
 * https://developer.artik.io/documentation/artik-05x/getting-started/board-ref.html# (Pinout)
