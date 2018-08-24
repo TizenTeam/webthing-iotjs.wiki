@@ -31,7 +31,7 @@ be watered when away for home.
 
 Watch social part of the "Smart Orchid" demo:
 
-* When a [[Gateway]]'s rule monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] Arduino)
+* When a [[Gateway]]'s rule monitors the moisture of plant's ground ([[Sensor]] on [[Extra]] [[MCU]] Arduino)
 * When too dry rule triggers automatically a notification to user's neighbor (registered to mastodon social network)
 
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
@@ -210,7 +210,7 @@ And message posted to the WWW:
 ## RULE ENGINE: ##
 
 All the magic is [[Gateway]]'s "rule engine" that 
-link the [[Extra]] "Arduino [[Sensor]]"
+link the [[Extra]] [[MCU]] "Arduino [[Sensor]]"
 to the "Social Actuator" (to post a user message).
 
 So you need to logically "wire" [[Sensor]] to Actuator on the [[Gateway]] dashboard, 
