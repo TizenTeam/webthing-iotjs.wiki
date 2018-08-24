@@ -64,6 +64,8 @@ If you can turn on a LED then it is easy to control a relay, that can power an o
 Demo was using [[Gateway]]'s GPIO Adapter, and demo's USB fan is self powered and controled by "Flex RaspberryPi's hat",
 you can also make an electronic circuit or use standalone module.
 
+[![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
+
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
 * https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/26
@@ -96,8 +98,6 @@ For the record I used this PiHat, and modified it to plug additional sensor in (
 
 * https://www.tindie.com/products/anavi/anavi-flex-raspberry-pi-hat-for-iot/
 * https://github.com/AnaviTechnology/anavi-flex/issues/1#issuecomment-274616910
-
-[![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
 
 If curious check Mozilla blog post about an alternative way to build a "Clap sensing webthing" :
 
