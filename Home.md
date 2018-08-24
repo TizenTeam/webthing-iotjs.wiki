@@ -475,7 +475,7 @@ by following instructions on this blog post:
 
 For reference the simplest thing was used as base to manage GPIO (as output):
 
-````sh
+```sh
 project=webthing-node
 url=https://github.com/tizenteam/webthing-node
 branch=sandbox/rzr/devel/iotjs/master
