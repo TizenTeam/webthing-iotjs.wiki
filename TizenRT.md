@@ -126,6 +126,8 @@ Then device can be then added to [[Gateway]] from the Web dashboard:
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
 
+* Status: Devel (Snapshot)
+  * https://github.com/TizenTeam/webthing-node/tree/sandbox/rzr/devel/artik/master/
 
 
 ## MORE RESOURCES: ###
