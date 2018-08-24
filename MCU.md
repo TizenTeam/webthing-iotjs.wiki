@@ -1,7 +1,7 @@
-# EXTRA: MCUs #
+# MICRO CONTROLLERS: #
 
 
-## MICRO CONTROLLERS: ##
+## INTRODUCTION: ##
 
 In IoT domain Micro controllers (MCU) are very popular,
 because of low cost and low consumption.
