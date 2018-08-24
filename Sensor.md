@@ -103,7 +103,7 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 
 * https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/
 
-[![clap-sensing](https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/)](https://hacks.mozilla.org/files/2018/02/header-500x160.png "Clap-sensing")
+[![clap-sensing](https://hacks.mozilla.org/files/2018/02/header-500x160.png)](https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/ "Clap-sensing")
 
 
 
