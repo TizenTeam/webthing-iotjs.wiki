@@ -60,25 +60,31 @@ so it should be upgraded, by just applying this changes set:
 * https://github.com/TizenTeam/libtuv
 
 
-### CONFIGURE: IMAGE TO ENABLE APP ##
+### CONFIGURE: IMAGE TO RUN IOT.JS ##
 
-Again, this chapter can be skiped if using helper config made for ARTIK05X,
+Again, this chapter can be skipped if using helper config made for ARTIK05X,
 (but you'll have to configure WiFi anyway).
+
+[![iotjs-tizen-rt](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-21-638.jpg)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/21)
 
 To rebuild Tizen:RT with IoT.js 
 my upstreamed launcher app should be enabled,
-ROMfs enabled, WiFi configured.
+ROMfs enabled, WiFi configured as explained:
 
-* https://github.com/Samsung/TizenRT/pull/1982# (Status: Merged)
+* https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
-Or start on existing "iotjs" configuration for ARTIK05x:
-
-* https://github.com/Samsung/TizenRT/pull/2009# (Status: Merged)
+Or start on existing "iotjs" configuration for ARTIK05x
 
 Finally javascripts should placed in contents subdir, as explained upstream:
 
-* https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
+More infomation about building IoT.js master branch:
+
 * https://github.com/Samsung/iotjs/wiki/Build-for-ARTIK053-TizenRT
+
+Status: Merged
+
+* https://github.com/Samsung/TizenRT/pull/1982# (Status: Merged)
+* https://github.com/Samsung/TizenRT/pull/2009# (Status: Merged)
 
 
 ## WEBTHING-IOTJS ON ARTIK05X: ##
@@ -111,12 +117,6 @@ Then device can be added from [[Gateway]]'s dashboard:
 * Add thing by URL: http://$ip:$port
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
-
-
-### DETAILS ###
-
-* https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/21
-* https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-21-638.jpg?cb=1517850179
 
 
 ## RESOURCES: ##
