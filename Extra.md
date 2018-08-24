@@ -10,6 +10,6 @@ This wiki contain extra documentation not specific to WebThings on IoT.js :
 While those pages mention use of IoT.js not not only:
 
 * [[TizenRT]] explains how to use IoT.js on contrained devices (MPU)
-* [[Social]] explains how IoT can interact with humans with user's data contol
+* [[Social]] explains how IoT can interact with humans with user's data control
 * [[Sensor]] page gives more hints interacting with physical world
 
