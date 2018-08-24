@@ -15,7 +15,7 @@ In 2017 Mozilla announced intentions to provide a framework to connect “things
 
 In early 2018 [[Gatweway]] was released to public and SDK to connect nodes things.
 
-[![ThingsGateway])(https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)(https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
+[![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
 So called Webthings are servers serving resources using Web technologies (WebOfThings or WoT).
 
