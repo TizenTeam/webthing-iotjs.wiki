@@ -23,7 +23,7 @@ To avoid any ambiguity I'll use those 2 terms:
 In WoT context, those two elements are defined as properties which could be readable or writable,
 other semantics are also used: OnOffProperty, BinarySensor, OnOffSwitch, don't be confused.
 
-Note that when real time monitoring is needed (for [[Sensors]])
+Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
 (this is demonstrated by "Clap Sensor" part of "Smart Orchid" demo).
 
