@@ -97,7 +97,18 @@ same one in this IoTivity 1.2 "arduino switch" demo
 )
 
 
-## STATUS ##
+## MORE WITH TIZEN:RT ##
+
+[[TizenRT]] OS is also targeting lower class devices, 
+currently hardware support is limited to a few platforms like ARTIK05x 
+and a few others plus QEmu.
+
+The key feature for Javascript developers is IoT.js support, this mean 
+code can be portable from on GNU/Linux OS to contrained devices
+without any rebuild effort, which is is not the case of Arduino compabible devices.
+
+
+## STATUS: UPSTREAMED ##
 
 Related Upstreamed contributions:
 
@@ -115,3 +126,7 @@ Possible open tasks:
 
 * TODO: refactor to handle Arduino's WiFi shield too
 * TODO: port iotjs to arduino/ESP and compare performance
+
+## LICENSE: CC-BY-SA-4.0  ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
