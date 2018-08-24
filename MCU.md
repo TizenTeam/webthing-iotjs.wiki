@@ -20,6 +20,8 @@ The supported language to program MCU webthings is currently C/C++.
 Note that IoT.js is also targeting constrained devices
 (like ARTIK05x on [[TizenRT]] or STM32 on NuttX).
 
+[![mcu](https://image.slidesharecdn.com/tizen-iotivity-mcu-20161029rzr-161031184157/95/iot-from-arduino-microcontrollers-to-tizen-products-using-iotivity-21-638.jpg)](https://www.slideshare.net/SamsungOSG/iot-from-arduino-microcontrollers-to-tizen-products-using-iotivity/21)
+
 
 ## DEMO: ##
 
