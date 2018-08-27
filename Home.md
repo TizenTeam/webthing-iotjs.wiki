@@ -14,8 +14,6 @@ In 2017 Mozilla announced intentions to provide a framework to connect “things
 [![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
 
 In early 2018 [[Gateway]] was released to public and SDK to connect things to it.
-    
-[![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
 So called Webthings are serving resources using Web technologies (WebOfThings or WoT).
 
@@ -270,12 +268,12 @@ package="iotjs"
 
 echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
 sudo apt-get update -y
-apt-cache search ${package=}
+apt-cache search ${package}
 version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-unauthenticated ${package}-snapshot=$version ${package}=$version
 
 /usr/bin/iotjs
-Usage: iotjs [options] {script | script.js} [arguments]
+# Usage: iotjs [options] {script | script.js} [arguments]
 ```
 
 Then we can run a webthing server, this one is simulating a switch actuator
@@ -338,7 +336,6 @@ Removing intermediate container d2428c8468b8
  ---> de6408a5d31f
 Successfully built de6408a5d31f
 Successfully tagged webthingiotjs_web:latest
-
 Creating webthingiotjs_web_1 ... 
 Creating webthingiotjs_web_1 ... done
 Attaching to webthingiotjs_web_1
@@ -352,7 +349,6 @@ For reference check docker file source:
 
 * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/master/Dockerfile
 * https://hub.docker.com/_/debian/
-
 
 
 #### IOTJS ON ARTIK710: ####
