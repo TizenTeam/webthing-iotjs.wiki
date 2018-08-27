@@ -13,5 +13,5 @@
 * [[Sensor]]: 
   * Physical interactions
 * [[Extra]] hints:
-  * [[MCU]] : About microcontrollers not supported by [[TizenRT]]
+  * [[MCU]] : About microcontrollers (not supported by [[TizenRT]])
   * [[WebApp]]: Alternate browser (Tizen and PWA)
