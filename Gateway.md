@@ -7,17 +7,20 @@ WebThings are not standalone, even if they are serving REST API,
 they must be connected to a Gateway to become smarter and behave along others things, events 
 or just user control thought the Web GUI or [[WebApp]].
 
+Gateway is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
+
+[![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
+
+
 Technically, Things project is architectecured using RESTful principles:
 
 [![RESTful](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/11)](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg "RESTful")
-
-Gateway is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
-
+   
 The Raspberry Pi 3 is the reference platform,
 but it should be possible to port to other single board computers (like ARTIK, etc).
 
-To avoid any missconfiguration, it is recommended to flash to RaspberryPi,
-but more hints will shared anyway.
+To avoid any missconfiguration issue, it is recommended to flash the reference image 
+to RaspberryPi 3, but more hints will shared anyway for rebuilding for other platforms.
 
 Once installed, we will check by adding virtual things to dashboard (using "virtual-adapter").
 
