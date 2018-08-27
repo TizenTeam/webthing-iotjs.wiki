@@ -21,7 +21,7 @@ To avoid any ambiguity I'll use those 2 terms:
 * Actuator for writing outout data (acting)
 
 In WoT context, those two elements are defined as properties which could be readable or writable,
-other semantics are also used: OnOffProperty, BinarySensor, OnOffSwitch, don't be confused.
+other semantics are also used: BooleanProperty, OnOffProperty, BinarySensor, SwitchOnOff, don't be confused.
 
 Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
