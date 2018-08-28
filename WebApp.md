@@ -33,6 +33,14 @@ is expecting recent browsers.
 
 * https://bugs.tizen.org/browse/TRE-1963
 
+Technically, 
+While online app can rely on Oauth flow, for locally loaded pages
+it will not work due to security restrictions, so some fallack options can be used:
+
+* Parse token page using a XPATH query
+* Use postmesages (Status: under review):
+  * https://github.com/mozilla-iot/gateway/pull/1149
+
 
 [![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://vimeo.com/273037442#webthing-esp8266-webapp-20180602rzr "webthing-esp8266-webapp-20180602rzr")
 
