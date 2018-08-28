@@ -105,7 +105,9 @@ but I hope those hints will inspire you to create different projects, let it kno
 * Add thing URL adapter
 * Deploy iotjs on supported devices
 * Run webthing example on target device
-* Add thing by URL from gateway's UI ($ip:$port conventionally 8888 if 80 not usable)
+* Add thing by URL from gateway's UI 
+  * Enter URL: $ip:$port (conventionally 8888, because 80 can overlap of need privileges)
+  * Press "Save", then "Done"
 
 See next chapters for details.
 
