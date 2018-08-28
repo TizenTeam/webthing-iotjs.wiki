@@ -173,7 +173,7 @@ Starting supplicant in foreground...
 [WM] T12 _handle_request:1317 state(3) evt(9)
 [WM] T12 _handler_on_connecting_state:988 state(3) evt(9)
 
-#|==> [WM] IP address : 192.168.1.42 ---- <==|# I
+#|==> [WM] IP address : 192.168.1.42 ---- <==|# This is your IP please note this for later
 
 [WM] T12        _handle_user_cb:1252
 [WM] call sta connect success event
