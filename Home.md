@@ -107,7 +107,7 @@ but I hope those hints will inspire you to create different projects, let it kno
 * Run webthing example on target device
 * Add thing by URL from gateway's UI 
   * Enter URL: $ip:$port (conventionally 8888, because 80 can overlap of need privileges)
-  * Press "Save", then "Done"
+  * Press "Submit", "Save", then "Done"
 
 See next chapters for details.
 
@@ -255,6 +255,8 @@ iotjs example/multiple-things
 
 #### WEBTHING-IOTJS ON RASPBIAN: ####
 
+Raspbian is a fork of Debian OS recompiled for Raspberry Pi
+
 Just install IoT.js snapshot package like we did for Debian
 but using this repository as source:
 
@@ -299,7 +301,7 @@ Note that when real time monitoring is needed (for [[Sensors]])
 you may consider to use webthing-node which is fully supporting websockets.
 this is demonstrated by "Clap [[Sensor]]" part of "Smart Orchid" demo
 
-More details at:
+More details how to run or rebuild IoT.js at:
 
 * https://s-opensource.org/2018/03/13/using-iotjs-raspberrypi0/
 * https://s-opensource.org/2018/04/20/iot-js-landed-raspbian/
