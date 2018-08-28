@@ -135,6 +135,7 @@ Then device can be then added to [[Gateway]] from the Web dashboard:
 * https://www.artik.io/
 * https://developer.artik.io/documentation/artik-05x/getting-started/board-ref.html# (Pinout)
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
+* https://github.com/Samsung/TizenRT/pull/2117#issuecomment-416161850
 
 
 ## LICENSE: ##
