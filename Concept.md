@@ -7,6 +7,8 @@ Imagine that you are on your way to a rented holiday home you have booked. The w
 
 The End to end Web IoT demo is designed to allow an authorized user to access "things" that might be owned by another person, locally and remotely. The design of the demo intends to address "Privacy by design" principle that has been advocated by **GDPR**. **GDPR** is a new European Regulation on personal privacy. It has come into force across European Union (EU) and the European Economic Area (EEA) since from the 25th of May 2018. **GDPR** has far-reaching consequences on how personal data is collected, stored and used in the Internet of Things (IoT) world and across the web. ****Now it is law for IoT solutions to be GDPR compliant in EU and EEA!****
 
+[![complex-iot-equation-and-floss-solutions](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-9-638.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596# "complex-iot-equation-and-floss-solutions")
+
 
 ## DEMO ARCHITECTURE: ##
 
@@ -42,6 +44,9 @@ When making choices on technologies for the demo, we intend to have "privacy awa
 Some of the security and privacy issues have been or being addressed at [[Gateway]] and "Things" controller application. 
 
 
+[![complex-iot-equation-and-floss-solutions](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-8-638.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596# "complex-iot-equation-and-floss-solutions")
+
+
 #### THE THINGS GATEWAY ####
 
 Mozilla "Project Things" aims at "building a decentralized ‘Internet of Things'
@@ -71,6 +76,8 @@ The diagram below shows an example of User Interface from our demo on a third pa
 
 ![ui.png](./file/image/ui.png)
 
+
+[![complex-iot-equation-and-floss-solutions](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596# "complex-iot-equation-and-floss-solutions")
 
 #### PWA FOR "THINGS" CONTROLLER: ####
 
