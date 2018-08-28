@@ -114,7 +114,71 @@ You need to run menuconfig again and edit credentials, (typically for WPA2: Auth
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
-Then on reboot, if connecting, note IP from terminal's log.
+Then on reboot, if connecting, note IP from terminal's log:
+
+```
+U-Boot 2017.01-g59977f7 (Nov 23 2017 - 16:09:52 +0900)
+CPU:   Exynos200 @ 320 MHz
+Model: ARTIK-053 based on Exynos T20
+DRAM:  946 KiB
+WARNING: Caches not enabled
+BL1 released at 2017-3-13 15:00
+SSS released at 2017-09-12
+WLAN released at 2017-09-15
+Flash: 8 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial@80180000
+Out:   serial@80180000
+Err:   serial@80180000
+Hit any key to stop autoboot:  0 
+gpio: pin gpg16 (gpio 46) value is 1
+## Starting application at 0x040C�020 ...
+s5j_sflash_init: FLASH Quad Enabled
+uart_register: Registering /dev/console
+uart_register: Registering /dev/ttyS0
+uart_register: Registering /dev/ttyS1
+uart_register: Registering /dev/ttyS2
+uart_register: Registering /dev/ttyS3
+uart_register: Registering /dev/ttyS4
+System Information:
+        Version: 1.1
+        Commit Hash: 4fa524ccfbb5d76da971e219353bf642e811535b
+        Build User: philippe@wsf1127
+        Build Time: 2018-08-28 15:15:03
+        System Time: 01 Jan 2010, 00:00:01 [s] UTC Hardware RTC Support
+TASH>>log: iotjs_startup_wifi_connect
+log: Connecting to SSID "35honeypot" (4+5)
+log: Wait (1/3) sec...
+i2c_uioregister: Registering /dev/i2c-0
+i2c_uioregister: Registering /dev/i2c-1
+log: Wait (2/3) sec...
+log: Wait (3/3) sec...
+[WM] T7 _handle_request:1317 state(0) evt(0)
+[WM] T7 _handler_on_uninitialized_state:870 state(0) evt(0)
+Starting supplicant in foreground...
+1262304004.153364: Successfully initialized wpa_supplicant
+1262304007.236875: wl1: callling L2_packet_init: 
+1262304007.236875: wl1: Own MAC address: 28:6d:FF:FF:FF:FF
+[WM] T7 <-- _handle_request
+[WM] T7 _handle_request:1317 state(1) evt(4)
+[WM] T7 _handler_on_disconnected_state:920 state(1) evt(4)
+[WM] T7 _wifimgr_connect_ap:727
+[WM] T7 _wifimgr_save_connected_config:716
+[WM] T7 <-- _handle_request
+1262304009.302528: wl1: Associated with e4:9e:FF:FF:FF:FF
+1262304009.312507: wl1: WPA: Key negotiation completed with e4:9e:FF:FF:FF:FF [PTK=CCMP GTK=CCMP]
+1262304009.312507: wl1: CTRL-EVENT-CONNECTED 
+[WM] T12        _wifi_utils_connect_event:817
+[WM] T12 _handle_request:1317 state(3) evt(9)
+[WM] T12 _handler_on_connecting_state:988 state(3) evt(9)
+
+#|==> [WM] IP address : 192.168.1.42 ---- <==|# I
+
+[WM] T12        _handle_user_cb:1252
+[WM] call sta connect success event
+log: iotjs_startup_wifi_sta_connected status=0x0
+```
 
 Then device can be then added to [[Gateway]] from the Web dashboard:
 
