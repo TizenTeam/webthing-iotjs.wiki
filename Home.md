@@ -158,7 +158,9 @@ apt-cache show iotjs
 apt-cache show iotjs-snapshot
 package=iotjs-snapshot
 version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
-sudo apt-get install -y --allow-unauthenticated iotjs-snapshot=$version iotjs=$version
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg-query --list 'iotjs' # Should print a 0.0* version
 ```
 
 You can check if IoT.js is properly installed using:
@@ -262,7 +264,6 @@ but using this repository as source:
 
 * https://dl.bintray.com/rzr/raspbian-9-armhf/
 
-
 Precompiled package can be installed to system using those commands:
 
 ```sh
@@ -274,11 +275,17 @@ echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
 sudo apt-get update -y
 apt-cache search ${package}
 version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
-sudo apt-get install -y --allow-unauthenticated ${package}-snapshot=$version ${package}=$version
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg-query --list 'iotjs' # Should print a 0.0* version
 
 /usr/bin/iotjs
 # Usage: iotjs [options] {script | script.js} [arguments]
 ```
+
+Note that snapshots packages' versions are in 0.0.* form,
+because we don't want to upgrade automatically released versions of iotjs 
+if previously installed.
 
 Then we can run a webthing server, this one is simulating a switch actuator
 that can be changed with HTTP PUT request:
@@ -355,7 +362,7 @@ For reference check docker file source:
 * https://hub.docker.com/_/debian/
 
 
-#### IOTJS ON ARTIK710: ####
+#### IOTJS ON ARTIK530 or 710: ####
 
 Several OS are supported on this device, mine was on Fedora-24, 
 now support moved to Ubuntu,
@@ -482,9 +489,13 @@ from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
 
 [![artik710](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu?name=900x900&format=png#artik710.png)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
 
+Status: Merged upstream in webthing-node
 
-* TODO: Fix to support schemas:
-  * https://iot.mozilla.org/schemas/
+* https://github.com/mozilla-iot/webthing-node/pull/30
+
+
+TODO: Fix to support schemas:
+* https://iot.mozilla.org/schemas/
 
 More info about this device:
 
