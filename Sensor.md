@@ -57,7 +57,7 @@ General Purpose Input/Output interface is widely used digital communication (on/
 
 NodeJS is suporting this with different external implementations,
 the most generic one is using "sysfs" (Linux kernel interface
-and thus provide genericity among different hardware:
+and thus provide genericity among different hardware (ARTIK, RPi etc):
 
 * https://github.com/EnotionZ/GpiO
 
@@ -73,7 +73,7 @@ Unfortunately API are not aligned, so I made an abstraction class to provide por
 * IoT.js:
    * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/platform/gpio/gpio-property.js
 
-Note Raspbery Pi users might be used to "WiringPi" library, it can be installed also as Node.js module:
+Note Raspberry Pi users might be used to "WiringPi" library, it can be installed also as Node.js module:
 
 * https://www.npmjs.com/package/wiring-pi
 * https://github.com/WiringPi/WiringPi-Node#readme
