@@ -39,12 +39,12 @@ according to these straightforward instructions:
 
 ```sh
 baseurl="https://github.com/mozilla-iot/gateway/releases/"
-version='0.5.1' # file is 873M to be expanded to ~3GB
+version='0.5.1' # file is ~873M to be expanded to ~3.2GB
 url="$baseurl/download/${version}/gateway-${version}.img.zip"
 disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
 
-sudo apt-get install funzip wget sudo time # TODO: adapt on other OS different than Debian
-wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
+sudo apt-get install funzip wget sudo time # TODO: adapt to other OS (if different than Debian)
+wget -O- "$url" | funzip | sudo dd of="$disk" bs=8M oflag=dsync
 sync
 ```
 
@@ -71,68 +71,96 @@ Note that If a WiFi adapter is available a WiFi open acess point should be visib
 and you can connect to it too to configure WiFi credentials to onboard it in your LAN
 (we'll skip this for now).
 
+Don't expect to connect to SSH because it is disabled by default.
 
 #### LOG IN: ####
 
-After a couple of minutes you should be able to access the web server,
+After a couple of minutes (longer on Pi2) 
+you should be able to access the web server,
 which is running on port 80 (and also 8080):
+
+Then welcome page should appear:
 
 * http://gateway.local/
 
-It will redirect you to a page to configure WiFi:
+```
+ | Mozilla IoT
+ | Welcome
+ | Choose a secure web address for your gateway:
+ | [subdomain].mozilla-iot.org 
+ | [Email]
+ | [Create]
+ | [Skip]
+```
+
+The gateway can be registered on mozilla.org for remote management,
+but let's *skip* creating a subdomain for now, 
+as we won't use the gateway from the Internet for our experiments.
+
+
+If board has a WiFi adapter a page to configure WiFi will appear:
 
 * URL: http://gateway.local/
-```
-    Welcome
-    Connect to a WiFi network?
-    FreeWifi_secure
-    FreeWifi
-    OpenBar
-    ...
-    (skip)
-```
-We can skip it for now:
 
-* URL: http://gateway.local/connecting
 ```
-    WiFi setup skipped
-    The gateway is now being started.
-    Navigate to gateway.local in your web browser
-     while connected to same network 
-     as the gateway to continue setup.
-    (Skip)
+ | Welcome
+ | Connect to a WiFi network?
+ | (FreeWifi_secure)
+ | (FreeWifi)
+ | (OpenBar)
+ | ...
+ | [Skip]
+```
+
+We can skip connecting WiFi for now:
+
+```
+ | WiFi setup skipped
+ | The gateway is now being started.
+ | Navigate to gateway.local in your web browser
+ | while connected to same network 
+ | as the gateway to continue setup.
+ | [Skip]
 ```
 After a short delay, the user should be able to reconnect to the entry page:
 
 * URL: http://gateway.local/
 
-The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
 
-Then administrator is now welcome to register new users:
+Normally, gateway will redirect you to a mandatory page to create admin user:
 
 * URL: http://gateway.local/signup/
+
 ```
-    Mozilla IoT
-    Welcome
-    Create your first user account:
-    user: user
-    email: user@localhost
-    password: password
-    password: password
-    Next
+ | Mozilla IoT
+ | Welcome
+ | Create your first user account:
+ | [Name]
+ | [Email]
+ | [Password]
+ | [Confirm Password]
+ | [Next]
 ```
+
+Note that more local users can be created lately.
+
 And we’re ready to use it:
 
 * URL: http://gateway.local/things
 ```
-    Mozilla IoT
-    No devices yet. Click + to scan for available devices.
-    Things
-    Rules
-    Floorplan
-    Settings
-    Log out
+ | Mozilla IoT
+ | No devices yet. Click + to scan for available devices.
+ | [Menu]
+ |  [Things]
+ |  [Rules]
+ |  [Floorplan]
+ |  [Settings]
+ |  [Log out]
+ | [+]
 ```
+
+Optionnaly you can enable SSH feature in "Burger menu" : Settings/ Developer/ Enable SSH
+
 
 #### FILLING DASHBOARD ####
 
@@ -145,29 +173,34 @@ First hit the “burger menu” icon, go to settings page, and then go to the ad
 Here you can enable a “Virtual Things” adapter:
 
 * URL: http://gateway.local/settings/addons/
+
 ```
-    virtual-things-adapter 0.1.4
-    Mozilla IoT Virtual Things Adapter
-    by Mozilla IoT
+ | virtual-things-adapter 0.1.4
+ | Mozilla IoT Virtual Things Adapter
+ | by Mozilla IoT
 ```
+
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
 * URL: http://gateway.local/settings/adapters
+
 ```
-    VirtualThingsAdapter
-    virtual-things
-    ThingURLAdapter
-    thing-url-adapter
+ | VirtualThingsAdapter
+ | virtual-things
+ | ThingURLAdapter
+ | thing-url-adapter
 ```
+
 You can then go back to the 1st Things page (it’s the first entry in the menu):
 
 We can start adding “things” by pressing the bottom menu.
 
 * URL: http://gateway.local/things
+
 ```
-    Virtual On/Off Color Light
-    Color Light
-    Save
+ | Virtual On/Off Color Light
+ | Color Light
+ | Save
 ```
 
 Then press “Done” at bottom.
@@ -279,11 +312,11 @@ Skip
 ```
 
 
-    On benefit of having docker files in sources, 
-    is that project can be built on reference OS,
-    and be deployed on any as long as docker is supported.
+On benefit of having docker files in sources, 
+is that project can be built on reference OS,
+and be deployed on any as long as docker is supported.
 
-    This could be good also for tracking regressions (using git-bisect ?).
+This could be good also for tracking regressions (using git-bisect ?).
 
 
 ### USE DOCKER IMAGE: ###
@@ -402,7 +435,6 @@ More info about this device:
 ### MOZILLA IOT ON OTHERS: ###
 
 More hints can be shared later, just tell me more about your setup.
-
 
 
 ## HOTFIXING BUGS ##
