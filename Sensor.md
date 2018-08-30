@@ -122,9 +122,9 @@ Webthing-node is now supporting GPIO, ARTIK530 is used as reference platform bec
 Or we can validate GPIO inputs using an OpenSource hardware "buttons" board "PlayPHat":
 
 ```sh
-project="webthing-iotjs"
-url="https://github.com/rzr/${project}"
-branch='sandbox/rzr/review/master'
+project="webthing-node"
+url="https://github.com/mozilla/${project}"
+branch='master'
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 make -C example/platform play-phat
 ```
