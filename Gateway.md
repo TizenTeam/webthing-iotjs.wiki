@@ -38,10 +38,12 @@ and then dump it to SD card
 according to these straightforward instructions:
 
 ```sh
-sudo apt-get install funzip wget sudo time # TODO: adapt on other OS different than Debian
-version='0.5.0' # file is 0.9GiB but expended to 2.98GiB
+baseurl="https://github.com/mozilla-iot/gateway/releases/"
+version='0.5.1' # file is 873M to be expanded to ~3GB
 url="$baseurl/download/${version}/gateway-${version}.img.zip"
 disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
+
+sudo apt-get install funzip wget sudo time # TODO: adapt on other OS different than Debian
 wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
 sync
 ```
