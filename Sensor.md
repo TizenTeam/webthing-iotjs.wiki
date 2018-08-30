@@ -51,6 +51,38 @@ To recap here are all elements we will explain in following chapters:
 * Actuator RGB Lamp on ESP8266 [[MCU]]
 
 
+## GPIO ##
+
+General Purpose Input/Output interface is widely used digital communication (on/off):
+
+NodeJS is suporting this with different external implementations,
+the most generic one is using "sysfs" (Linux kernel interface
+and thus provide genericity among different hardware:
+
+* https://github.com/EnotionZ/GpiO
+
+While IoT.js uses a built in module, which can be optionnaly enabled at built time:
+
+* https://github.com/Samsung/iotjs/blob/master/docs/api/IoT.js-API-GPIO.md
+
+Unfortunately API are not aligned, so I made an abstraction class to provide portability:
+
+* Node.js:
+  * https://github.com/mozilla-iot/webthing-node/blob/master/example/platform/gpio/gpio-property.js
+  
+* IoT.js:
+   * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/platform/gpio/gpio-property.js
+
+Note Raspbery Pi users might be used to "WiringPi" library, it can be installed also as Node.js module:
+
+* https://www.npmjs.com/package/wiring-pi
+* https://github.com/WiringPi/WiringPi-Node#readme
+
+To avoid rewriting GPIO calls, a wrapper class can be also used for IoT.js:
+
+* https://github.com/rzr/iotjs-wiringpi
+
+
 ## ON/OFF ACTUATORS: ##
 
 ### LED ACTUATOR: ####
@@ -78,7 +110,7 @@ Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it
 
 
 ## ON/OFF SENSORS: ##
-
+    
 
 ### BUTTONS SENSOR: ###
 
@@ -94,8 +126,32 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 make -C example/platform play-phat
 ```
 
-[![PlayPHat](https://camo.githubusercontent.com/19757d01e0c0a4cd0f34d18826b1018b43dbf787/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446c31585a7564583441415330376b2e6a7067#playphat.png)](https://twitter.com/AnaviTechnology/status/1034311626793668608# "PlayPHat")
+Expected log:
 
+```
+NODE_PATH=.:../.. node index play-phat
+log: board: play-phat: Loading
+Usage:
+/home/pi/.nvm/versions/node/v8.11.4/bin/node /home/pi/webthing-iotjs/example/platform/index [board] [port]
+Try:
+curl -H "Accept: application/json" http://localhost:8888
+
+log: board: play-phat: Started
+log: GPIO: Left: open:
+log: GPIO: Right: open:
+log: GPIO: Up: open:
+log: GPIO: Down: open:
+log: GPIO: A: open:
+log: GPIO: B: open:
+log: GPIO: Start: open:
+log: GPIO: Select: open:
+
+log: GPIO: Start: change: false
+log: GPIO: Start: change: true
+
+```
+
+[![PlayPHat](https://camo.githubusercontent.com/19757d01e0c0a4cd0f34d18826b1018b43dbf787/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446c31585a7564583441415330376b2e6a7067#playphat.png)](https://twitter.com/AnaviTechnology/status/1034311626793668608# "PlayPHat")
 
 There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
