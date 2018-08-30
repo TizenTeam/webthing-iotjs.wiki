@@ -27,8 +27,6 @@ Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
 (this is demonstrated by "Clap Sensor" part of "Smart Orchid" demo).
 
-[![IO.js](https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-11-638.jpg)](https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/11)
-
 
 ## DEMO: ##
 
@@ -51,7 +49,12 @@ To recap here are all elements we will explain in following chapters:
 * Actuator RGB Lamp on ESP8266 [[MCU]]
 
 
-## GPIO ##
+## IO ##
+
+[![IO.js](https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-11-638.jpg)](https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/11)
+
+
+### GPIO ###
 
 General Purpose Input/Output interface is widely used digital communication (on/off):
 
