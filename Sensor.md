@@ -121,6 +121,9 @@ Webthing-node is now supporting GPIO, ARTIK530 is used as reference platform bec
 
 Or we can validate GPIO inputs using an OpenSource hardware "buttons" board "PlayPHat":
 
+
+#### USING NODEJS ####
+
 ```sh
 project="webthing-node"
 url="https://github.com/mozilla/${project}"
@@ -154,8 +157,6 @@ log: GPIO: Start: change: true
 
 ```
 
-[![PlayPHat](https://camo.githubusercontent.com/19757d01e0c0a4cd0f34d18826b1018b43dbf787/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446c31585a7564583441415330376b2e6a7067#playphat.png)](https://twitter.com/AnaviTechnology/status/1034311626793668608# "PlayPHat")
-
 There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
@@ -163,6 +164,40 @@ There are two onboard buttons that can be used on ARTIK 05x board, check followi
 If using Node.js and GPIO's module this example can be used as base on GPIO11 (here used for "Flex RaspberryPi hat"):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/gpio-binary-sensor-thing.js
+
+#### USING IOTJS ####
+
+Same as nodejs but quicker but with mentionned limitations:
+
+
+```sh
+project="webthing-iotjs"
+url="https://github.com/rzr/${project}"
+branch="master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+make -C example/platform play-phat
+```
+
+Expected log:
+
+```
+iotjs index.js play-phat
+log: board: play-phat: Loading
+Usage:
+iotjs index.js [board] [port]
+Try:
+curl -H "Accept: application/json" http://localhost:8888
+
+log: board: play-phat: Started
+log: GPIO: Left: open: null (null expected)
+(...)
+log: GPIO: Start: change: true
+(...)
+```
+
+* TODO: on failure after reboot, run again
+
+[![PlayPHat](https://camo.githubusercontent.com/19757d01e0c0a4cd0f34d18826b1018b43dbf787/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446c31585a7564583441415330376b2e6a7067#playphat.png)](https://twitter.com/AnaviTechnology/status/1034311626793668608# "PlayPHat")
 
 
 ### CLAP SENSOR: ###
