@@ -582,7 +582,7 @@ So for now consider this master branch unstable.
 * https://s-opensource.org/category/internet-of-things/
 * https://www.npmjs.com/~rzr
 * https://github.com/MozillaFestival/mozfest-program-2018/issues/690
-
+* https://twitter.com/MozFestPrivSec/status/1035620604051955712
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
