@@ -22,7 +22,7 @@ For deeper understanding the following link might be useful too:
 
 ## IOTJS ON TIZENRT: ##
 
-IoT.js is part of Tizen:RT, and current master branch is providing some facilities to use an older IoT.js version,
+IoT.js is part of Tizen:RT, and the current master branch provides some facilities to use an older IoT.js version,
 but it can be upgraded.
 
 [![TizenRT-architecture](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-10-638.jpg#tizenrt-arch)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/10)
@@ -32,15 +32,15 @@ but it can be upgraded.
 
 To replicate WEBTHING-IOTJS ON ARTIK05Xs demo, 
 please jump to the ARTIK chapter,
-that automated all tasks on development branch.
+this automates all tasks on the development branch.
 
-But if you need/want to work on your or master TizenRT branch,
-you'll have to manually do extra following steps:
+But if you need/want to work on your master TizenRT branch,
+you'll have to manually do the extra following steps:
 
 
 ### SETUP TIZEN:RT ENV ###
 
-If hurry you can skip this step and rely on helper scripts explaines in later ARTIK chapter.
+If in a hurry you can skip this step and rely on helper scripts explained later in the ARTIK chapter.
 
 Or follow the supported documentation, to install tools and build and deploy sample image.
 
@@ -50,9 +50,9 @@ Or follow the supported documentation, to install tools and build and deploy sam
 
 ### UPGRADE: IOTJS ###
 
-Again, if hurry you can rely on helper scripts and skip this chapter.
+Again, if in a hurry you can rely on helper scripts and skip this chapter.
 
-Currently webthing-iotjs not supporting the version of IoT.js shipped into Tizen:RT,
+Currently webthing-iotjs is not supporting the version of IoT.js shipped into Tizen:RT,
 so it should be upgraded, by just applying this changes set:
 
 * https://github.com/Samsung/TizenRT/pull/2018# (Status: under review)
@@ -75,9 +75,9 @@ ROMfs enabled, WiFi configured as explained:
 
 Or start on existing "iotjs" configuration for ARTIK05x
 
-Finally javascripts should placed in contents subdir, as explained upstream:
+Finally javascripts should be placed in the contents subdir, as explained upstream:
 
-More infomation about building IoT.js master branch:
+More information about building IoT.js master branch:
 
 * https://github.com/Samsung/iotjs/wiki/Build-for-ARTIK053-TizenRT
 
@@ -89,7 +89,7 @@ Status: Merged
 
 ## WEBTHING-IOTJS ON ARTIK05X: ##
 
-I made some helper scripts to setup and rebuild it all with a single make command.
+There are some helper scripts to setup and rebuild it all with a single make command.
 
 ```shell
 project="tizenrt"
