@@ -34,13 +34,13 @@ Support is also possible, ask in:
 WARNING: Developement branches could break over time.
 
 Instead of maintaining "quick and dirty" demo code,
-I decived to split demo in smaller independents parts (which can reused)
+I decided to split demo in smaller independents parts (which can reused)
 and I am upstreaming the most I can.
 
 Then support can be done on mainline branches (or released versions).
 
 Note that, Upstreaming can be a slow process,
-so snapshots links will remain until 100% of code upstreamed.
+so snapshots links will remain until 100% of code is upstreamed.
 
 
 Licence: 
