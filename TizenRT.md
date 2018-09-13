@@ -194,6 +194,13 @@ Then device can be then added to [[Gateway]] from the Web dashboard:
   * https://github.com/TizenTeam/webthing-node/tree/sandbox/rzr/devel/artik/master/
 
 
+## TODO: ##
+
+Check and fix I2C, ADC, SPI support:
+
+* https://github.com/Samsung/TizenRT/issues/322
+
+
 ## MORE RESOURCES: ###
 
 * https://www.artik.io/
