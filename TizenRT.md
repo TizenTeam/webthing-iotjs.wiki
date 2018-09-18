@@ -96,6 +96,7 @@ project="tizenrt"
 url="https://github.com/tizenteam/tizenrt"
 branch="sandbox/rzr/devel/webthing/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+make setup # Will install tools (on debian based OS) # ToDo adapt for others
 make menuconfig # Configure WiFi to connect your hotspot (HowToUseIoTjs.md)
 make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
