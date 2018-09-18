@@ -101,7 +101,7 @@ make menuconfig # Configure WiFi to connect your hotspot (HowToUseIoTjs.md)
 make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
 
-It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053,
+It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 (see TODO section),
 just override machine variable in any make calls like
 
 ie:
@@ -197,10 +197,18 @@ Then device can be then added to [[Gateway]] from the Web dashboard:
 
 ## TODO: ##
 
+### I/O ###
+
 Check and fix I2C, ADC, SPI support:
 
 * https://github.com/Samsung/TizenRT/issues/322
 
+### ARTIK053: WORK IN PROGRESS ###
+
+    project=TizenRT
+    branch=sandbox/rzr/devel/webthing/master
+    url=https://github.com/tizenteam/$project
+    git clone --recursive --depth 1 -b $branch $url
 
 ## MORE RESOURCES: ###
 
