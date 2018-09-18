@@ -110,8 +110,7 @@ ie:
 
 Default configuration connecting to "public" hotspot might not work,
 so you'll have to change settings to set your WiFi router credentials 
-(typically for WPA2 set Auth=5 
-You need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4)
+For that you need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4)
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
