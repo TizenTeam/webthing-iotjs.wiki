@@ -109,8 +109,9 @@ ie:
     make menuconfig demo machine=artik053s tty=/dev/ttyUSB1
 
 Default configuration connecting to "public" hotspot might not work,
-so you'll have to change settings to set your WiFi router credentials 
-For that you need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4)
+so you'll have to change settings to set your WiFi router credentials.
+
+For that you need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4, use "Help" entry to list all supported modes).
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
