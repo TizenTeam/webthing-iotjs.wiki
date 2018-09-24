@@ -101,9 +101,6 @@ make menuconfig # Configure WiFi to connect your hotspot (HowToUseIoTjs.md)
 make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
 
-This command will run GNUScreen to control the serial port, to exit press "Ctrl+a" then "k".
-If there nothing displayed on screen, you can hit the board's reset switch.
-
 It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 (see TODO section),
 just override machine variable in any make calls like
 
@@ -194,7 +191,11 @@ Then device can be then added to [[Gateway]] from the Web dashboard:
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
 
+Note, GNUScreen is used to connect to serial port, to exit press "Ctrl+a" then "k".
+If there nothing displayed on screen, you can hit the board's reset switch.
+
 * Status: Devel (Snapshot)
+
   * https://github.com/TizenTeam/webthing-node/tree/sandbox/rzr/devel/artik/master/
 
 
