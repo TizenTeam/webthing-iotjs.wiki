@@ -449,10 +449,11 @@ this issue is not visible for all supported examples.
 Anyway I've found a workaround:
 
 * https://github.com/mozilla-iot/gateway/issues/1148
-  * https://github.com/mozilla-iot/gateway/pull/1249# (Status: In progress)
+  * https://github.com/mozilla-iot/gateway/pull/1249# (Status: Merged)
+  * https://github.com/mozilla-iot/gateway/pull/1370# (Status: Merged)
 
 
-Those patches can be applied on current release 0.5.0 without rebuilding (just reboot once).
+Earlier version of patches can be applied on current release 0.5.0 without rebuilding (just reboot once).
 
 ```sh
 git config --global user.email "you@example.com"
@@ -465,9 +466,7 @@ wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
 
-Or rebuild the gateway (as explained earlier) from this development branch:
-
-* https://github.com/tizenteam/gateway/tree/sandbox/rzr/devel/review/master#
+Or rebuild the gateway from upstream master branch (as explained earlier).
 
 
 ## LICENSE ##
