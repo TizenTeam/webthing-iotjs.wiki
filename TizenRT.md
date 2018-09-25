@@ -40,9 +40,9 @@ you'll have to manually do the extra following steps:
 
 ### SETUP TIZEN:RT ENV ###
 
-If in a hurry you can skip this step and rely on helper scripts explained later in the ARTIK chapter.
+If you are in a hurry you can skip this step and rely on helper scripts explained later in the [ARTIK](#webthing-iotjs-on-artik05x) section lower in this page.
 
-Or follow the supported documentation, to install tools and build and deploy sample image.
+Or you can follow the supported documentation which will install tools and build and deploy sample image.
 
 * https://github.com/Samsung/TizenRT
 * https://source.tizen.org/documentation/tizen-rt/
