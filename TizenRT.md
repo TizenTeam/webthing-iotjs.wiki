@@ -32,7 +32,7 @@ but it can be upgraded.
 
 To replicate WEBTHING-IOTJS ON ARTIK05Xs demo, 
 please jump to the [ARTIK](#webthing-iotjs-on-artik05x) section lower in this WiKi page,
-this automates all tasks on the development branch.
+this automates the cloning of the TizenRT repo into your machine, uploading an IoT demo using the Web of Things framework, building an image of this, and flashing to your ARTIK board.
 
 But if you need/want to work on your master TizenRT branch,
 you'll have to manually do the extra following steps:
