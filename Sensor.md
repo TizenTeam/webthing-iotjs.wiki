@@ -255,7 +255,7 @@ I suggest to start making them for supported Node.js and then port to IoT.js (in
 
 ## STATUS: UPSTREAMING ##
 
-* https://github.com/miroRucka/bh1750/pull/15# (Under review)
+* https://github.com/miroRucka/bh1750/pull/15# (Merged)
 * https://github.com/miroRucka/bh1750/pull/14# (Merged)
 * https://github.com/miroRucka/bh1750/pull/13# (Merged)
 * https://github.com/miroRucka/bh1750/pull/10# (Released)
