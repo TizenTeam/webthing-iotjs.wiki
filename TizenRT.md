@@ -31,7 +31,7 @@ but it can be upgraded.
 ## WEBTHING-IOTJS ON TIZENRT: ##
 
 To replicate WEBTHING-IOTJS ON ARTIK05Xs demo, 
-please jump to the [ARTIK](#webthing-iotjs-on-artik05x) chapter,
+please jump to the [ARTIK](#webthing-iotjs-on-artik05x) section lower in this WiKi page,
 this automates all tasks on the development branch.
 
 But if you need/want to work on your master TizenRT branch,
