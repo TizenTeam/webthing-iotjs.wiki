@@ -131,7 +131,7 @@ that will use your WiFi SSID and password properly.
 Lastly you will use the 'make config' and 'make demo' command to do the build and deploy.
 From the command line type:
 ```shell
-make menuconfig # Configure WiFi to connect your hotspot shown in [HowToUseIoTjs](https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md)
+make menuconfig 
 ```
 Navigate the simple UI menu to select the IoTJS Startup component, Connect WiFi, input SSID and passphrase
 , authentication type and encryption type and using menus:
@@ -144,7 +144,9 @@ Navigate the simple UI menu to select the IoTJS Startup component, Connect WiFi,
 *   -   - (4)     Authentication type
 *   -   - (4)     Encryption type 
 
-Save your settings and exit. Now use the make demo command to build and deploy.
+Save your settings and exit. There is a detailed guide for the above if you need more information to connect your hotspot shown in [HowToUseIoTjs](https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md)
+
+Now use the make demo command to build and deploy.
 To guarantee this works I've explicitly deployed the build via ttyUSB1
 
 ```shell
