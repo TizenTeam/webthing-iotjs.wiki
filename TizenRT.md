@@ -102,9 +102,9 @@ Before you start you should have:
 ### Setup
 Create your workspace directory and *cd* to it.
 Setup environment variables for your project, the URL to clone from and the branch to be used.
-*Project* can be anything and used for your own naming convention.
-*URL* is where you will clone from.
-*Branch* is the branch where my current work is being complete.
+*   *project* can be anything and used for your own naming convention.
+*   *url* is where you will clone from.
+*   *branch* is the branch where my current work is being complete.
 In your terminal type:
 
 ``` shell
@@ -128,12 +128,78 @@ make setup # Will install tools (on debian based OS) # ToDo adapt for others
 You should be ready to now deploy the demo. We will use the basic UI menuconfig editor to ensure your Artik 
 board will startup and use the onboard WiFi properly. Here you follow a menu driven editor to make a build
 that will use your WiFi SSID and password properly.
-Lastly you will use the 'make demo' command to do the build and deploy.
-
+Lastly you will use the 'make config' and 'make demo' command to do the build and deploy.
+From the command line type:
 ```shell
 make menuconfig # Configure WiFi to connect your hotspot shown in [HowToUseIoTjs](https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md)
-make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
+Navigate the simple UI menu to select the IoTJS Startup component, Connect WiFi, input SSID and passphrase
+, authentication type and encryption type and using menus:
+*   Application Configuration ->
+*   - Examples ->
+*   -   - IoT.js StartUp example ->
+*   -   - Connect WiFi ->
+*   -   - (my-WiFi-SSID) SSID of AP 
+*   -   - (my-password)  Passphrase of AP 
+*   -   - (4)     Authentication type
+*   -   - (4)     Encryption type 
+
+Save your settings and exit. Now use the make demo command to build and deploy.
+To guarantee this works I've explicitly deployed the build via ttyUSB1
+
+```shell
+make demo tty=/dev/ttyUSB1
+```
+If you notice a blank scree appear with no text - press the reset button on the board causing a reboot. 
+You should see output from the device like below:
+
+Press the rest button on the board to view the TizenRT prompt:
+
+```shell
+
+DRAM:  946 KiB
+WARNING: Caches not enabled
+BL1 released at 2017-3-13 15:00
+SSS released at 2017-09-12
+WLAN released at 2017-11-30
+Flash: 8 MiB
+*** Warning - bad CRC, using default environment
+
+In:    serial@80180000
+Out:   serial@80180000
+Err:   serial@80180000
+Hit any key to stop autoboot:  0 
+gpio: pin gpg16 (gpio 46) value is 1
+## Starting application at 0x040C80r0 ...
+s5j_sflash_init: FLASH Quad Enabled
+uart_register: Registering /dev/console
+uart_register: Registering /dev/ttyS0
+uart_register: Registering /dev/ttyS1
+uart_register: Registering /dev/ttyS2
+uart_register: Registering /dev/ttyS3
+uart_register: Registering /dev/ttyS4
+System Information:
+        Version: 2.0
+        Commit Hash: 7f886bc88d65cefa4a59e232711908e81efba9b8
+        Build User: nherriot@Zenbook-UX32A
+log: Wait (3/3) sec...18-09-26 18:02:19
+[WM] T7 _handle_request:1317 state(0) evt(0)s] UTC Hardware RTC Support
+[WM] T7 _handler_on_uninitialized_state:870 state(0) evt(0)
+Starting supplicant in foreground...4+4)
+1262304003.123427: Successfully initialized wpa_supplicant
+1262304006.206938: wl1: callling L2_packet_init: 
+1262304006.206938: wl1: Own MAC address: 28:6d:97:40:15:96
+[WM] T7 <-- _handle_request
+[WM] T7 _handle_request:1317 state(1) evt(4)
+[WM] T7 _handler_on_disconnected_state:920 state(1) evt(4)
+[WM] T7 _wifimgr_connect_ap:727
+[WM] T7 _wifimgr_save_connected_config:716
+[WM] T7 <-- _handle_request
+
+
+```
+
+
 
 It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 (see TODO section),
 just override machine variable in any make calls like
