@@ -9,7 +9,8 @@
 
 For more insights on this "Privacy by design" Thing project, read [[Concept]] page.
 
-In 2017 Mozilla announced intentions to provide a framework to connect “things” to the web in a safe, secure and interoperable way.
+In 2017 Mozilla announced intentions to provide a framework to connect “things” to the web
+in a safe, secure and interoperable way.
 
 [![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
 
@@ -362,7 +363,7 @@ For reference check docker file source:
 * https://hub.docker.com/_/debian/
 
 
-#### IOTJS ON ARTIK530 or 710: ####
+#### IOTJS ON ARTIK530 OR 710: ####
 
 Several OS are supported on this device, mine was on Fedora-24, 
 now support moved to Ubuntu,
@@ -493,9 +494,13 @@ Status: Merged upstream in webthing-node
 
 * https://github.com/mozilla-iot/webthing-node/pull/30
 
-
 TODO: Fix to support schemas:
+
 * https://iot.mozilla.org/schemas/
+
+Related links:
+
+* https://github.com/nodejs/docker-node/issues/862
 
 More info about this device:
 
