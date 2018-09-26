@@ -89,14 +89,48 @@ Status: Merged
 
 ## WEBTHING-IOTJS ON ARTIK05X: ##
 
-There are some helper scripts to setup and rebuild it all with a single make command.
+This section describes how to run a helper script which will clone the TizenRT operating system
+from github, it will add the updated Web of Things test application, configure, build and then
+flash the build onto the Artix board. 
 
-```shell
+### Prerequisites
+Before you start you should have:
+* your TizenRT Artik board [connected via USB](https://developer.artik.io/documentation/artik-05x/getting-started/prepare-ide.html) and verify it works with a terminal emulator.
+* Familiar with a terminal emulator like [screen](https://dev.to/thiht/learn-to-use-screen-a-terminal-multiplexer-gl), [cutecom](http://cutecom.sourceforge.net/) and so on.
+* The basic idea of flashing software onto a microprocessor board.
+
+### Setup
+Create your workspace directory and *cd* to it.
+Setup environment variables for your project, the URL to clone from and the branch to be used.
+*Project* can be anything and used for your own naming convention.
+*URL* is where you will clone from.
+*Branch* is the branch where my current work is being complete.
+In your terminal type:
+
+``` shell
 project="tizenrt"
 url="https://github.com/tizenteam/tizenrt"
 branch="sandbox/rzr/devel/webthing/master"
+
+```
+Use git clone to clone a copy of the code and run the *make setup* command. This will configure
+the build environment for building a particular flavor of the Artik TizenRT you will need for 
+your particular board. In your terminal type:
+
+```shell
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 make setup # Will install tools (on debian based OS) # ToDo adapt for others
+
+```
+
+### Make and Deploy TizenRT Build with Web of Things Demo
+
+You should be ready to now deploy the demo. We will use the basic UI menuconfig editor to ensure your Artik 
+board will startup and use the onboard WiFi properly. Here you follow a menu driven editor to make a build
+that will use your WiFi SSID and password properly.
+Lastly you will use the 'make demo' command to do the build and deploy.
+
+```shell
 make menuconfig # Configure WiFi to connect your hotspot (HowToUseIoTjs.md)
 make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
