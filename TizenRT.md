@@ -131,7 +131,7 @@ that will use your WiFi SSID and password properly.
 Lastly you will use the 'make demo' command to do the build and deploy.
 
 ```shell
-make menuconfig # Configure WiFi to connect your hotspot (HowToUseIoTjs.md)
+make menuconfig # Configure WiFi to connect your hotspot shown in [HowToUseIoTjs](https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md)
 make demo # Add tty=/dev/ttyUSB1 # Add this if not detected properly
 ```
 
