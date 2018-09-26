@@ -96,7 +96,6 @@ $sudo docker build https://github.com/mozilla-iot/webthing-arduino.git
 If you prefer you can setup IDE and do the manual configuration.
 
 Note, hardware side, I used an Arduino mega with Ethernet Shield
-
 (
 <a href='https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/41'>
 same one in this IoTivity 1.2 "arduino switch" demo
@@ -119,11 +118,11 @@ without any rebuild effort, which is is not the case of Arduino compabible devic
 
 Related Upstreamed contributions:
 
-* https://github.com/mozilla-iot/webthing-arduino/pull/8
-* https://github.com/mozilla-iot/webthing-arduino/pull/23
-* https://github.com/mozilla-iot/webthing-arduino/pull/24
-* https://github.com/mozilla-iot/webthing-arduino/pull/25
-* https://github.com/mozilla-iot/webthing-arduino/pull/26
+* https://github.com/mozilla-iot/webthing-arduino/pull/8# (Released in v0.2.0)
+* https://github.com/mozilla-iot/webthing-arduino/pull/23# (Released in v0.4.1)
+* https://github.com/mozilla-iot/webthing-arduino/pull/24# (Merged)
+* https://github.com/mozilla-iot/webthing-arduino/pull/25# (Merged)
+* https://github.com/mozilla-iot/webthing-arduino/pull/26# (Merged)
 
 For reference code was developed in this repo: (but most of it is upstreamed)
 
@@ -133,6 +132,7 @@ Possible open tasks:
 
 * TODO: refactor to handle Arduino's WiFi shield too
 * TODO: port iotjs to arduino/ESP and compare performance
+
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
