@@ -68,16 +68,16 @@ Again, this chapter can be skipped if using helper config made for ARTIK05X,
 [![iotjs-tizen-rt](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-21-638.jpg)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/21)
 
 To rebuild Tizen:RT with IoT.js 
-my upstreamed launcher app should be enabled,
-ROMfs enabled, WiFi configured as explained:
+the up-streamed launcher app should be enabled,
+ROMfs enabled, WiFi configured as explained in the link below:
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
-Or start on existing "iotjs" configuration for ARTIK05x
+Or start on the existing "iotjs" configuration for ARTIK05x
 
 Finally javascripts should be placed in the contents subdir, as explained upstream:
 
-More information about building IoT.js master branch:
+The link below provides more information about building IoT.js master branch for ARTIK TizenRT operating system:
 
 * https://github.com/Samsung/iotjs/wiki/Build-for-ARTIK053-TizenRT
 
