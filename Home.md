@@ -157,8 +157,8 @@ curl "$url/Release.key" | apt-key add -
 sudo apt-get update -y
 apt-cache show iotjs
 apt-cache show iotjs-snapshot
-package=iotjs-snapshot
-version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+package=iotjs
+version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
 dpkg-query --list 'iotjs' # Should print a 0.0* version
@@ -380,14 +380,15 @@ $sudo dnf install docker docker-compose screen time git etckeeper jq
 screen # Press "Ctrl+a c" : to open a new terminal
 
 $sudo systemctl stop docker
-part="/dev/sda1" # TODO: updated if needed
+lsblk # Bottom USB slot is sda
+disk="/dev/sda" # TODO: update if needed (ie: /dev/disk/by-id/usb-*)
 mnt="/var/lib/docker"
-$sudo mkfs.ext4 -L webthings "$part" # TODO: verify $part variable
+$sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
 
 $sudo mkdir -p "$mnt"
-$sudo mount "$part" "$mnt"
-swap=/dev/sdb1
-$sudo mkswap $swap
+$sudo mount "$disk" "$mnt"
+swap=/dev/sdb # TODO: update if needed
+$sudo mkswap -f  $swap
 $sudo swapon $swap
 free
 $sudo systemctl restart docker
