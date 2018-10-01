@@ -349,13 +349,13 @@ sudo docker run \
 
 ### REBUILD DOCKER IMAGE ###
 
-So rebuild from my branch:
+Rebuild project by typing:
 
 ```sh
 sudo="sudo"
 project="gateway-docker"
-url="https://github.com/tizenteam/gateway-docker"
-branch="sandbox/rzr/review/master"
+url="https://github.com/mozilla-iot/gateway-docker"
+branch="master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up
 ```
@@ -366,18 +366,9 @@ Expected log:
 # web_1  | 2018-08-23 08:49:17.469 HTTP server listening on port 8080
 ```
 
+Related:
 
-* TODO: build a docker image on ARTIK720 (armhf) device:
-  
-```sh
-time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
-+ npm install yarn
-Illegal instruction (core dumped)
-```
-
-Status: Pending review
-
-* https://github.com/mozilla-iot/gateway-docker/pull/9
+* https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: Merged)
 
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
@@ -410,11 +401,47 @@ are only distributed as source
   * https://github.com/mapbox/node-sqlite3/issues/418
   * https://github.com/mapbox/node-sqlite3/pull/1028
   * https://dl.bintray.com/rzr/devel/
-  
+
+
+#### DOCKER: UBUNTU BASE ####
+
 I think that latest ARTIK images switched to Ubuntu,
 so I will be even easier to migrate from Raspbian as both are debian based.
 
 * https://github.com/TizenTeam/gateway/tree/sandbox/rzr/devel/artik/master
+
+Expected:
+
+* http://artik.local:8080
+
+
+#### DOCKER: NODE BASE ####
+
+Build a docker image on ARTIK720 (armhf) device:
+
+```sh
+sudo="sudo"
+project="gateway-docker"
+url="https://github.com/mozilla-iot/gateway-docker"
+branch="master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="node:10-stretch"
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+time $sudo docker-compose up
+```
+
+We rebased on later version of Node because Node8 (or 9) segfault on arm7l:
+
+```sh
+time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
++ npm install yarn
+Illegal instruction (core dumped)
+```
+
+* https://github.com/nodejs/docker-node/issues/862
+
+
+#### EXTRA: #####
 
 Optionally, If you have the interposer board you can also try out 
 the generic sensor adapter ARM binaries should work too:
@@ -422,14 +449,11 @@ the generic sensor adapter ARM binaries should work too:
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
 
-Expected:
-
-* http://artik.local:8080
-
 
 More info about this device:
 
 * https://www.artik.io/
+
 
 
 ### MOZILLA IOT ON OTHERS: ###
