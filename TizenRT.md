@@ -100,22 +100,23 @@ Before you start you should have:
 * The basic idea of flashing software onto a microprocessor board.
 
 ### Setup
-Create your workspace directory and *cd* to it.
-Setup environment variables for your project, the URL to clone from and the branch to be used.
-*   *project* can be anything and used for your own naming convention.
-*   *url* is where you will clone from.
-*   *branch* is the branch where my current work is being complete.
-In your terminal type:
 
-``` shell
+Create your workspace directory and *cd* to it.
+
+Setup variables for project (the URL to clone from and the current branch to be used):
+
+In terminal type:
+
+```shell
 project="tizenrt"
 url="https://github.com/tizenteam/tizenrt"
 branch="sandbox/rzr/devel/webthing/master"
 
 ```
-Use git clone to clone a copy of the code and run the *make setup* command. This will configure
-the build environment for building a particular flavor of the Artik TizenRT you will need for 
-your particular board. In your terminal type:
+Use "git clone" to clone a copy of the code and run the *make setup* command.
+This will prepare the build environment for building TizenRT for ARTIK board:
+
+In your terminal type:
 
 ```shell
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
@@ -206,14 +207,15 @@ Starting supplicant in foreground...4+4)
 It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 (see TODO section),
 just override machine variable in any make calls like
 
-ie:
-
-    make menuconfig demo machine=artik053s tty=/dev/ttyUSB1
+```shell
+make menuconfig menuconfig demo machine=artik053s tty=/dev/ttyUSB1
+```
 
 Default configuration connecting to "public" hotspot might not work,
 so you'll have to change settings to set your WiFi router credentials.
 
-For that you need to run menuconfig again and edit credentials, (typically for WPA2: Auth=4 and Enc=5 or 4, use "Help" entry to list all supported modes).
+For that you need to run menuconfig again and edit credentials, 
+(typically for WPA2: Auth=4 and Enc=5 or 4, use "Help" entry to list all supported modes).
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
@@ -276,7 +278,9 @@ Starting supplicant in foreground...
 [WM] T12 _handle_request:1317 state(3) evt(9)
 [WM] T12 _handler_on_connecting_state:988 state(3) evt(9)
 
-#|==> [WM] IP address : 192.168.1.42 ---- <==|# This is your IP please note this for later
+#|{ TODO: Note IP displayed
+[WM] IP address : 192.168.1.42 ----  <==
+#|} TODO: to be used later when adding device to Gateway
 
 [WM] T12        _handle_user_cb:1252
 [WM] call sta connect success event
