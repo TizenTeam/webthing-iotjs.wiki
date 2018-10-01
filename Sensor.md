@@ -220,6 +220,58 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 [![clap-sensing](https://hacks.mozilla.org/files/2018/02/header-500x160.png)](https://hacks.mozilla.org/2018/02/making-a-clap-sensing-web-thing/ "Clap-sensing")
 
 
+## ADC SENSOR ##
+
+Status: In developement, TODO: (Double check and upstream).
+
+Analog input signal can be monitored using ARTIK530 (or 710 this is the one I used).
+
+
+### Using iotjs runtime: ###
+
+IoT.js is supporting Analog Digital Converter natively so it can be used easily:
+
+```sh
+project="webthing-node"
+url="https://github.com/tizenteam/${project}"
+branch="sandbox/rzr/iotjs/adc/devel/master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="node:10"
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+time sudo docker-compose up # 17min to build and run
+```
+
+
+### Using node runtime: ###
+
+Node.js is not supporting ADC natively but it's easy to get access to ADC driver,
+trought Linux's sysfs interface (but docker needs to be exported to be used as RW):
+
+
+```sh
+project="webthing-node"
+url="https://github.com/tizenteam/${project}"
+branch="sandbox/rzr/devel/adc/master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="node:10"
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+docker build -t webthing-node
+docker run --volume /sys:/sys --publish 8888:8888 webthing-node  platform artik530
+
+(...)
+log: ADC: ADC1: update: 0x791
+log: ADC: ADC1: change: 41%
+(...)
+
+```
+
+* TODO: Fix Express's 403 issue on public IP
+
+Related:
+
+* https://github.com/EnotionZ/gpio/pull/53
+
+
 ## GENERIC SENSORS: ##
 
 Note: It's possible to use I2C sensors on IoT.js
