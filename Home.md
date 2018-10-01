@@ -42,8 +42,9 @@ targeting constrained devices for IoT applications.
 
 [![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
 
-As IoT.js try to mimic Node.js, this Webthing library wants to align to webthing-node (designed for Node.js)
-too, so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
+As IoT.js tries to mimic Node.js,
+this Webthing library wants to stay aligned to webthing-node (designed for Node.js) too,
+so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
 
 Although it is functional, it has some limitations that worth to be known:
 
@@ -56,20 +57,20 @@ other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
 you could try to compare to Arduino, but I wouldn't dare.
 
 ARTIK05x are running full featured OS, called [[TizenRT]],
-don't confuse with Linux Based Tizen, this one has a different kernel
-and is targeting lower class architecture.
+don't confuse with Linux based Tizen, this one has a different kernel
+and is targeting lower class architectures.
 
-One key feature of [[TizenRT]] is "native javascript" support, using
-JerryScript and IoT.js runtime.
+One key feature of [[TizenRT]] is "native javascript" support,
+using JerryScript and IoT.js runtime.
 
 Because IoT.js tries to align the most to nodejs's design and conventions
 I was tempted to try to port the Mozilla's webthing-node SDK to
-IoT.js and it worked !
+IoT.js and it worked!
 
 Note that features were removed,
 and the code has been downgraded to earlier ECMA standards,
-since the code base was very small that task was done manually
-to avoid generated overhead using transpiliers such as babel.
+since the code base was very small that task was partiatly done manually
+and then helped by babel transpiler.
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
 
@@ -137,6 +138,7 @@ to enable all features in full profile
 
 The snapshot package can be installed from community repo:
 
+* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
 * https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
 * http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/
 
@@ -387,6 +389,7 @@ $sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
 
 $sudo mkdir -p "$mnt"
 $sudo mount "$disk" "$mnt"
+
 swap=/dev/sdb # TODO: update if needed
 $sudo mkswap -f  $swap
 $sudo swapon $swap
