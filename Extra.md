@@ -13,3 +13,7 @@ While those pages mention use of IoT.js not not only:
 * [[Social]] explains how IoT can interact with humans with user's data control
 * [[Sensor]] page gives more hints interacting with physical world
 
+
+## LICENSE: CC-BY-SA-4.0  ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
