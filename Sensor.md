@@ -21,7 +21,8 @@ To avoid any ambiguity I'll use those 2 terms:
 * Actuator for writing outout data (acting)
 
 In WoT context, those two elements are defined as properties which could be readable or writable,
-other semantics are also used: BooleanProperty, OnOffProperty, BinarySensor, SwitchOnOff, don't be confused.
+other semantics are also used: BooleanProperty, OnOffProperty, BinarySensor, SwitchOnOff,
+don't be confused.
 
 Note that when real time monitoring is needed (for [[Sensor]])
 you may consider to use webthing-node which is fully supporting websockets
@@ -76,7 +77,8 @@ Unfortunately API are not aligned, so I made an abstraction class to provide por
 * IoT.js:
    * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/platform/gpio/gpio-property.js
 
-Note Raspberry Pi users might be used to "WiringPi" library, it can be installed also as Node.js module:
+Note Raspberry Pi users might be used to "WiringPi" library,
+it can be installed also as Node.js module:
 
 * https://www.npmjs.com/package/wiring-pi
 * https://github.com/WiringPi/WiringPi-Node#readme
@@ -90,7 +92,8 @@ To avoid rewriting GPIO calls, a wrapper class can be also used for IoT.js:
 
 ### LED ACTUATOR: ####
 
-There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
+There are two onboard buttons that can be used on ARTIK 05x board,
+check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
 
@@ -98,7 +101,8 @@ There are two onboard buttons that can be used on ARTIK 05x board, check followi
 ### RELAY ACTUATOR: ###
 
 If you can turn on a LED then code is same to control a relay that can power an other device.
-All you need is to use or build an electronic circuit or use standalone module, like "Flex RaspberryPi's hat":
+All you need is to use or build an electronic circuit or use standalone module,
+like "Flex RaspberryPi's hat":
 
 [![flex-hat](https://camo.githubusercontent.com/764a65bf532303ff0bc7f007482fbf90d753f568/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f44686d5038463458554141515348442e6a7067)](https://twitter.com/RzrFreeFr/status/1016001475401658370# "flex-pi-hat-gpio-mod")
 
@@ -117,7 +121,8 @@ Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it
 
 ### BUTTONS SENSOR: ###
 
-Webthing-node is now supporting GPIO, ARTIK530 is used as reference platform because it feature 2 onboard buttons.
+Webthing-node is now supporting GPIO, ARTIK530 is used as reference platform
+because it feature 2 onboard buttons.
 
 Or we can validate GPIO inputs using an OpenSource hardware "buttons" board "PlayPHat":
 
@@ -157,13 +162,15 @@ log: GPIO: Start: change: true
 
 ```
 
-There are two onboard buttons that can be used on ARTIK 05x board, check following IoT.js code (made for [[TizenRT]] but portable to other OS):
+There are two onboard buttons that can be used on ARTIK 05x board,
+check following IoT.js code (made for [[TizenRT]] but portable to other OS):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/platform/artik05x-thing.js
 
 If using Node.js and GPIO's module this example can be used as base on GPIO11 (here used for "Flex RaspberryPi hat"):
 
 * https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/example/gpio-binary-sensor-thing.js
+
 
 #### USING IOTJS ####
 
@@ -200,6 +207,26 @@ log: GPIO: Start: change: true
 [![PlayPHat](https://camo.githubusercontent.com/19757d01e0c0a4cd0f34d18826b1018b43dbf787/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446c31585a7564583441415330376b2e6a7067#playphat.png)](https://twitter.com/AnaviTechnology/status/1034311626793668608# "PlayPHat")
 
 
+### RASPBERRY PI ###
+
+Note that Pi's GPIOs input mode can be configured externally, using gpio tool.
+IoT.js and npm's gpio module are not (yet) supporting this.
+
+For example check Pi Hats like TrafficPHat (and its 3 buttons mini hat):
+
+```sh
+project="webthing-iotjs"
+url="https://github.com/rzr/${project}"
+branch="sandbox/rzr/iotjs/master"
+
+mkdir -p "${url}/${branch}"
+cd "${url}/${branch}"
+
+git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
+make start/board/traffic-phat
+```
+
+
 ### CLAP SENSOR: ###
 
 "Smart Orchid Demo" showed a "Clap sensor", which is basically just a GPIO input of KY-037's digital pin:
@@ -227,45 +254,87 @@ Status: In developement, TODO: (Double check and upstream).
 Analog input signal can be monitored using ARTIK530 (or 710 this is the one I used).
 
 
-### Using iotjs runtime: ###
+### USING IOTJS RUNTIME: ###
 
 IoT.js is supporting Analog Digital Converter natively so it can be used easily:
 
 ```sh
-project="webthing-node"
-url="https://github.com/tizenteam/${project}"
-branch="sandbox/rzr/iotjs/adc/devel/master"
-git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
-image="node:10"
+project="webthing-iotjs"
+board="artik530"
+image="arm32v7/debian"
+url="https://github.com/rzr/${project}"
+branch="sandbox/rzr/iotjs/master"
+
+git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
-time sudo docker-compose up # 17min to build and run
+
+$sudo systemctl restart docker
+time docker rm "${project}"
+time docker build -t "${USER}/${project}" . # <20min first time
+time docker run -t \
+  --volume /sys:/sys --publish 8888:8888 --net "host" \
+  --name "${project}" --rm \
+  "${USER}/${project}" start/board/${board}
+
+(...)
+curl -H "Accept: application/json" http://localhost:8888
+(...)
+log: ADC: ADC0: open: null (null expected)
+log: ADC: ADC1: open: null (null expected)
+(...)
+log: ADC: ADC0: change: 0%
+log: ADC: ADC1: change: 0%
+(...)
+
+curl http://${HOSTNAME}.local:8888/properties/ADC0
+
+
+{"ADC0":0}
 ```
 
-
-### Using node runtime: ###
-
-Node.js is not supporting ADC natively but it's easy to get access to ADC driver,
-trought Linux's sysfs interface (but docker needs to be exported to be used as RW):
-
+If using [[TizenRT]] make sure to enable ADC driver and device enabled:
 
 ```sh
+make menuconfig
+Hardware Configuration > Chip Selection > S5J Peripheral Support > [*] ADC
+```
+
+* TODO: Fix this in iotjs's defconfig 
+
+
+### USING NODE RUNTIME: ###
+
+Node.js is not supporting ADC natively but it's easy to get access to ADC driver,
+trough Linux kernel's sysfs interface
+(and docker needs to be exported to be used as RW):
+
+```sh
+board="artik530"
 project="webthing-node"
-url="https://github.com/tizenteam/${project}"
-branch="sandbox/rzr/devel/adc/master"
-git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+url="https://github.com/mozilla-iot/${project}"
+branch="master"
 image="node:10"
+
+git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
-docker build -t webthing-node
-docker run --volume /sys:/sys --publish 8888:8888 webthing-node  platform artik530
+
+$sudo systemctl restart docker
+time docker build -t "${USER}/${project}" . # <20min
+time docker run \
+  --volume /sys:/sys --publish 8888:8888 --net "host" \
+  --name "${project}" --rm \
+  "${USER}/${project}" node example/platform ${board}
 
 (...)
 log: ADC: ADC1: update: 0x791
 log: ADC: ADC1: change: 41%
 (...)
 
+curl http://${HOSTNAME}.local:8888/properties/ADC0
+{"ADC0":42}
 ```
 
-* TODO: Fix Express's 403 issue on public IP
+Note: --net "host" option is needed, because you'll face an Express's 403 issue if not using localhost.
 
 Related:
 
