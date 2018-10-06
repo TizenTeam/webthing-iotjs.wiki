@@ -574,9 +574,9 @@ Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
 ### USING NODEJS: ###
 
 Generic code is also compatible with nodejs, 
-and IO modules can be stubbed.
+and IO modules ([[Sensor]]) can be stubbed.
 
-For future I plan to try align iotjs API for IO modules for node,
+For future I plan to try align IoT.js API for IO modules for node,
 or provide wrappers, to be tracked:
 
 * https://github.com/TizenTeam/GpiO
