@@ -32,7 +32,7 @@ Note that IoT.js is also targeting constrained devices
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 
 
-A moisture sensor is just plugged on analog pin
+A moisture [[sensor]] is just plugged on analog pin
 (and +5v GND, the digital pin was not used here,
 but it can be used for other boards without analog like RaspberryPi 
 and use potentiometer as "hardware threshold").
