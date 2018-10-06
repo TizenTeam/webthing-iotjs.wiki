@@ -395,7 +395,8 @@ because some packages like sqlite3
 are only distributed as source 
 
 
-* TODO: fix sqlite on node10
+* TODO: fix sqlite on node10:
+
   * https://github.com/mapbox/node-sqlite3/issues/994
   * https://github.com/TizenTeam/node-sqlite3
   * https://github.com/mapbox/node-sqlite3/issues/418
@@ -403,10 +404,27 @@ are only distributed as source
   * https://dl.bintray.com/rzr/devel/
 
 
+#### DOCKER on ARTIK710 ####
+
+```sh
+sudo="sudo" 
+swap=/dev/sdb # TODO: update if needed
+$sudo mkswap -f  $swap
+$sudo swapon $swap
+free
+```
+
+Like explained in [[Home]] page, we can bind an extra disk as docker directory,
+ but before let's plug an other USB disk
+and make some extra swap memory.
+
+
 #### DOCKER: UBUNTU BASE ####
 
 I think that latest ARTIK images switched to Ubuntu,
 so I will be even easier to migrate from Raspbian as both are debian based.
+
+Note, that Ubuntu is supporting armhf so we can use it.
 
 * https://github.com/TizenTeam/gateway/tree/sandbox/rzr/devel/artik/master
 
@@ -417,10 +435,9 @@ Expected:
 
 #### DOCKER: NODE BASE ####
 
-Build a docker image on ARTIK720 (armhf) device:
+It is easy to build a docker image on ARTIK720 (armhf) device :
 
-```sh
-sudo="sudo"
+```
 project="gateway-docker"
 url="https://github.com/mozilla-iot/gateway-docker"
 branch="master"
