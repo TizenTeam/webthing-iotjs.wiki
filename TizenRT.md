@@ -1,6 +1,5 @@
 # TIZENRT #
 
-
 ## INTRODUCTION: ##
 
 While Tizen GNU/Linux based Operating System is powering high end devices like TV, Wearables and most devices
@@ -68,7 +67,7 @@ Again, this chapter can be skipped if using helper config made for ARTIK05X,
 [![iotjs-tizen-rt](https://image.slidesharecdn.com/tizenrtlpwan20180204rzr-180205165016/95/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices-21-638.jpg)](https://www.slideshare.net/SamsungOSG/tizen-rt-a-lightweight-rtos-platform-for-lowend-iot-devices/21)
 
 To rebuild Tizen:RT with IoT.js 
-the up-streamed launcher app should be enabled,
+the upstreamed launcher app should be enabled,
 ROMfs enabled, WiFi configured as explained in the link below:
 
 * https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
@@ -77,7 +76,8 @@ Or start on the existing "iotjs" configuration for ARTIK05x
 
 Finally javascripts should be placed in the contents subdir, as explained upstream:
 
-The link below provides more information about building IoT.js master branch for ARTIK TizenRT operating system:
+The link below provides more information about building IoT.js 
+master branch for TizenRT operating system on ARTIK boards:
 
 * https://github.com/Samsung/iotjs/wiki/Build-for-ARTIK053-TizenRT
 
@@ -93,13 +93,16 @@ This section describes how to run a helper script which will clone the TizenRT o
 from github, it will add the updated Web of Things test application, configure, build and then
 flash the build onto the Artix board. 
 
-### Prerequisites
+
+### PREREQUISITES: ###
+
 Before you start you should have:
 * your TizenRT Artik board [connected via USB](https://developer.artik.io/documentation/artik-05x/getting-started/prepare-ide.html) and verify it works with a terminal emulator.
 * Familiar with a terminal emulator like [screen](https://dev.to/thiht/learn-to-use-screen-a-terminal-multiplexer-gl), [cutecom](http://cutecom.sourceforge.net/) and so on.
 * The basic idea of flashing software onto a microprocessor board.
 
-### Setup
+
+### SETUP: ###
 
 Create your workspace directory and *cd* to it.
 
@@ -111,8 +114,8 @@ In terminal type:
 project="tizenrt"
 url="https://github.com/tizenteam/tizenrt"
 branch="sandbox/rzr/devel/webthing/master"
-
 ```
+
 Use "git clone" to clone a copy of the code and run the *make setup* command.
 This will prepare the build environment for building TizenRT for ARTIK board:
 
@@ -121,88 +124,56 @@ In your terminal type:
 ```shell
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 make setup # Will install tools (on debian based OS) # ToDo adapt for others
-
 ```
 
-### Make and Deploy TizenRT Build with Web of Things Demo
+### BUILD AND DEPLOY DEMO: ###
 
-You should be ready to now deploy the demo. We will use the basic UI menuconfig editor to ensure your Artik 
-board will startup and use the onboard WiFi properly. Here you follow a menu driven editor to make a build
+You should be ready to now deploy the demo.
+
+We will use the basic UI menuconfig editor to ensure your ARTIK board
+will startup and use the onboard WiFi properly.
+
+
+Default configuration connecting to "public" hotspot might not work,
+so you'll have to change settings to set your WiFi router credentials.
+
+For that you need to run menuconfig again and edit credentials, 
+(typically for WPA2: Auth=4 and Enc=5 or 4, use "Help" entry to list all supported modes).
+
+
+Here you follow a menu driven editor to make a build
 that will use your WiFi SSID and password properly.
 Lastly you will use the 'make config' and 'make demo' command to do the build and deploy.
 From the command line type:
+
 ```shell
 make menuconfig 
 ```
-Navigate the simple UI menu to select the IoTJS Startup component, Connect WiFi, input SSID and passphrase
-, authentication type and encryption type and using menus:
-*   Application Configuration ->
-*   - Examples ->
-*   -   - IoT.js StartUp example ->
-*   -   - Connect WiFi ->
-*   -   - (my-WiFi-SSID) SSID of AP 
-*   -   - (my-password)  Passphrase of AP 
-*   -   - (4)     Authentication type
-*   -   - (4)     Encryption type 
 
-Save your settings and exit. There is a detailed guide for the above if you need more information to connect your hotspot shown in [HowToUseIoTjs](https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md)
+Navigate the simple UI menu to select the IoTJS Startup component, 
+Connect WiFi, input SSID and passphrase, authentication type and encryption type and using menus:
+
+```
+Application Configuration ->
+ Examples ->
+   IoT.js StartUp example ->
+  Connect WiFi ->
+   (my-WiFi-SSID) SSID of AP 
+   (my-password)  Passphrase of AP 
+   (4)     Authentication type
+   (4)     Encryption type 
+```
+
+Save your settings and exit. There is a detailed guide for the above if you need more information to connect your hotspot shown in HowToUseIoTjs upstream's doc:
+
+* https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
 
 Now use the make demo command to build and deploy.
-To guarantee this works I've explicitly deployed the build via ttyUSB1
+
 
 ```shell
 make demo tty=/dev/ttyUSB1
 ```
-If you notice a blank scree appear with no text - press the reset button on the board causing a reboot. 
-You should see output from the device like below:
-
-Press the rest button on the board to view the TizenRT prompt:
-
-```shell
-
-DRAM:  946 KiB
-WARNING: Caches not enabled
-BL1 released at 2017-3-13 15:00
-SSS released at 2017-09-12
-WLAN released at 2017-11-30
-Flash: 8 MiB
-*** Warning - bad CRC, using default environment
-
-In:    serial@80180000
-Out:   serial@80180000
-Err:   serial@80180000
-Hit any key to stop autoboot:  0 
-gpio: pin gpg16 (gpio 46) value is 1
-## Starting application at 0x040C80r0 ...
-s5j_sflash_init: FLASH Quad Enabled
-uart_register: Registering /dev/console
-uart_register: Registering /dev/ttyS0
-uart_register: Registering /dev/ttyS1
-uart_register: Registering /dev/ttyS2
-uart_register: Registering /dev/ttyS3
-uart_register: Registering /dev/ttyS4
-System Information:
-        Version: 2.0
-        Commit Hash: 7f886bc88d65cefa4a59e232711908e81efba9b8
-        Build User: nherriot@Zenbook-UX32A
-log: Wait (3/3) sec...18-09-26 18:02:19
-[WM] T7 _handle_request:1317 state(0) evt(0)s] UTC Hardware RTC Support
-[WM] T7 _handler_on_uninitialized_state:870 state(0) evt(0)
-Starting supplicant in foreground...4+4)
-1262304003.123427: Successfully initialized wpa_supplicant
-1262304006.206938: wl1: callling L2_packet_init: 
-1262304006.206938: wl1: Own MAC address: 28:6d:97:40:15:96
-[WM] T7 <-- _handle_request
-[WM] T7 _handle_request:1317 state(1) evt(4)
-[WM] T7 _handler_on_disconnected_state:920 state(1) evt(4)
-[WM] T7 _wifimgr_connect_ap:727
-[WM] T7 _wifimgr_save_connected_config:716
-[WM] T7 <-- _handle_request
-
-
-```
-
-
 
 It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 (see TODO section),
 just override machine variable in any make calls like
@@ -211,15 +182,8 @@ just override machine variable in any make calls like
 make menuconfig menuconfig demo machine=artik053s tty=/dev/ttyUSB1
 ```
 
-Default configuration connecting to "public" hotspot might not work,
-so you'll have to change settings to set your WiFi router credentials.
 
-For that you need to run menuconfig again and edit credentials, 
-(typically for WPA2: Auth=4 and Enc=5 or 4, use "Help" entry to list all supported modes).
-
-* https://github.com/Samsung/TizenRT/blob/master/docs/HowToUseIoTjs.md
-
-Then on reboot, if connecting, note IP from terminal's log:
+If you notice a blank screen appear with no text, press the reset button on the board to reset, then you should see output from the device like below:
 
 ```
 U-Boot 2017.01-g59977f7 (Nov 23 2017 - 16:09:52 +0900)
@@ -238,7 +202,7 @@ Out:   serial@80180000
 Err:   serial@80180000
 Hit any key to stop autoboot:  0 
 gpio: pin gpg16 (gpio 46) value is 1
-## Starting application at 0x040C�020 ...
+|## Starting application at 0x040C�020 ...
 s5j_sflash_init: FLASH Quad Enabled
 uart_register: Registering /dev/console
 uart_register: Registering /dev/ttyS0
@@ -287,6 +251,14 @@ Starting supplicant in foreground...
 log: iotjs_startup_wifi_sta_connected status=0x0
 ```
 
+If connecting, note IP from terminal's log:
+```
+#|{ TODO: Note IP displayed
+[WM] IP address : 192.168.1.42 ----  <==
+#|} TODO: to be used later when adding device to Gateway
+```
+
+
 Then device can be then added to [[Gateway]] from the Web dashboard:
 
 * Got to settings page of [[Gateway]]
@@ -307,11 +279,12 @@ If there nothing displayed on screen, you can hit the board's reset switch.
 
 ## TODO: ##
 
-### I/O ###
+### I/O: ###
 
 Check and fix I2C, ADC, SPI support:
 
 * https://github.com/Samsung/TizenRT/issues/322
+
 
 ### ARTIK053: WORK IN PROGRESS ###
 
@@ -319,6 +292,7 @@ Check and fix I2C, ADC, SPI support:
     branch=sandbox/rzr/devel/webthing/master
     url=https://github.com/tizenteam/$project
     git clone --recursive --depth 1 -b $branch $url
+
 
 ## MORE RESOURCES: ###
 
