@@ -319,7 +319,7 @@ More details how to run or rebuild IoT.js at:
 
 #### WEBTHING-IOTJS ON DOCKER: ####
 
-For developer convenience previous instructions are also verified in a docker container:
+For developer convenience previous instructions are also verified in a Docker container:
 
 ```sh
 sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
@@ -328,15 +328,17 @@ project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
 branch="sandbox/rzr/iotjs/master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
-time $sudo docker-compose up
+time $sudo docker-compose up 
 ```
 
-Expected log:
+Expected log (once log is flushed TODO):
 
 ```
 Creating network "webthingiotjs_default" with the default driver
 Building web
-Step 1/15 : FROM ubuntu:18.04
+Step 1/16 : FROM debian:9
+(...)
++ sudo apt-get install -y --allow-unauthenticated iotjs-snapshot=0.0+1.0+548+g44cda409-0~rzr0+1.0+635+gf5f1e5e8 iotjs=0.0+1.0+548+g44cda409-0~rzr0+1.0+635+gf5f1e5e8
 (...)
 Step 12/15 : RUN echo "#log: ${project}: Preparing sources"   && set -x   && make setup   && make   && make check   && sync
  ---> Running in b69facc67b6e
@@ -359,19 +361,21 @@ web_1  | setting new humidity level: 3.371208683777668
 web_1  | setting new humidity level: 22.527728818490377
 ```
 
+It is working the same as webthing-node's project.
+
 For reference check docker file source:
 
 * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/master/Dockerfile
+* https://github.com/mozilla-iot/webthing-node/commits/master/Dockerfile
 * https://hub.docker.com/_/debian/
 
 
 #### IOTJS ON ARTIK530 OR 710: ####
 
 Several OS are supported on this device, mine was on Fedora-24, 
-now support moved to Ubuntu,
-some might also use Tizen too.
+now support moved to Ubuntu, some might also use Tizen too.
 
-So for now we'll use Debian in a docker container mounted on external USB disk (4GB) and an other for swap
+So for now we'll use Debian in a docker container mounted on external USB disk (4GB)
 
 ```shell
 cat /etc/os-release # PRETTY_NAME="Fedora 24 (Twenty Four)"
@@ -389,116 +393,145 @@ $sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
 
 $sudo mkdir -p "$mnt"
 $sudo mount "$disk" "$mnt"
-
-swap=/dev/sdb # TODO: update if needed
-$sudo mkswap -f  $swap
-$sudo swapon $swap
-free
 $sudo systemctl restart docker
 $sudo docker version # docker-common-1.10.3-55.gite03ddb8.fc24.armv7hl
+cd "$mnt"
 ```
 
-Then build container and start service (500 Mb will be used):
+Then build container and start service (~500 Mb will be used):
 
-```bash
-project="webthing-node"
-url="https://github.com/tizenteam/${project}"
-branch="sandbox/rzr/devel/artik/master"
-git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+```sh
+project="webthing-iotjs"
+board="artik530"
 image="arm32v7/debian"
+url="https://github.com/rzr/${project}"
+branch="sandbox/rzr/iotjs/master"
+
+git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
-time sudo docker-compose up # 17min to build and run
+
+$sudo systemctl restart docker
+time docker rm "${project}" ||:
+time docker build -t "${USER}/${project}" . # <20min
+time docker run -t \
+  --volume /sys:/sys --publish 8888:8888 --net "host" \
+  --name "${project}" --rm \
+  "${USER}/${project}" start/board/${board}
 ```
 
 Expected log:
 
 ```
-Recreating webthingnode_web_1
-Attaching to webthingnode_web_1
-web_1  | log: Loading platform: artik710
-web_1  | Usage:
-web_1  | /usr/bin/iotjs example/platform/index.js [port]
-web_1  | Try:
-web_1  | curl -H "Accept: application/json" http://localhost:8888
-web_1  |
-web_1  | log: SW404 ready:null
-web_1  | log: SW403 ready:null
-web_1  | log: gpio: RedLed: ready? (null expected): null
-web_1  | log: gpio: BlueLed: ready? (null expected): null
-web_1  | log: gpio: SW404: update: true
+/usr/bin/make -C example/platform board/artik530
+
 (...)
-web_1  | log: gpio: BlueLed: writing: true
+sudo cat /sys/kernel/debug/gpio
 (...)
-(... user hit Ctrl+C ...)
-Gracefully stopping... (press Ctrl+C again to force)
-Stopping webthingnode_web_1 ...
-Stopping webthingnode_web_1 ... done
+gpio-28  (                    |sysfs               ) out hi
+gpio-30  (                    |sysfs               ) in  hi
+(...)
+Usage: iotjs [options] {FILE | FILE.js} [arguments]
+(...)
+iotjs index.js artik530
+log: board: artik530: Loading
+(...)
+curl -H "Accept: application/json" http://localhost:8888
+(...)
+log: board: artik530: Started
+
 ```
 
 Test in an other shell:
 
 ```shell
-curl http://localhost:8888 | jq
+curl http://${HOSTNAME}.local:8888 # | jq
 ```
 
 ```javascript
 {
-"name": "ARTIK710",
-"href": "/",
-"type": "SingleBoardComputer",
-"properties": {
-"BlueLed": {
-"@type": "OnOffProperty",
-"label": "On/Off: BlueLed",
-"type": "boolean",
-"description": "Blue LED on ARTIK710 interposer board (on GPIO38)",
-"href": "/properties/BlueLed"
-},
-"RedLed": {
-"@type": "OnOffProperty",
-"label": "On/Off: RedLed",
-"type": "boolean",
-"description": "Red LED on ARTIK710 interposer board (on GPIO28)",
-"href": "/properties/RedLed"
-},
-"SW403": {
-"@type": "BooleanProperty",
-"label": "On/Off: SW403",
-"type": "boolean",
-"description": "Up Button: Nearest board edge, next to red LED (on GPIO30)",
-"href": "/properties/SW403"
-},
-"SW404": {
-"@type": "BooleanProperty",
-"label": "On/Off: SW404",
-"type": "boolean",
-"description": "Down Button: Next to blue LED (on GPIO32)",
-"href": "/properties/SW404"
+  "name": "ARTIK530",
+  "href": "/",
+  "@context": "https://iot.mozilla.org/schemas",
+  "@type": [],
+  "properties": {
+    "RedLED": {
+      "@type": "OnOffProperty",
+      "label": "On/Off: RedLED",
+      "type": "boolean",
+      "description": "Red LED on interposer board (on GPIO28)",
+      "href": "/properties/RedLED"
+    },
+    "BlueLED": {
+      "@type": "OnOffProperty",
+      "label": "On/Off: BlueLED",
+      "type": "boolean",
+      "description": "Blue LED on interposer board (on GPIO38)",
+      "href": "/properties/BlueLED"
+    },
+    "Up": {
+      "@type": "BooleanProperty",
+      "label": "On/Off: Up",
+      "type": "boolean",
+      "readOnly": true,
+      "description": "SW403 Button: Nearest board edge, next to red LED (on GPIO30)",
+      "href": "/properties/Up"
+    },
+    "Down": {
+      "@type": "BooleanProperty",
+      "label": "On/Off: Down",
+      "type": "boolean",
+      "readOnly": true,
+      "description": "SW404 Button: Next to blue LED (on GPIO32)",
+      "href": "/properties/Down"
+    },
+    "ADC0": {
+      "@type": "LevelProperty",
+      "label": "Level: ADC0",
+      "type": "number",
+      "readOnly": true,
+      "description": "Analog port of ARTIK05x",
+      "href": "/properties/ADC0"
+    },
+    "ADC1": {
+      "@type": "LevelProperty",
+      "label": "Level: ADC1",
+      "type": "number",
+      "readOnly": true,
+      "description": "Analog port of ARTIK05x",
+      "href": "/properties/ADC1"
+    }
+  },
+  "links": [
+    {
+      "rel": "properties",
+      "href": "/properties"
+    }
+  ],
+  "description": "A web connected ARTIK530 or ARTIK720"
 }
-},
-"links": [
-{
-"rel": "properties",
-"href": "/properties"
-}
-],
-"description": "A web connected ARTIK710"
-}
+
 ```
 
-
 This time a new example is running,
-it is implenting Hardware Input/Output (GPIO) of the device itself,
-so you can control "on board" LEDs and Buttons of the "connected" ARTIK7 board
-from the [[Gateway]]'s UI (once added using [[Gateway]]'s thing URL adapter):
+it is implenting Hardware Input/Output (GPIO) of the device itself.
+
+Once connected to the [[Gateway]] using [[Gateway]]'s thing URL adapter),
+user can log in the UI or [[WebApp]] and then control "on board" LEDs and monitor Buttons & ADC [[sensors]].
 
 [![artik710](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu?name=900x900&format=png#artik710.png)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
+
 
 Status: Merged upstream in webthing-node
 
 * https://github.com/mozilla-iot/webthing-node/pull/30
 
-TODO: Fix to support schemas:
+Note, that we overrode the image because iotjs's snapshot is not supporting armel, but armhf or x86 etc.
+Debian:9 armv7l is supported and for Ubuntu you could build iotjs in container.
+
+* https://github.com/moby/moby/issues/34875
+
+
+TODO: Check current schemas (buttons, ...):
 
 * https://iot.mozilla.org/schemas/
 
@@ -592,6 +625,7 @@ So for now consider this master branch unstable.
 * https://www.npmjs.com/~rzr
 * https://github.com/MozillaFestival/mozfest-program-2018/issues/690
 * https://twitter.com/MozFestPrivSec/status/1035620604051955712
+
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
