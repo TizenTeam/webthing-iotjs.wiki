@@ -296,6 +296,12 @@ If using [[TizenRT]] make sure to enable ADC driver and device enabled:
 
 ```sh
 make menuconfig
+  │ Prompt: Analog-to-Digital Conversion                                                                                                                                                                                                                                   │  
+  │   Location:                                                                                                                                                                                                                                                            │  
+  │     -> Device Drivers                                                                                                                                                                                                                                                  │  
+  │ (1)   -> Analog Device(ADC/DAC) Support (ANALOG [=y])
+TODO
+Amenra
 Hardware Configuration > Chip Selection > S5J Peripheral Support > [*] ADC
 ```
 
