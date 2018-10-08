@@ -334,7 +334,7 @@ sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
 # sudo=sudo # if docker not configured for user
 project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
-branch="sandbox/rzr/iotjs/master"
+branch="master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up 
 ```
@@ -413,7 +413,7 @@ project="webthing-iotjs"
 board="artik530"
 image="arm32v7/debian"
 url="https://github.com/rzr/${project}"
-branch="sandbox/rzr/iotjs/master"
+branch="master"
 
 git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
@@ -562,14 +562,6 @@ by following instructions on this blog post:
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
 
 For reference the simplest thing was used as base to manage GPIO (as output):
-
-```sh
-project=webthing-node
-url=https://github.com/tizenteam/webthing-node
-branch=sandbox/rzr/devel/iotjs/master
-git clone $url -b $branch --recursive --depth 1 $url ; cd $project
-iotjs example/simplest-thing.js
-```
 
 [![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
