@@ -131,7 +131,7 @@ Or we can validate GPIO inputs using an OpenSource hardware "buttons" board "Pla
 
 ```sh
 project="webthing-node"
-url="https://github.com/mozilla/${project}"
+url="https://github.com/mozilla-iot/${project}"
 branch='master'
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 make -C example/platform play-phat
@@ -217,7 +217,7 @@ For example check Pi Hats like TrafficPHat (and its 3 buttons mini hat):
 ```sh
 project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
-branch="sandbox/rzr/iotjs/master"
+branch="master"
 
 mkdir -p "${url}/${branch}"
 cd "${url}/${branch}"
@@ -263,7 +263,7 @@ project="webthing-iotjs"
 board="artik530"
 image="arm32v7/debian"
 url="https://github.com/rzr/${project}"
-branch="sandbox/rzr/iotjs/master"
+branch="master"
 
 git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
