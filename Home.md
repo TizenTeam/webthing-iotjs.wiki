@@ -109,9 +109,17 @@ but I hope those hints will inspire you to create different projects, let it kno
 * Run webthing example on target device
 * Add thing by URL from gateway's UI 
   * Enter URL: $ip:$port (conventionally 8888, because 80 can overlap of need privileges)
-  * Press "Submit", "Save", then "Done"
+  * Press "Submit", "Save", then "Done" 
+
+Note: if no "Done" button visble at bottom of page.
+just click on the "back" arrow,
+to show the thing's icon on dashboard:
+
+* https://github.com/mozilla-iot/gateway/issues/1393
+
 
 See next chapters for details.
+
 
 
 ### USING IOTJS ON GNU/LINUX: ###
