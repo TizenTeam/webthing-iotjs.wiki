@@ -608,7 +608,8 @@ So for now consider this master branch unstable.
 * Fix Things descriptions using schemas
 * Upstream the most I can to webthing-node
 * Support Tizen
-
+  * Enable testing:
+  * https://github.com/mozilla-iot/webthing-tester
 
 ## RESOURCES: ##
 
