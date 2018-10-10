@@ -161,7 +161,7 @@ Application Configuration ->
    (my-WiFi-SSID) SSID of AP 
    (my-password)  Passphrase of AP 
    (4)     Authentication type
-   (4)     Encryption type 
+   (5)     Encryption type 
 ```
 
 Save your settings and exit. There is a detailed guide for the above if you need more information to connect your hotspot shown in HowToUseIoTjs upstream's doc:
@@ -179,7 +179,7 @@ It was tested on ARTIK055s and ARTIK053s but should be also working on ARTIK053 
 just override machine variable in any make calls like
 
 ```shell
-make menuconfig menuconfig demo machine=artik053s tty=/dev/ttyUSB1
+make menuconfig demo machine=artik053s tty=/dev/ttyUSB1
 ```
 
 
