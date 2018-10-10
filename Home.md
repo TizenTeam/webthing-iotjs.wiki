@@ -10,7 +10,7 @@
 For more insights on this "Privacy by design" Thing project, read [[Concept]] page.
 
 In 2017 Mozilla announced intentions to provide a framework to connect “things” to the web
-in a safe, secure and interoperable way.
+in a safe, secure and inter-operable way.
 
 [![ProjectThings](https://hacks.mozilla.org/files/2017/06/project_things_architecture-500x582.png)](https://hacks.mozilla.org/2017/06/building-the-web-of-things/# "ProjectThings")
 
@@ -25,7 +25,7 @@ Several languages are supported (including javascript):
 * https://github.com/mozilla-iot/webthing-node
 
 Node.js is used to build and run WebThings that are designed to be connected to [[Gateway]] 
-and controled by only owner or eventually shared.
+and controlled by only owner or eventually shared.
 
 Technically Node.js is working fine a many single board computers running on GNU/Linux 
 like popular RaspberryPi or high range ARTIK boards (5, 10, 7 etc but not 0 series).
@@ -69,7 +69,7 @@ IoT.js and it worked!
 
 Note that features were removed,
 and the code has been downgraded to earlier ECMA standards,
-since the code base was very small that task was partiatly done manually
+since the code base was very small that task was partially done manually
 and then helped by babel transpiler.
 
 ![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
