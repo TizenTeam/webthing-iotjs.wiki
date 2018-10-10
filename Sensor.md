@@ -18,7 +18,7 @@ that's the reason sometimes actuators are sometimes mixed with sensors.
 To avoid any ambiguity I'll use those 2 terms:
 
 * Sensor for reading input data (sensing)
-* Actuator for writing outout data (acting)
+* Actuator for writing output data (acting)
 
 In WoT context, those two elements are defined as properties which could be readable or writable,
 other semantics are also used: BooleanProperty, OnOffProperty, BinarySensor, SwitchOnOff,
@@ -59,13 +59,13 @@ To recap here are all elements we will explain in following chapters:
 
 General Purpose Input/Output interface is widely used digital communication (on/off):
 
-NodeJS is suporting this with different external implementations,
+NodeJS is supporting this with different external implementations,
 the most generic one is using "sysfs" (Linux kernel interface
 and thus provide genericity among different hardware (ARTIK, RPi etc):
 
 * https://github.com/EnotionZ/GpiO
 
-While IoT.js uses a built in module, which can be optionnaly enabled at built time:
+While IoT.js uses a built in module, which can be optionally enabled at built time:
 
 * https://github.com/Samsung/iotjs/blob/master/docs/api/IoT.js-API-GPIO.md
 
@@ -174,7 +174,7 @@ If using Node.js and GPIO's module this example can be used as base on GPIO11 (h
 
 #### USING IOTJS ####
 
-Same as nodejs but quicker but with mentionned limitations:
+Same as nodejs but quicker but with mentioned limitations:
 
 
 ```sh
@@ -249,7 +249,7 @@ If curious check Mozilla blog post about an alternative way to build a "Clap sen
 
 ## ADC SENSOR ##
 
-Status: In developement, TODO: (Double check and upstream).
+Status: In development, TODO: (Double check and upstream).
 
 Analog input signal can be monitored using ARTIK530 (or 710 this is the one I used).
 
