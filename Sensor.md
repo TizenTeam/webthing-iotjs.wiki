@@ -292,20 +292,26 @@ curl http://${HOSTNAME}.local:8888/properties/ADC0
 {"ADC0":0}
 ```
 
-If using [[TizenRT]] make sure to enable ADC driver and device enabled:
+If using [[TizenRT]] and not iotjs defconfig 
+make sure to enable ADC driver and device enabled:
 
 ```sh
 make menuconfig
-  │ Prompt: Analog-to-Digital Conversion                                                                                                                                                                                                                                   │  
-  │   Location:                                                                                                                                                                                                                                                            │  
-  │     -> Device Drivers                                                                                                                                                                                                                                                  │  
-  │ (1)   -> Analog Device(ADC/DAC) Support (ANALOG [=y])
-TODO
-Amenra
-Hardware Configuration > Chip Selection > S5J Peripheral Support > [*] ADC
+
+Device Drivers / Analog Device(ADC/DAC) Support (ANALOG [=y])
+Hardware Configuration / Chip Selection / S5J Peripheral Support / [*] ADC
 ```
 
-* TODO: Fix this in iotjs's defconfig 
+The look at generated os/.config  it should be aligned to iotjs reference defconfig file:
+
+# build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_HAVE_ADC=y
+# build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_ADC=y
+# build/configs/artik055s/iotjs/defconfig:CONFIG_ADC=y
+
+```
+
+* https://github.com/Samsung/TizenRT/pull/2009
+
 
 
 ### USING NODE RUNTIME: ###
