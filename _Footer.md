@@ -1,7 +1,8 @@
 ## LOST ? ##
 
-Check [[Concept]] page for overview, [[Gateway]] to get started, [[Home]] for using IoT.js
-then [[Social]] and [[Sensor]], 
+Check [[Concept]] page for overview, [[Gateway]] to get started, [[IotJs]] page to install runtime to build webthing as explained in [[Home]] page.
+
+For further experiments check [[Social]] and [[Sensor]], 
 or [[Extra]] parts like [[WebApp]] (for Tizen or PWA)
 or [[MCU]] info about running on other microcontrollers not supported by [[TizenRT]].
 
@@ -20,7 +21,6 @@ or even better make pull request (just edit in github) that insert "TODO marks" 
 Community contributions are welcome at:
 
 * https://github.com/tizenteam/webthing-iotjs/wiki
-
 
 Support is also possible, ask in:
 
