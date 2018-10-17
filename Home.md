@@ -121,58 +121,16 @@ to show the thing's icon on dashboard:
 See next chapters for details.
 
 
-
-### USING IOTJS ON GNU/LINUX: ###
-
-Only snapshot version is currently supported,
-if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
+### INSTALL IOTJS ###
 
 
-#### IOTJS ON DEBIAN: ####
+Latest version is IoT.js is 1.0 but we need to install a more recent "snapshot" version
 
-Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
+Check [[IotJs]] page about installing Jerryscript powered runtime on various devices:
 
-* https://packages.qa.debian.org/i/iotjs.html
-* https://launchpad.net/ubuntu/+source/iotjs
-* http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
+* GNU/Linux Debian, Ubuntu, Raspbian
+* [[TizenRT]] for ARTIK05x boards
 
-
-We'll use a snapshot version 
-(
-<a href='https://github.com/Samsung/iotjs/pull/1400'>
-to enable all features in full profile
-</a>
-)
-
-The snapshot package can be installed from community repo:
-
-* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
-* https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
-* http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/
-
-To avoid rebuilding let's add a third party source and install snapshot package
-(that would eventually "downgrade" iotjs to unreleased version):
-
-
-```sh
-sudo sync 
-sudo apt-get update -y
-sudo apt-get install -y gnupg
-cat /etc/os-release
-distro="Debian_9.0" # TODO: or adapt to supported OS
-url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
-file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
-echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
-curl "$url/Release.key" | apt-key add -
-sudo apt-get update -y
-apt-cache show iotjs
-apt-cache show iotjs-snapshot
-package=iotjs
-version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
-sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
-  ${package}-snapshot="$version" ${package}="$version"
-dpkg-query --list 'iotjs' # Should print a 0.0* version
-```
 
 You can check if IoT.js is properly installed using:
 
@@ -199,6 +157,10 @@ It will just log some environment info:
 // (...)
 }
 ```
+
+### RUN WEBTHING WITH IOTJS ###
+
+Webthing-iotjs is prividing a basic actuator (binary switch) to test your setup:
 
 ```sh
 iotjs example/simplest-thing.js 
@@ -268,50 +230,8 @@ iotjs example/multiple-things
 
 #### WEBTHING-IOTJS ON RASPBIAN: ####
 
-Raspbian is a fork of Debian OS recompiled for Raspberry Pi
-
-Just install IoT.js snapshot package like we did for Debian
-but using this repository as source:
-
-* https://dl.bintray.com/rzr/raspbian-9-armhf/
-
-Precompiled package can be installed to system using those commands:
-
-```sh
-url='https://dl.bintray.com/rzr/raspbian-9-armhf'
-source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
-package="iotjs"
-
-echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
-sudo apt-get update -y
-apt-cache search ${package}
-version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
-sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
-  ${package}-snapshot="$version" ${package}="$version"
-dpkg-query --list 'iotjs' # Should print a 0.0* version
-
-/usr/bin/iotjs
-# Usage: iotjs [options] {script | script.js} [arguments]
-```
-
-Note that snapshots packages' versions are in 0.0.* form,
-because we don't want to upgrade automatically released versions of iotjs 
-if previously installed.
-
-Then we can run a webthing server, this one is simulating a switch actuator
-that can be changed with HTTP PUT request:
-
-```sh
-iotjs  example/simplest-thing
-
-curl -X PUT -H 'Content-Type: application/json' --data '{"on": false }' http://localhost:8888/properties/on
-# {"on":false}
-
-curl http://localhost:8888/properties/on
-# {"on":false}
-```
-
-Back to the "Smart Orchid" demo,
+Raspbian is a fork of Debian OS recompiled for Raspberry Pi, check [[IoTjs]] to install IoT.js,
+it was used in the "Smart Orchid" demo,
 while showing interactions between the RaspberryPi's button 
 and ARTIK05x's on board LED (also running an a webthing-iot on [[TizenRT]].
 
@@ -327,7 +247,7 @@ More details how to run or rebuild IoT.js at:
 
 #### WEBTHING-IOTJS ON DOCKER: ####
 
-For developer convenience previous instructions are also verified in a Docker container:
+For developer convenience previous instructions are also verified in a Docker container too:
 
 ```sh
 sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
@@ -610,6 +530,7 @@ So for now consider this master branch unstable.
 * Support Tizen
   * Enable testing:
   * https://github.com/mozilla-iot/webthing-tester
+
 
 ## RESOURCES: ##
 
