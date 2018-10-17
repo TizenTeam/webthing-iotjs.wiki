@@ -1,0 +1,177 @@
+# IOTJS #
+
+## INTRODUCTION: ##
+
+IoT.js is an Internet of Things plaform built on Jerryscript javascript engine.
+
+For up to date information check upstream links:
+
+* https://github.com/samsung/iotjs
+* http://www.iotjs.net/
+* http://jerryscript.net/
+
+This page will explain how to install iotjs runtime to run  webthing-iotjs project  on contrainted devices.
+
+[![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
+
+As IoT.js tries to mimic Node.js,
+this Webthing library wants to stay aligned to webthing-node (designed for Node.js) too,
+so webthing-node was forked into webthing-iotjs and then adapted for IoT.js runtime.
+
+It can run on many devices such as regular Linux system but maybe not your favorite [[MCU]]
+other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
+you could try to compare to Arduino, but I wouldn't dare.
+
+ARTIK05x are running full featured OS, called [[TizenRT]],
+don't confuse with Linux based Tizen, this one has a different kernel
+and is targeting lower class architectures.
+
+One key feature of [[TizenRT]] is "native javascript" support,
+using JerryScript in IoT.js runtime.
+
+
+## USING IOTJS ON GNU/LINUX: ##
+
+Only snapshot version is currently supported,
+if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
+
+
+## IOTJS ON DEBIAN: ##
+
+Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
+
+* https://packages.qa.debian.org/i/iotjs.html
+* https://launchpad.net/ubuntu/+source/iotjs
+* http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
+
+
+We'll use a snapshot version 
+(
+<a href='https://github.com/Samsung/iotjs/pull/1400'>
+to enable all features in full profile
+</a>
+)
+
+The snapshot package can be installed from community repo:
+
+* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
+* https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
+* http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/
+
+To avoid rebuilding let's add a third party source and install snapshot package
+(that would eventually "downgrade" iotjs to unreleased version):
+
+
+```sh
+sudo sync 
+sudo apt-get update -y
+sudo apt-get install -y gnupg
+cat /etc/os-release
+distro="Debian_9.0" # TODO: or adapt to supported OS
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
+file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
+echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
+curl "$url/Release.key" | apt-key add -
+sudo apt-get update -y
+apt-cache show iotjs
+apt-cache show iotjs-snapshot
+package=iotjs
+version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg-query --list 'iotjs' # Should print a 0.0* version
+```
+
+You can check if IoT.js is properly installed using:
+
+```sh
+cat example.js
+console.log(process);
+
+iotjs example.js
+```
+
+It will just log some environment info:
+
+```
+{
+  "env": {
+    "HOME": "/home/rzr",
+    "IOTJS_PATH": "",
+    "IOTJS_ENV": "",
+    "IOTJS_EXTRA_MODULE_PATH": "",
+    "IOTJS_WORKING_DIR_PATH": ""
+  },
+  "builtin_modules": {
+    "adc": true,
+// (...)
+}
+```
+
+#### IOTJS ON RASPBIAN: ####
+
+Raspbian is a fork of Debian OS recompiled for Raspberry Pi
+
+Just install IoT.js snapshot package like we did for Debian
+but using this repository as source:
+
+* https://dl.bintray.com/rzr/raspbian-9-armhf/
+
+Precompiled package can be installed to system using those commands:
+
+```sh
+url='https://dl.bintray.com/rzr/raspbian-9-armhf'
+source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
+package="iotjs"
+
+echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
+sudo apt-get update -y
+apt-cache search ${package}
+version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg-query --list 'iotjs' # Should print a 0.0* version
+
+/usr/bin/iotjs
+# Usage: iotjs [options] {script | script.js} [arguments]
+```
+
+Note that snapshots packages' versions are in 0.0.* form,
+because we don't want to upgrade automatically released versions of iotjs 
+if previously installed.
+
+
+#### IOTJS ON ARTIK530 OR 710: ####
+
+Several OS are supported on this device, mine was on Fedora-24, 
+now support moved to Ubuntu, some might also use Tizen too.
+
+So for now we'll use Debian in a docker container mounted on external USB disk (4GB)
+
+
+#### IOTJS ON INTEL EDISON: ###
+
+You can also try IoT.js on Intel Edison (x86) using Jubilinux (a community Debian port)
+by following instructions on this blog post:
+
+* https://s-opensource.org/2018/06/21/webthing-iotjs/
+
+
+### IOTJS ON TIZENRT FOR ARTIK05x ###
+
+Check [[TizenRT]] page for detailed instructions to deploy IoT.js on ARTIK05x devices.
+
+
+### TODO: ####
+
+* Update IoT.js in [[TizenRT]]
+
+
+## RESOURCES: ##
+
+* https://s-opensource.org/tag/iotjs
+
+
+## LICENSE: CC-BY-SA-4.0  ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
