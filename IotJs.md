@@ -30,19 +30,17 @@ One key feature of [[TizenRT]] is "native javascript" support,
 using JerryScript in IoT.js runtime.
 
 
-## USING IOTJS ON GNU/LINUX: ##
+## INSTALL IOTJS FOR WEBTHING-IOTJS ##
 
 Only snapshot version is currently supported,
 if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 
 
-## IOTJS ON DEBIAN: ##
+### INSTALL IOTJS ON DEBIAN: ###
 
 Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
 
 * https://packages.qa.debian.org/i/iotjs.html
-* https://launchpad.net/ubuntu/+source/iotjs
-* http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
 
 
 We'll use a snapshot version 
@@ -79,10 +77,103 @@ package=iotjs
 version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
-dpkg-query --list 'iotjs' # Should print a 0.0* version
+dpkg -s iotjs' # Should print a 0.0* version
+```
+Note that snapshots packages' versions are in 0.0.* form,
+because we don't want to upgrade automatically released versions of iotjs 
+if previously installed.
+
+
+### INSTALL IOTJS ON UBUNTU: ###
+
+Even if iotjs-1.0 landed in Ubuntu
+
+* https://launchpad.net/ubuntu/+source/iotjs
+
+
+```sh
+sudo sync 
+sudo apt-get update -y
+sudo apt-get install -y gnupg
+cat /etc/os-release
+distro="Debian_9.0" # TODO: or adapt to supported OS
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
+file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
+echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
+curl "$url/Release.key" | apt-key add -
+sudo apt-get update -y
+apt-cache show iotjs
+apt-cache show iotjs-snapshot
+package=iotjs
+version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg -s iotjs' # Should print a 0.0* version
 ```
 
-You can check if IoT.js is properly installed using:
+### INSTALL IOTJS ON RASPBIAN: ###
+
+Raspbian is a fork of Debian OS recompiled for Raspberry Pi
+
+Even if iotjs-1.0 landed in Raspbian:
+
+* http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
+
+We will install IoT.js snapshot package like we did for Debian
+but using this repository as source:
+
+* https://dl.bintray.com/rzr/raspbian-9-armhf/
+
+Precompiled package can be installed to system using those commands:
+
+```sh
+url='https://dl.bintray.com/rzr/raspbian-9-armhf'
+source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
+package="iotjs"
+
+echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
+sudo apt-get update -y
+apt-cache search ${package}
+version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
+  ${package}-snapshot="$version" ${package}="$version"
+dpkg -s iotjs' # Should print a 0.0* version
+
+/usr/bin/iotjs
+# Usage: iotjs [options] {script | script.js} [arguments]
+```
+
+## HARDWARE SUPPORT ##
+
+IoT.js reference hardware is RaspberryPi (on Raspbian OS), but it can be easily adapted to other boards:
+
+
+### USE IOTJS ON ARTIK530 OR 710: ###
+
+Several OS are supported on this device, mine was on Fedora-24, 
+now support moved to Ubuntu, some might also use Tizen too.
+
+So for now we'll use Debian in a docker container mounted on external USB disk (4GB) see [[Home]] page.
+
+
+### USE IOTJS ON INTEL EDISON: ###
+
+You can also try IoT.js on Intel Edison (x86) using Jubilinux (a community Debian port)
+and install deb for x86 (32bits) as explained in privious debian package.
+
+More details are explained in this blog post:
+
+* https://s-opensource.org/2018/06/21/webthing-iotjs/
+
+
+### USE IOTJS ON TIZENRT FOR ARTIK05x ###
+
+Check [[TizenRT]] page for detailed instructions to deploy IoT.js on ARTIK05x devices.
+
+
+## USE IOTJS ##
+
+Once installed, you can check if IoT.js is properly installed using this simple onliner script:
 
 ```sh
 cat example.js
@@ -108,64 +199,11 @@ It will just log some environment info:
 }
 ```
 
-#### IOTJS ON RASPBIAN: ####
 
-Raspbian is a fork of Debian OS recompiled for Raspberry Pi
-
-Just install IoT.js snapshot package like we did for Debian
-but using this repository as source:
-
-* https://dl.bintray.com/rzr/raspbian-9-armhf/
-
-Precompiled package can be installed to system using those commands:
-
-```sh
-url='https://dl.bintray.com/rzr/raspbian-9-armhf'
-source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
-package="iotjs"
-
-echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
-sudo apt-get update -y
-apt-cache search ${package}
-version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
-sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
-  ${package}-snapshot="$version" ${package}="$version"
-dpkg-query --list 'iotjs' # Should print a 0.0* version
-
-/usr/bin/iotjs
-# Usage: iotjs [options] {script | script.js} [arguments]
-```
-
-Note that snapshots packages' versions are in 0.0.* form,
-because we don't want to upgrade automatically released versions of iotjs 
-if previously installed.
-
-
-#### IOTJS ON ARTIK530 OR 710: ####
-
-Several OS are supported on this device, mine was on Fedora-24, 
-now support moved to Ubuntu, some might also use Tizen too.
-
-So for now we'll use Debian in a docker container mounted on external USB disk (4GB)
-
-
-#### IOTJS ON INTEL EDISON: ###
-
-You can also try IoT.js on Intel Edison (x86) using Jubilinux (a community Debian port)
-by following instructions on this blog post:
-
-* https://s-opensource.org/2018/06/21/webthing-iotjs/
-
-
-### IOTJS ON TIZENRT FOR ARTIK05x ###
-
-Check [[TizenRT]] page for detailed instructions to deploy IoT.js on ARTIK05x devices.
-
-
-### TODO: ####
+## STATUS AND TODO: ##
 
 * Update IoT.js in [[TizenRT]]
-
+  * 
 
 ## RESOURCES: ##
 
