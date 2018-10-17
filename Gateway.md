@@ -4,10 +4,12 @@
 ## MOZILLA IOT GATEWAY IS A PREREQUISITE FOR WEBTHING-IOTJS ##
 
 WebThings are not standalone, even if they are serving REST API,
-they must be connected to a Gateway to become smarter and behave along others things, events 
+they must be connected to a Gateway to become smarter
+and behave along others things, events 
 or just user control thought the Web GUI or [[WebApp]].
 
-Gateway is hosted inside user's local network, and can run on a GNU/Linux system like a cheap Single Board Computer.
+Gateway is hosted inside user's local network,
+and can run on a GNU/Linux system like a cheap Single Board Computer.
 
 [![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
@@ -30,7 +32,8 @@ Once installed, we will check by adding virtual things to dashboard (using "virt
 
 #### PREPARE SD CARD FOR RASPBERRYPI ####
 
-Mozilla Gateway 0.5 has been just released, here are the step to install it on RaspberryPi 3 (or 2).
+Use Mozilla Gateway 0.5 or later,
+here are the step to install it on RaspberryPi 3 (or 2).
 
 To get started,
 first download Raspbian based archive gateway-0.5.0.img.zip
@@ -50,7 +53,6 @@ sync
 
 Then place sdcard in RPi, and let it boot, 
 if ethernet is wired, after some minutes you should be able to login.
-
 
 
 #### FIRST BOOT: ####
@@ -331,7 +333,7 @@ upstream's docker images:
 ### USING DOCKERHUB IMAGE: TODO ####
 
 * TODO: image is currently broken, I am upstreaming fixes
-  * https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: In progress)
+  * https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: Merged)
 
 
 ```shell
@@ -343,7 +345,7 @@ sudo docker run \
     -v $datadir:$etcdir \
     --net=host \
     --name mozilla-iot-gateway \
-    mozillaiot/gateway:arm
+    mozillaiot/gateway:latest
 ```
 
 
@@ -435,7 +437,7 @@ Expected:
 
 #### DOCKER: NODE BASE ####
 
-It is easy to build a docker image on ARTIK720 (armhf) device :
+It is easy to build a docker image on ARTIK710 (armhf) device :
 
 ```
 project="gateway-docker"
@@ -466,7 +468,6 @@ the generic sensor adapter ARM binaries should work too:
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
 
-
 More info about this device:
 
 * https://www.artik.io/
@@ -478,23 +479,24 @@ More info about this device:
 More hints can be shared later, just tell me more about your setup.
 
 
-## HOTFIXING BUGS ##
+## HOTFIXING BUGS IN GATEWAY 0.5 ##
 
-There is UI bug in current (or all previous) release 
+There was a UI bug fixed in 0.6.0, 
+or rebuild the gateway from upstream master branch (as explained earlier).
 
+For the record, on (all) previous release,
 click events are not triggering the desired widget 
 if a thing contain several properties of same type,
 this issue is not visible for all supported examples.
 
-
-Anyway I've found a workaround:
 
 * https://github.com/mozilla-iot/gateway/issues/1148
   * https://github.com/mozilla-iot/gateway/pull/1249# (Status: Merged)
   * https://github.com/mozilla-iot/gateway/pull/1370# (Status: Merged)
 
 
-Earlier version of patches can be applied on current release 0.5.0 without rebuilding (just reboot once).
+Earlier version of patches can be applied on release 0.5.0
+without rebuilding (just reboot once).
 
 ```sh
 git config --global user.email "you@example.com"
@@ -506,8 +508,6 @@ git am 104738a9066b9a8887889967b2f3770e8566bc12.patch
 wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
-
-Or rebuild the gateway from upstream master branch (as explained earlier).
 
 
 ## LICENSE ##
