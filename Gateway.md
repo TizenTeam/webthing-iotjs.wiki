@@ -14,14 +14,14 @@ and can run on a GNU/Linux system like a cheap Single Board Computer.
 [![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
 
 
-Technically, Things project is architectecured using RESTful principles:
+Technically, Things project is architectured using RESTful principles:
 
 [![RESTful](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/11)](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg "RESTful")
    
 The Raspberry Pi 3 is the reference platform,
 but it should be possible to port to other single board computers (like ARTIK, etc).
 
-To avoid any missconfiguration issue, it is recommended to flash the reference image 
+To avoid any miss-configuration issue, it is recommended to flash the reference image 
 to RaspberryPi 3, but more hints will shared anyway for rebuilding for other platforms.
 
 Once installed, we will check by adding virtual things to dashboard (using "virtual-adapter").
@@ -32,17 +32,17 @@ Once installed, we will check by adding virtual things to dashboard (using "virt
 
 #### PREPARE SD CARD FOR RASPBERRYPI ####
 
-Use Mozilla Gateway 0.5 or later,
+Use Mozilla Gateway 0.6 or later,
 here are the step to install it on RaspberryPi 3 (or 2).
 
 To get started,
-first download Raspbian based archive gateway-0.5.0.img.zip
+first download Raspbian based archive gateway-0.6.0.img.zip
 and then dump it to SD card
 according to these straightforward instructions:
 
 ```sh
 baseurl="https://github.com/mozilla-iot/gateway/releases/"
-version='0.5.1' # file is ~873M to be expanded to ~3.2GB
+version='0.6.0' # file is <1GB o be expanded to <4GB
 url="$baseurl/download/${version}/gateway-${version}.img.zip"
 disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
 
@@ -69,11 +69,26 @@ ping gateway.local
 # 64 bytes from b827XXXXXXXX.mac (192.168.1.28): icmp_seq=1 ttl=64 time=0.758 ms
 ```
 
-Note that If a WiFi adapter is available a WiFi open acess point should be visible too
-and you can connect to it too to configure WiFi credentials to onboard it in your LAN
-(we'll skip this for now).
+Note that If a WiFi adapter is available a WiFi open access point should be visible too
+and you can connect to it too to configure WiFi credentials to onboard it in your LAN.
+
+```
+| Welcome
+| Connect to a WiFi network?
+| (...)
+| [ Skip ]
+```
+
+We'll skip this for now
+
+```
+| WiFi setup skipped
+| The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
+| Note that gateway.local may take some time to become active. The gateway can also be accessed directly via its local IP address or discovered using a Bluetooth Eddystone beacon scanner.
+```
 
 Don't expect to connect to SSH because it is disabled by default.
+
 
 #### LOG IN: ####
 
@@ -98,36 +113,6 @@ Then welcome page should appear:
 The gateway can be registered on mozilla.org for remote management,
 but let's *skip* creating a subdomain for now, 
 as we won't use the gateway from the Internet for our experiments.
-
-
-If board has a WiFi adapter a page to configure WiFi will appear:
-
-* URL: http://gateway.local/
-
-```
- | Welcome
- | Connect to a WiFi network?
- | (FreeWifi_secure)
- | (FreeWifi)
- | (OpenBar)
- | ...
- | [Skip]
-```
-
-We can skip connecting WiFi for now:
-
-```
- | WiFi setup skipped
- | The gateway is now being started.
- | Navigate to gateway.local in your web browser
- | while connected to same network 
- | as the gateway to continue setup.
- | [Skip]
-```
-After a short delay, the user should be able to reconnect to the entry page:
-
-* URL: http://gateway.local/
-
 
 Normally, gateway will redirect you to a mandatory page to create admin user:
 
@@ -161,7 +146,7 @@ And we’re ready to use it:
  | [+]
 ```
 
-Optionnaly you can enable SSH feature in "Burger menu" : Settings/ Developer/ Enable SSH
+Optionally you can enable SSH feature in "Burger menu" : Settings/ Developer/ Enable SSH
 
 
 #### FILLING DASHBOARD ####
@@ -187,15 +172,13 @@ Once enabled It should be listed along ThingURLAdapter on the adapters page:
 * URL: http://gateway.local/settings/adapters
 
 ```
- | VirtualThingsAdapter
- | virtual-things
- | ThingURLAdapter
- | thing-url-adapter
+ | VirtualThingsAdapter (virtual-things)
+ | ThingURLAdapter (thing-url-adapter)
 ```
 
 You can then go back to the 1st Things page (it’s the first entry in the menu):
 
-We can start adding “things” by pressing the bottom menu.
+We can start adding "things" by pressing the bottom menu.
 
 * URL: http://gateway.local/things
 
@@ -257,8 +240,6 @@ While developing I made my own docker file:
 Usage is straightforward, install docker and run from source it will pull a OS layer and install gateway in container.
 
 
-```sh
-# sudo=sudo # if docker not configured for user
 project="gateway"
 url="https://github.com/tizenteam/${project}"
 branch="sandbox/rzr/devel/artik/master"
@@ -266,7 +247,6 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 image="ubuntu:18.04" # or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
-```
 
 
 Expected log:
@@ -289,7 +269,7 @@ npm version
 + npm start -- --check-wifi
 Starting gateway ...
 
-> things-gateway@0.5.0 start /root/mozilla-iot/gateway
+> things-gateway@0.6.0 start /root/mozilla-iot/gateway
 > webpack && node build/gateway.js "--check-wifi"
 (...)
 web_1  | 2018-08-23 10:06:21.249 HTTP server listening on port 8080
@@ -312,7 +292,6 @@ Choose a secure web address for your gateway:
 
 Skip 
 ```
-
 
 On benefit of having docker files in sources, 
 is that project can be built on reference OS,
@@ -408,18 +387,44 @@ are only distributed as source
 
 #### DOCKER on ARTIK710 ####
 
+Like explained in [[Home]] page, we can bind an extra disk as docker directory,
+but before let's plug an other USB disk (4GB or any)
+and make some extra swap memory.
+
 ```sh
 sudo="sudo" 
 swap=/dev/sdb # TODO: update if needed
+$sudo sync
 $sudo mkswap -f  $swap
 $sudo swapon $swap
 free
 ```
 
-Like explained in [[Home]] page, we can bind an extra disk as docker directory,
- but before let's plug an other USB disk
-and make some extra swap memory.
+While I use a bigger space for docker :
 
+```shell
+cat /etc/os-release # PRETTY_NAME="Fedora 24 (Twenty Four)"
+sudo=sudo # Or configure your sudoers
+$sudo sync
+
+$sudo dnf install docker docker-compose screen time git etckeeper jq
+screen # Press "Ctrl+a c" : to open a new terminal
+
+$sudo systemctl stop docker
+lsblk # Bottom USB slot is sda
+disk="/dev/sda" # TODO: update if needed (ie: /dev/disk/by-id/usb-*)
+mnt="/var/lib/docker"
+$sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
+
+$sudo mkdir -p "$mnt"
+$sudo mount "$disk" "$mnt"
+$sudo systemctl restart docker
+$sudo docker version # docker-common-1.10.3-55.gite03ddb8.fc24.armv7hl
+cd "$mnt"
+sudo mkdir -p ./${HOME}
+sudo chown ${USER} ./${HOME}
+cd ./${HOME}
+```
 
 #### DOCKER: UBUNTU BASE ####
 
@@ -456,8 +461,40 @@ time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 + npm install yarn
 Illegal instruction (core dumped)
 ```
-
 * https://github.com/nodejs/docker-node/issues/862
+
+Alternatively in source's Dockerfile can be used too:
+
+```sh
+# sudo=sudo # if docker not configured for user
+project="gateway"
+url="https://github.com/tizenteam/${project}"
+branch="sandbox/rzr/docker/master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="node:10-stretch"
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+$sudo docker-compose up
+
+$sudo time docker build -t gateway_web . # 1h to rebuild , 2GB used
+$sudo docker run --net host -t gateway_web
+```
+
+If you use upstream, the gateway will start but some addons wont be loaded because of API change:
+
+```
+2018-10-19 09:56:26.633 thing-url: NODE_MODULE_VERSION 57. This version of Node.js requires
+2018-10-19 09:56:26.634 thing-url: NODE_MODULE_VERSION 64. Please try re-compiling or re-installing
+```
+
+So there we rebuilt them on device
+
+* https://github.com/mozilla-iot/thing-url-adapter
+
+
+Related:
+
+* https://github.com/mozilla-iot/gateway/pull/1402
+* https://github.com/docker/compose/issues/4874
 
 
 #### EXTRA: #####
@@ -509,7 +546,10 @@ wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
 
-
 ## LICENSE ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
+
+
+<!--  LocalWords:  interposer
+ -->
