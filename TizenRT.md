@@ -55,6 +55,7 @@ Currently webthing-iotjs is not supporting the version of IoT.js shipped into Ti
 so it should be upgraded, by just applying this changes set:
 
 * https://github.com/Samsung/TizenRT/pull/2018# (Status: under review)
+* https://github.com/Samsung/iotjs/issues/1777# (Status: TODO)
 * https://github.com/TizenTeam/TizenRT
 * https://github.com/TizenTeam/libtuv
 
