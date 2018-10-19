@@ -122,11 +122,9 @@ Message also published:
 * https://mastodon.social/@tizenhelper/100600685708109789
 
 
-### MAKING A WEBTHING ACTUATOR ###
+### MAKING A WEBTHING ACTUATOR USING IOTJS ###
 
 Then it's also easy to implement a webthing actuator which post generic messages to the social media:
-
-* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/mastodon-thing/mastodon-thing.js
 
 
 This webthing just broadcast a generic "value' like demonstrated earlier, 
@@ -134,40 +132,41 @@ on demo it worked on node but I am going to explain how to use it using IoT.js:
 
 
 ```sh
-project='webthing-iotjs'
-url="https://github.com/rzr/$project"
-branch='sandbox/rzr/iotjs/devel/master'
-mkdir -p "~/mozilla-iot/$project" ; cd "~/mozilla-iot/$project" 
-git clone --recursive --depth 1 -b "$branch" "$url" .
-cat ~/.mastodon-lite.json # Insert previously created credentials file
-make -C example/mastodon-thing run
-
+git clone https://github.com/rzr/mastodon-lite
+make -C mastodon-lite run
+error: TODO: edit configuration file ~/.mastodon-lite.json
+  "access_token": "[TODO: Update with app token …]" ...
 ```
 
-It will install modules setup env run start server and reuse your credentials file created earlier:
+Create an app on your mastodon instance, then you can verify:
 
+```sh
+cd mastodon-lite && iotjs example/index.js \
+      "Hi @TizenHelper from #Iotjs"
 ```
-IOTJS_EXTRA_MODULE_PATH=~/webthing-iotjs/example/mastodon-thing/../..:node_modules iotjs mastodon-thing.js
-Usage:
 
- iotjs mastodon-thing.js [port]
+Run webting server and set a level value:
 
-Try:
+```sh
+make -C mastodon-lite/example/webthing run
 
-curl -X PUT -H 'Content-Type: application/json' --data '{"level": 42}' "http://localhost:8888/properties/level"
+curl -H "Content-Type: application/json" \
+  -X PUT --data '{"level": 42}' \
+   http://localhost:8888/properties/level
 ```
 
 As suggested you can try and see posted message at:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
 
+Status: Released 
 
-For reference following development branch was deployed 
-on a RaspberryPi v3 (same as [[Gateway]] or other host)
+* https://www.npmjs.com/package/mastodon-lite/v/0.0.4
 
-* https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
 
-Node was used, it's very similar (note that hardcoded strings are differing):
+### MAKING A WEBTHING ACTUATOR UNSING NODE ###
+
+Node can used as well, it's very similar (note that hardcoded strings are differing):
 
 ```sh
 project='webthing-node'
@@ -206,6 +205,12 @@ NODE_PATH=. node example/mastodon-thing
 And message posted to the WWW:
 
 * https://mastodon.social/@tizenhelper/100360825080018419
+
+For reference following development branch was deployed 
+on a RaspberryPi v3 (same as [[Gateway]] or other host)
+
+* https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
+* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/mastodon-thing/mastodon-thing.js
 
 
 ## RULE ENGINE: ##
