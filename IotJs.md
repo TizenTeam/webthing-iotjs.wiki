@@ -6,9 +6,11 @@ IoT.js is an Internet of Things plaform built on Jerryscript javascript engine.
 
 For up to date information check upstream links:
 
+* https://github.com/samsung/iotjs/wiki
 * https://github.com/samsung/iotjs
 * http://www.iotjs.net/
 * http://jerryscript.net/
+
 
 This page will explain how to install iotjs runtime to run  webthing-iotjs project  on contrainted devices.
 
