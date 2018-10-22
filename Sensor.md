@@ -304,6 +304,7 @@ Hardware Configuration / Chip Selection / S5J Peripheral Support / [*] ADC
 
 The look at generated os/.config  it should be aligned to iotjs reference defconfig file:
 
+```
 # build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_HAVE_ADC=y
 # build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_ADC=y
 # build/configs/artik055s/iotjs/defconfig:CONFIG_ADC=y
