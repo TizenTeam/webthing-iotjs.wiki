@@ -63,7 +63,7 @@ To avoid rebuilding let's add a third party source and install snapshot package
 
 
 ```sh
-sudo sync 
+sudo sync
 sudo apt-get update -y
 sudo apt-get install -y gnupg
 cat /etc/os-release
@@ -130,16 +130,15 @@ Precompiled package can be installed to system using those commands:
 
 ```sh
 url='https://dl.bintray.com/rzr/raspbian-9-armhf'
-source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
 package="iotjs"
-
+source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
 echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
 sudo apt-get update -y
 apt-cache search ${package}
 version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
-dpkg -s iotjs' # Should print a 0.0* version
+dpkg -s iotjs # Should print a 0.0* version
 
 /usr/bin/iotjs
 # Usage: iotjs [options] {script | script.js} [arguments]
@@ -205,7 +204,7 @@ It will just log some environment info:
 ## STATUS AND TODO: ##
 
 * Update IoT.js in [[TizenRT]]
-  * 
+  * https://github.com/Samsung/iotjs/pull/1780
 
 ## RESOURCES: ##
 
