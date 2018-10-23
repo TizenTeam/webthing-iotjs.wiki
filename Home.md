@@ -252,6 +252,17 @@ For developer convenience previous instructions are also verified in a Docker co
 ```sh
 sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
 # sudo=sudo # if docker not configured for user
+$docker run --net host  rzrfreefr/webthing-iotjs:webthing-iotjs-0.8.2
+
+curl http://localhost:8888/1/properties/level
+{"level":8.188338644265732
+```
+
+* https://hub.docker.com/r/rzrfreefr/webthing-iotjs/
+
+Or rebuild from git:
+
+```
 project="webthing-iotjs"
 url="https://github.com/rzr/${project}"
 branch="master"
