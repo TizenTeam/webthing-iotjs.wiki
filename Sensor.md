@@ -109,6 +109,25 @@ like "Flex RaspberryPi's hat":
 
 "Smart Orchid Demo" was using [[Gateway]]'s GPIO Adapter, and relay is turning an USB fan (powered by 5V source).
 
+Setup is done using the web UI:
+
+* http://gateway.local:8080/settings/addons# Configure
+* http://gateway.local:8080/settings/addons/config/gpio-adapter
+
+Then add each resources:
+
+* RelayActuator is GPIO "05" (aka Pin but in reality pin29) in output
+* RedLed : 26 as ouput
+* GreenLed : 19 as output
+* BlueLed : 13 as output
+* ButtonSensor is GPIO "11" in input
+
+Input GPIO need an extra configuration using BCM tool:
+
+  sudo apt-get install wiringpi
+  gpio -g mode 11 up 
+
+
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
 * https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/26
@@ -235,7 +254,21 @@ make start/board/traffic-phat
 
 I used it on a Raspberry Pi using node, but it should work on any other device.
 
-For the record I used this PiHat, and modified it to plug additional sensor in (clap):
+For the record I used this Flex PiHat, and modified it to plug additional sensor in (clap):
+
+Setup isshould be done using the WebUI:
+
+* http://gateway.local:8080/settings/addons# Configure
+* http://gateway.local:8080/settings/addons/config/gpio-adapter
+
+As explained in Flex chapter, extra setup is needed:
+
+```sh
+gpio -g mode 23 up
+sudo grep gpio-23 /sys/kernel/debug/gpio
+gpio-23   (                    |sysfs               ) in  hi IRQ
+```
+
 
 * https://www.tindie.com/products/anavi/anavi-flex-raspberry-pi-hat-for-iot/
 * https://github.com/AnaviTechnology/anavi-flex/issues/1#issuecomment-274616910
@@ -257,6 +290,8 @@ Analog input signal can be monitored using ARTIK530 (or 710 this is the one I us
 ### USING IOTJS RUNTIME: ###
 
 IoT.js is supporting Analog Digital Converter natively so it can be used easily:
+
+Using [[TizenRT]]:
 
 ```sh
 project="webthing-iotjs"
@@ -302,17 +337,16 @@ Device Drivers / Analog Device(ADC/DAC) Support (ANALOG [=y])
 Hardware Configuration / Chip Selection / S5J Peripheral Support / [*] ADC
 ```
 
-The look at generated os/.config  it should be aligned to iotjs reference defconfig file:
+The look at generated os/.config  it should be aligned to iotjs' reference defconfig files:
 
 ```
-# build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_HAVE_ADC=y
-# build/configs/artik055s/iotjs/defconfig:CONFIG_S5J_ADC=y
-# build/configs/artik055s/iotjs/defconfig:CONFIG_ADC=y
+# build/configs/artik*/iotjs/defconfig:CONFIG_S5J_HAVE_ADC=y
+# build/configs/artik*/iotjs/defconfig:CONFIG_S5J_ADC=y
+# build/configs/artik*/iotjs/defconfig:CONFIG_ADC=y
 
 ```
 
 * https://github.com/Samsung/TizenRT/pull/2009
-
 
 
 ### USING NODE RUNTIME: ###
@@ -322,21 +356,23 @@ trough Linux kernel's sysfs interface
 (and docker needs to be exported to be used as RW):
 
 ```sh
+sudo="sudo" # or setup docker for user
 board="artik530"
 project="webthing-node"
 url="https://github.com/mozilla-iot/${project}"
 branch="master"
 image="node:10"
+service_image="webthingnode_web"
 
 git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+$sudo docker-compose up
 
-$sudo systemctl restart docker
-time docker build -t "${USER}/${project}" . # <20min
-time docker run \
+time $sudo docker build -t "${service_image}" . # <20min
+time $sudo docker run \
   --volume /sys:/sys --publish 8888:8888 --net "host" \
   --name "${project}" --rm \
-  "${USER}/${project}" node example/platform ${board}
+  "${service_image}" make -- -C example/platform board/${board}
 
 (...)
 log: ADC: ADC1: update: 0x791
