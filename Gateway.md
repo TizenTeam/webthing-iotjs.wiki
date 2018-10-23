@@ -335,7 +335,7 @@ Rebuild project by typing:
 ```sh
 sudo="sudo"
 project="gateway-docker"
-url="https://github.com/mozilla-iot/gateway-docker"
+url="https://github.com/mozilla-iot/${project}"
 branch="master"
 git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 time $sudo docker-compose up
@@ -355,6 +355,19 @@ Related:
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
 
 * TODO: This part is not ready consider to run on regular desktop or reference hardware (RasPi)
+
+```sh
+sudo="sudo"
+project="gateway"
+url="https://github.com/mozilla-iot/${project}"
+branch="master"
+
+sudo sync
+sudo mount --bind .. /home/$USER # TODO
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+bash ./install.sh
+# nvm use 10
+```
 
 ARTIK 5,7 or even 10 should be able to support Mozilla-IoT's gateway
 which was originally targeting RaspberryPi as reference platform and thus Raspbian OS.
