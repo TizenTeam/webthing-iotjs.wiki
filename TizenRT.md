@@ -277,7 +277,6 @@ If there nothing displayed on screen, you can hit the board's reset switch.
 
   * https://github.com/TizenTeam/webthing-node/tree/sandbox/rzr/devel/artik/master/
 
-
 ## TODO: ##
 
 ### I/O: ###
@@ -293,6 +292,11 @@ Check and fix I2C, ADC, SPI support:
     branch=sandbox/rzr/devel/webthing/master
     url=https://github.com/tizenteam/$project
     git clone --recursive --depth 1 -b $branch $url
+
+
+## STATUS: ##
+
+* https://github.com/Samsung/TizenRT/pull/2360# (Merged)
 
 
 ## MORE RESOURCES: ###
