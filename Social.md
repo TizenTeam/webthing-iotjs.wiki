@@ -132,7 +132,7 @@ on demo it worked on node but I am going to explain how to use it using IoT.js:
 
 
 ```sh
-git clone https://github.com/rzr/mastodon-lite
+git clone "https://github.com/rzr/mastodon-lite"
 make -C mastodon-lite run
 error: TODO: edit configuration file ~/.mastodon-lite.json
   "access_token": "[TODO: Update with app token …]" ...
@@ -210,7 +210,7 @@ For reference following development branch was deployed
 on a RaspberryPi v3 (same as [[Gateway]] or other host)
 
 * https://github.com/rzr/webthing-node/tree/sandbox/rzr/devel/demo/master
-* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/mastodon-thing/mastodon-thing.js
+* https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/mastodon/iotjs/master/example/mastodon-thing.js
 
 
 ## RULE ENGINE: ##
