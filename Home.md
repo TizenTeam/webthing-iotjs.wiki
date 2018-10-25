@@ -250,9 +250,10 @@ More details how to run or rebuild IoT.js at:
 For developer convenience previous instructions are also verified in a Docker container too:
 
 ```sh
+# sudo=sudo # TODO: setup docker for user
 sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
 # sudo=sudo # if docker not configured for user
-$docker run --net host  rzrfreefr/webthing-iotjs:webthing-iotjs-0.8.2
+$sudo docker run --net host  rzrfreefr/webthing-iotjs:webthing-iotjs-0.8.2
 
 curl http://localhost:8888/1/properties/level
 {"level":8.188338644265732
