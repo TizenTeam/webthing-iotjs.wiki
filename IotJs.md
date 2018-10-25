@@ -103,23 +103,24 @@ Or past generic lines to terminal:
 sudo sync 
 sudo apt-get update -y
 sudo apt-get install -y gnupg
-. /etc/os-release \
-distro="${ID}_${VERSION_ID}" \
-[ "debian" != "${ID}" ] || distro="${distro}.0" \
-distro=$(echo "${distro}" | sed 's/.*/\u&/') \
-[ "ubuntu" != "${ID}" ] || distro="x${distro}" \
-url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro" \
-file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list" \
-echo "deb [allow-insecure=yes] $url /" | sudo tee "$file" \
-sudo apt-get update -y \
-apt-cache search --full iotjs \
+. /etc/os-release
+distro="${ID}_${VERSION_ID}"
+[ "debian" != "${ID}" ] || distro="${distro}.0"
+distro=$(echo "${distro}" | sed 's/.*/\u&/')
+[ "ubuntu" != "${ID}" ] || distro="x${distro}"
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
+file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
+echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
+sudo apt-get update -y
+apt-cache search --full iotjs
 version=$(apt-cache show "iotjs-snapshot" \
-| grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0) \
+ | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-unauthenticated \
-iotjs-snapshot="$version" iotjs="$version" \
-which iotjs \
-iotjs -h || echo "log: iotjs's usage expected to be printed before" \
+ iotjs-snapshot="$version" iotjs="$version"
 dpkg -s iotjs' # Should print a 0.0* version
+which iotjs
+iotjs -h
+
 ```
 
 
