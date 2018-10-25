@@ -239,7 +239,7 @@ While developing I made my own docker file:
 
 Usage is straightforward, install docker and run from source it will pull a OS layer and install gateway in container.
 
-
+```sh
 project="gateway"
 url="https://github.com/tizenteam/${project}"
 branch="sandbox/rzr/devel/artik/master"
@@ -247,7 +247,7 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 image="ubuntu:18.04" # or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up
-
+```
 
 Expected log:
 ```
