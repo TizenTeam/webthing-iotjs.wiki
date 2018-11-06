@@ -114,7 +114,7 @@ In terminal type:
 ```shell
 project="tizenrt"
 url="https://github.com/tizenteam/tizenrt"
-branch="sandbox/rzr/devel/webthing/master"
+branch="sandbox/rzr/webthing/master"
 ```
 
 Use "git clone" to clone a copy of the code and run the *make setup* command.
@@ -288,9 +288,9 @@ Check and fix I2C, ADC, SPI support:
 
 ### ARTIK053: WORK IN PROGRESS ###
 
-    project=TizenRT
-    branch=sandbox/rzr/devel/webthing/master
-    url=https://github.com/tizenteam/$project
+    project="TizenRT"
+    url="https://github.com/tizenteam/$project"
+    branch="sandbox/rzr/webthing/master"
     git clone --recursive --depth 1 -b $branch $url
 
 
