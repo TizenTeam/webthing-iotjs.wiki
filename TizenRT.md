@@ -18,6 +18,10 @@ For deeper understanding the following link might be useful too:
 
 * https://source.tizen.org/documentation/tizen-rt/tizen-rt-long-term-goals
 
+For supported hardware please consider to get an ARTIK05x dev boards:
+
+* https://www.artik.io/modules/artik-05x/
+
 
 ## IOTJS ON TIZENRT: ##
 
