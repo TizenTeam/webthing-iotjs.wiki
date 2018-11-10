@@ -405,14 +405,14 @@ then the "Generic sensors adapter" was installed as [[Gateway]]'s addon (release
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
 The adapter is built on a high level wrapper abstract drivers,
-o "generic-sensor-lite" module can be also used outside [[Gateway]],
+"generic-sensor-lite" module can be also used outside [[Gateway]],
 check more detail on project page:
 
 * https://github.com/rzr/generic-sensors-lite
 * https://www.npmjs.com/package/generic-sensors-lite
 
 Check supported sensors 
-For now I recommend to use either BH1650 or BMP082 modules,
+For now I recommend to use either BH1650 (i2c=0x23) or BMP082 (i2c=0x77) modules,
 community implemented drivers,
 which are supported by NPM community,
 since my fixes were upstreamed.
@@ -422,6 +422,46 @@ I suggest to start making them for supported Node.js and then port to IoT.js (in
 
 * https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/12
 
+
+## I2C SENSORS ##
+
+[[IoT.js]] is supporting I2C API, so more sensors can be supported:
+
+* https://github.com/TizenTeam/bmp085-sensor
+* https://github.com/dbridges/bmp085-sensor/pull/7# (Review)
+
+* https://github.com/TizenTeam/bh1750
+* https://github.com/miroRucka/bh1750/pull/17# (Review)
+
+While node needs an external module:
+
+* https://www.npmjs.com/package/i2c
+* https://github.com/kelly/node-i2c/issues/90
+
+Usage on Linux:
+
+```sh
+git clone --recursive https://github.com/rzr/generic-sensors-lite
+make -C generic-sensors-lite runtime=iotjs run
+# (...)
+# log: ambientlight: 30.833333333333336
+# (...)
+```
+
+On [[TizenRT]] i2c tool can be enabled for scanning bus:
+
+```sh
+TASH>> 
+i2c bus
+BUS   EXISTS?
+Bus 0: YES
+Bus 1: YES
+Bus 2: YES
+Bus 3: YES
+
+i2c dev -b 0 03 77
+i2c dev -f 40000 -b 1 0x20 0x2f
+```
 
 ## STATUS: UPSTREAMING ##
 
@@ -439,6 +479,14 @@ For the record following repos were used:
 * https://github.com/TizenTeam/bmp085-sensor
 * https://github.com/TizenTeam/bmp085
 * https://github.com/TizenTeam/gateway
+
+
+## RESOURCES: ##
+
+* https://developer.artik.io/documentation/artik-05x/tutorials/i2c.html# ARTIK I2C
+* https://developer.artik.io/documentation/artik/tutorials/sensor-tutorial.html# ARTIK Sensor Board
+* https://developer.artik.io/forums/t/artik-0530-and-i2c/5059# Support hints
+* https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/ARTIK-053_Dev_Brd_UG_V0.17_4-6-17.pdf# Pinout
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
