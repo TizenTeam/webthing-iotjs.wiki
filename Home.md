@@ -521,7 +521,7 @@ or provide wrappers, to be tracked:
 
 Here are [[Extra]] hints for demos parts not specific to IoT.js:
 
-* [[Web App]] : Tizen apps or PWA apps using SamsungInternet for Android
+* [[WebApp]] : Tizen apps or PWA apps using SamsungInternet for Android
 * [[Sensor]] : Using sensors as adapter or webthings
 * [[MCU]] : Other microcontrolers like Arduino or ESP8266
 * [[Social]] : Notification service using W3C ActivityPub and Mastodon FLOSS
