@@ -1,5 +1,7 @@
 # MOZILLA IOT GATEWAY #
 
+[![Presentation](https://image.slidesharecdn.com/webthing-iotjs-20181022rzr-181027220201/95/webthingiotjs20181022rzr-10-1024.jpg)](https://www.slideshare.net/slideshow/embed_code/key/BGdKOn9HHRF4Oa#webthing-iotjs# "WebThingIotJs")
+
 
 ## MOZILLA IOT GATEWAY IS A PREREQUISITE FOR WEBTHING-IOTJS ##
 
