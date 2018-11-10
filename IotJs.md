@@ -124,7 +124,7 @@ iotjs -h
 ```
 
 
-### INSTALL IOTJS ON RASPBIAN: ###
+### INSTALL IOTJS ON RASPBERRY PI: ###
 
 Raspbian is a fork of Debian OS recompiled for Raspberry Pi
 
@@ -143,6 +143,7 @@ Precompiled package can be installed to system using those commands:
 url='https://dl.bintray.com/rzr/raspbian-9-armhf'
 package="iotjs"
 source="/etc/apt/sources.list.d/bintray-rzr-raspbian-9-armhf.list"
+sudo sync || su
 echo "deb [allow-insecure=yes] $url raspbian main" | sudo tee "$source"
 sudo apt-get update -y
 apt-cache search ${package}
