@@ -408,6 +408,7 @@ and make some extra swap memory.
 
 ```sh
 sudo="sudo" 
+lsblk # Upper USB slot is sdb
 swap=/dev/sdb # TODO: update if needed
 $sudo sync
 $sudo mkswap -f  $swap
@@ -429,6 +430,7 @@ $sudo systemctl stop docker
 lsblk # Bottom USB slot is sda
 disk="/dev/sda" # TODO: update if needed (ie: /dev/disk/by-id/usb-*)
 mnt="/var/lib/docker"
+$sudo umount /dev/sda 
 $sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
 
 $sudo mkdir -p "$mnt"
@@ -441,25 +443,11 @@ sudo chown ${USER} ./${HOME}
 cd ./${HOME}
 ```
 
-#### DOCKER: UBUNTU BASE ####
-
-I think that latest ARTIK images switched to Ubuntu,
-so I will be even easier to migrate from Raspbian as both are debian based.
-
-Note, that Ubuntu is supporting armhf so we can use it.
-
-* https://github.com/TizenTeam/gateway/tree/sandbox/rzr/devel/artik/master
-
-Expected:
-
-* http://artik.local:8080
-
-
 #### DOCKER: NODE BASE ####
 
 It is easy to build a docker image on ARTIK710 (armhf) device :
 
-```
+```sh
 project="gateway-docker"
 url="https://github.com/mozilla-iot/gateway-docker"
 branch="master"
@@ -510,6 +498,20 @@ Related:
 
 * https://github.com/mozilla-iot/gateway/pull/1402
 * https://github.com/docker/compose/issues/4874
+
+
+#### DOCKER: UBUNTU BASE ####
+
+I think that latest ARTIK images switched to Ubuntu,
+so I will be even easier to migrate from Raspbian as both are debian based.
+
+Note, that Ubuntu is supporting armhf so we can use it.
+
+* https://github.com/TizenTeam/gateway/tree/sandbox/rzr/devel/artik/master
+
+Expected:
+
+* http://artik.local:8080
 
 
 #### EXTRA: #####
