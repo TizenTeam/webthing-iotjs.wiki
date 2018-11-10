@@ -237,7 +237,7 @@ it was used in the "Smart Orchid" demo,
 while showing interactions between the RaspberryPi's button 
 and ARTIK05x's on board LED (also running an a webthing-iot on [[TizenRT]].
 
-Note that when real time monitoring is needed (for [[Sensors]])
+Note that when real time monitoring is needed (for [[Sensor]]s)
 you may consider to use webthing-node which is fully supporting websockets.
 this is demonstrated by "Clap [[Sensor]]" part of "Smart Orchid" demo
 
