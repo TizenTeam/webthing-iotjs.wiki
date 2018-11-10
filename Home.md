@@ -533,8 +533,8 @@ IoT.js port of webthing node is published at:
 
 * https://github.com/rzr/webthing-iotjs
 
-Current base is webthing-node-0.7.0 and it will be continuously rebased until next release:
-So for now consider this master branch unstable.
+Current base is webthing-node-0.8.01 and it will be continuously rebased until next release:
+So for now consider this master branch stable.
 
 
 ### TODO: ####
@@ -561,6 +561,7 @@ So for now consider this master branch unstable.
 * https://www.npmjs.com/~rzr
 * https://github.com/MozillaFestival/mozfest-program-2018/issues/690
 * https://twitter.com/MozFestPrivSec/status/1035620604051955712
+* https://social.samsunginter.net/web/statuses/100969945665369600#
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
