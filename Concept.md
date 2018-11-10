@@ -91,7 +91,7 @@ PWAs can **work offline**. From privacy perspective, this potentially offers us 
 
 ## DEMO SETUP: ##
 
-All details about [[Gateway]], [[Sensors]] and [[Social]] part of demo setups can be accessed at:
+All details about [[Gateway]], [[Sensor]]s and [[Social]] part of demo setups can be accessed at:
 
 * https://github.com/rzr/webthing-iotjs/wiki
 
