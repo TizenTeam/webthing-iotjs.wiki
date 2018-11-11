@@ -156,6 +156,14 @@ dpkg -s iotjs # Should print a 0.0* version
 # Usage: iotjs [options] {script | script.js} [arguments]
 ```
 
+
+Note: Raspbian 8 or earlier are not supported so you need to setup Raspbian 9 or later.
+Download raspbian 9 image (Raspbian Stretch Lite) at:
+
+* https://www.raspberrypi.org/downloads/raspbian/
+* http://director.downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-10-11/2018-10-09-raspbian-stretch-lite.zip
+
+
 ## HARDWARE SUPPORT ##
 
 IoT.js reference hardware is RaspberryPi (on Raspbian OS), but it can be easily adapted to other boards:
