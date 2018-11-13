@@ -179,7 +179,7 @@ iotjs example/simplest-thing.js
 In other shell, you can query the thing description with a single HTTP request:
 
 ```sh
-curl http://localhost:8888 | jq
+curl http://localhost:8888
 
 {
   "name": "ActuatorExample",
