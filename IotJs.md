@@ -220,6 +220,10 @@ It will just log some environment info:
 }
 ```
 
+## NEXT ##
+
+Once you have verified IoT.js, then you can try to run WebThings as explained in the [[Home]] page.
+
 
 ## STATUS AND TODO: ##
 
