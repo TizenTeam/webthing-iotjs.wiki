@@ -35,17 +35,23 @@ Once installed, we will check by adding virtual things to dashboard (using "virt
 #### PREPARE SD CARD FOR RASPBERRYPI ####
 
 Use Mozilla Gateway 0.6 or later,
-here are the step to install it on RaspberryPi 3 (or 2).
+here are the step to install it on RaspberryPi 3 (or 2):
 
-To get started,
+* https://iot.mozilla.org/gateway/
+* https://www.raspberrypi.org/documentation/installation/installing-images/
+
+To sum up above instructions:
 first download Raspbian based archive gateway-0.6.0.img.zip
-and then dump it to SD card
-according to these straightforward instructions:
+and then dump it to SD card,
+
+On a GNU/Linux system, I used these command lines:
 
 ```sh
 baseurl="https://github.com/mozilla-iot/gateway/releases/"
 version='0.6.0' # file is <1GB o be expanded to <4GB
 url="$baseurl/download/${version}/gateway-${version}.img.zip"
+lsblk # List disk:
+
 disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0' # TODO: adapt to your SDCard
 
 sudo apt-get install funzip wget sudo time # TODO: adapt to other OS (if different than Debian)
