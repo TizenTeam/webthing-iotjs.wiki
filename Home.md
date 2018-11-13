@@ -165,6 +165,8 @@ It will just log some environment info:
 Webthing-iotjs is prividing a basic actuator (binary switch) to test your setup:
 
 ```sh
+git clone https://github.com/rzr/webthing-iotjs ; cd webthing-iotjs
+
 iotjs example/simplest-thing.js 
 # Usage:
 # 
