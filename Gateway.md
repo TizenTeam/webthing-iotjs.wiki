@@ -220,7 +220,7 @@ More details explained in this blog post:
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
 
-### MOZILLA IOT GATEWAY ON GNU/LINUX: ###
+### REBUILD MOZILLA IOT GATEWAY ON GNU/LINUX: ###
 
 Gateway can also be installed on regular system.
 For instance on Debian based system (ie: Ubuntu-18.04 LTS):
@@ -239,7 +239,7 @@ Then you can browse the welcome page on unprivileged port 8080 (on loopback or h
 * URL: http://localhost:8080/
 
 
-### MOZILLA IOT GATEWAY ON DOCKER: ###
+### REBUILD MOZILLA IOT GATEWAY ON DOCKER: ###
 
 While developing I made my own docker file:
 
@@ -397,12 +397,13 @@ because some packages like sqlite3
 are only distributed as source 
 
 
-* TODO: fix sqlite on node10:
+* TODO: package sqlite for node 10 on various arch:
 
   * https://github.com/mapbox/node-sqlite3/issues/994
   * https://github.com/TizenTeam/node-sqlite3
   * https://github.com/mapbox/node-sqlite3/issues/418
   * https://github.com/mapbox/node-sqlite3/pull/1028
+  * https://github.com/mapbox/node-sqlite3/blob/master/CHANGELOG.md#401
   * https://dl.bintray.com/rzr/devel/
 
 
