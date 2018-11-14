@@ -9,7 +9,7 @@ which is the base of many use cases or [[Concept]]s.
 
 While there is only two types of operations:
 
-* READ: Measuring some physical energy 
+* READ: Measuring some physical amount of energy
 * WRITE: Delivering some energy to some device that can alter an established situation
 
 Some devices are combining both,
@@ -447,6 +447,44 @@ make -C generic-sensors-lite runtime=iotjs run
 # log: ambientlight: 30.833333333333336
 # (...)
 ```
+
+Then check example to make a real webthing, on GNU/Linux:
+
+```sh
+make runtime=iotjs run
+make -C example/webthing runtime=iotjs run
+# (...)
+# log: AmbientLight: AmbientLight: change: 28.333333333333336
+# log: Temperature: Temperature: change: 33
+# (...)
+```
+
+### TODO: I2C on ARTIK10 ###
+
+Test on Fedora 22 - armhfp on ARTIK10 (on J27):
+
+```sh
+sudo dnf install i2c-tools
+ls -l /dev/i2c*
+sudo /usr/sbin/i2cdetect -y 0
+#      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+# (...)
+# 60: -- -- UU -- -- -- -- -- -- -- -- -- -- -- -- -- 
+
+
+sudo /usr/sbin/i2cdetect -y 9
+Error: Can't use SMBus Quick Write command on this bus
+
+```
+
+Related:
+
+* https://developer.artik.io/documentation/developer-guide/gpio/gpio-mapping.html
+* https://developer.artik.io/forums/t/i2c-of-artik-10-board-version-3-1-not-working/226/2
+* https://developer.artik.io/documentation/developer-guide/gpio/kernel-gpio.html#isup2supc-interface
+
+
+### TODO: I2C ON TIZENRT ###
 
 On [[TizenRT]] i2c tool can be enabled for scanning bus:
 
