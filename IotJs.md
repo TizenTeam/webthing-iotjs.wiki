@@ -117,7 +117,7 @@ version=$(apt-cache show "iotjs-snapshot" \
  | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-unauthenticated \
  iotjs-snapshot="$version" iotjs="$version"
-dpkg -s iotjs' # Should print a 0.0* version
+dpkg -s iotjs # Should print a 0.0* version
 which iotjs
 iotjs -h
 
