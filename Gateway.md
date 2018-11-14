@@ -31,6 +31,9 @@ Once installed, we will check by adding virtual things to dashboard (using "virt
 
 ### USING MOZILLA IOT GATEWAY ###
 
+It is recommended to use RaspberryPi reference, but if you rebuilt it for different targets
+then skip parts mentionning about RPi, login and setup parts are generic.
+
 
 #### PREPARE SD CARD FOR RASPBERRYPI ####
 
@@ -226,7 +229,7 @@ Gateway can also be installed on regular system.
 For instance on Debian based system (ie: Ubuntu-18.04 LTS):
 
 ```sh
-sudo apt-get install npm git curl sudo
+sudo apt-get install sudo git curl npm # Adapt to other distros
 mkdir -p ~/mozilla-iot ; cd ~/mozilla-iot
 git clone --recursive https://github.com/mozilla-iot/gateway ; cd gateway
 npm install yarn
