@@ -537,15 +537,14 @@ More info about this device:
 * https://www.artik.io/
 
 
-### WEBTHING-IOTJS ON DEBIAN 9 (TODO): ###
-
-It would be nice to have it packaged in debian to support various arch
-
-
-
 ### MOZILLA IOT ON OTHERS: ###
 
 More hints can be shared later, just tell me more about your setup.
+
+
+#### MOZILLA-IOT GATEWAY ON DEBIAN 9 (TODO): ####
+
+It would be nice to have it packaged in debian to support various arch
 
 
 ## HOTFIXING BUGS IN GATEWAY 0.5 ##
