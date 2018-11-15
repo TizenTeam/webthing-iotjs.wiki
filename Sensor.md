@@ -501,6 +501,12 @@ i2c dev -b 0 03 77
 i2c dev -f 40000 -b 1 0x20 0x2f
 ```
 
+ToDo:
+
+* https://github.com/Samsung/TizenRT/issues/322
+* https://github.com/Samsung/TizenRT/issues/480
+
+
 ## STATUS: UPSTREAMING ##
 
 * https://github.com/miroRucka/bh1750/pull/15# (Merged)
