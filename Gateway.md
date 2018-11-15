@@ -537,6 +537,11 @@ More info about this device:
 * https://www.artik.io/
 
 
+### WEBTHING-IOTJS ON DEBIAN 9 (TODO): ###
+
+It would be nice to have it packaged in debian to support various arch
+
+
 
 ### MOZILLA IOT ON OTHERS: ###
 
