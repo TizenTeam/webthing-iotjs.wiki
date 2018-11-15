@@ -545,8 +545,8 @@ More hints can be shared later, just tell me more about your setup.
 #### MOZILLA-IOT GATEWAY ON DEBIAN 9 (TODO): ####
 
 It would be nice to have it packaged in debian to support various arch
-
-
+sudo apt-get install npm doesn't work . instead of to use npm try nvm
+link to install npm on debian (https://linuxize.com/post/how-to-install-node-js-on-debian-9/)
 ## HOTFIXING BUGS IN GATEWAY 0.5 ##
 
 There was a UI bug fixed in 0.6.0, 
