@@ -281,6 +281,12 @@ If there nothing displayed on screen, you can hit the board's reset switch.
 
   * https://github.com/TizenTeam/webthing-node/tree/sandbox/rzr/devel/artik/master/
 
+
+References:
+
+* https://github.com/Samsung/TizenRT/pull/2319# (Merged)
+
+
 ## TODO: ##
 
 ### I/O: ###
