@@ -31,6 +31,8 @@ and is targeting lower class architectures.
 One key feature of [[TizenRT]] is "native javascript" support,
 using JerryScript in IoT.js runtime.
 
+[![JerryscriptIoTjs](https://image.slidesharecdn.com/webthing-iotjs-tizenrt-cdl2018-20181117rzr-181118110813/95/webthingiotjstizenrtcdl201820181117rzr-16-638.jpg#)](https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr/16 "JerryscriptIoTjs]
+
 
 ## INSTALL IOTJS FOR WEBTHING-IOTJS ##
 
