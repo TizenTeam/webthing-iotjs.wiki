@@ -40,6 +40,9 @@ this automates the cloning of the TizenRT repo into your machine, uploading an I
 But if you need/want to work on your master TizenRT branch,
 you'll have to manually do the extra following steps:
 
+[![WebThing-TizenRT](https://image.slidesharecdn.com/webthing-iotjs-tizenrt-cdl2018-20181117rzr-181118110813/95/webthingiotjstizenrtcdl201820181117rzr-1-638.jpg#webthing-tizenrt#)](https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr#)
+
+
 
 ### SETUP TIZEN:RT ENV ###
 
