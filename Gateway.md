@@ -545,10 +545,22 @@ More hints can be shared later, just tell me more about your setup.
 #### MOZILLA-IOT GATEWAY ON DEBIAN 9 (TODO): ####
 
 It would be nice to have it packaged in debian to support various arch
-sudo apt-get install npm doesn't work . instead of to use npm try nvm
-link to install npm on debian (https://linuxize.com/post/how-to-install-node-js-on-debian-9/)
-npm install yarn doesn't work 
-nmp install yarn -g work perfectly
+
+Unfortunalely node/npm was not shipped it Debian 9 aka scretch.
+So we advise you to install nvm instead.
+
+* http://nvm.sh
+
+Alternatively node can be installed too, but nvm is more flexible, anyway here are some hints if you don't want to setup NVM:
+
+* https://linuxize.com/post/how-to-install-node-js-on-debian-9
+
+Once installed you can check using:
+
+```sh
+npm install yarn
+```
+
 ## HOTFIXING BUGS IN GATEWAY 0.5 ##
 
 There was a UI bug fixed in 0.6.0, 
