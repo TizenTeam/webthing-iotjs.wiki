@@ -60,6 +60,16 @@ I made a simple command line client to post to the Mastodon social network:
 [![mastodon-lite](https://image.slidesharecdn.com/iot-js-inout-20180314rzr-180313204414/95/easy-iot-with-javascript-10-638.jpg)](https://www.slideshare.net/SamsungOSG/easy-iot-with-javascript/10)
 
 
+### USING MASTODON API ###
+
+To use API you need 1st to join an instance and create an application
+and generate a token to be used by client,
+
+Steps are explained on related project's README file:
+
+* https://github.com/rzr/mastodon-lite
+
+
 ### USING MASTODON-LITE WITH NODE: ###
 
 Since It's also compatible with node, let's try the module published in NPM repo:
