@@ -82,6 +82,7 @@ for reference a docker file has been upstreamed:
 * https://github.com/mozilla-iot/webthing-arduino/blob/master/Dockerfile
 
 ```sh
+sudo=$sudo # In not configured for $USER
 sudo apt-get install docker.io # Or adapt
 $sudo docker build https://github.com/mozilla-iot/webthing-arduino.git
 # AVR Memory Usage
