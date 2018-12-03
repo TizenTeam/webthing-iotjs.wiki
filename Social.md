@@ -47,10 +47,6 @@ Note, here message is public for demo purposes, but it should be private for pri
 Following chapters are explaining this "Social IoT" case 
 and how to replicate the "notification" service, here demonstrated as proof of [[Concept]].
 
-Note, in longer term it could make sense to ship this feature into [[Gateway]] as adapter:
-
-* https://github.com/mozilla-iot/addon-list/pull/158
-
 
 ## MASTODON-LITE: ##
 
@@ -244,12 +240,29 @@ Watch linked video on other I2C sensors this is the same UI:
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
 
+## GATEWAY ADAPTER ##
+
+This notification alert, is also adapted to [[Gateway]] as ActivityPub adapter,
+it can be installed as addon, from settings menu,
+then configure it using credetials as explained at:
+
+* http://github.com/rzr/mastodon-lite
+
+Once enabled the actuator can be added from gateway's dashboard, and text property could be changed
+manually or by rule engine.
+
+Related:
+
+* https://github.com/mozilla-iot/addon-list/pull/158# (Merged)
+
+
 ## RESOURCES ##
 
 * https://github.com/tootsuite/mastodon/issues/928# Encryption
 * https://news.ycombinator.com/item?id=16673949
 * https://webpg.org/
 * https://hacks.mozilla.org/2018/11/decentralizing-social-interactions-with-activitypub/
+* https://ssd.eff.org/en/module/what-should-i-know-about-encryption
 
 
 ## LICENSE ##
