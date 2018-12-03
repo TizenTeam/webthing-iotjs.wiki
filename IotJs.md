@@ -98,7 +98,7 @@ We will use a snapshot package that can be installed from community repo:
 
 * https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
 
-Or past generic lines to terminal:
+To do this, just paste those lines into terminal:
 
 
 ```sh
@@ -122,7 +122,6 @@ sudo apt-get install -y --allow-unauthenticated \
 dpkg -s iotjs # Should print a 0.0* version
 which iotjs
 iotjs -h
-
 ```
 
 
