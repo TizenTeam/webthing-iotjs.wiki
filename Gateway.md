@@ -517,7 +517,18 @@ so I will be even easier to migrate from Raspbian as both are debian based.
 
 Note, that Ubuntu is supporting armhf so we can use it.
 
-* https://github.com/TizenTeam/gateway/tree/sandbox/rzr/devel/artik/master
+
+``sh
+project="gateway"
+url="https://github.com/mozilla-iot/${project}"
+branch="master"
+# sudo apt-get install docker-compose git time sudo # if on debian based OS
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="ubuntu:18.04" # or debian:latest ...
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+time $sudo docker-compose up || time docker build . 
+``
+
 
 Expected:
 
@@ -540,6 +551,23 @@ More info about this device:
 ### MOZILLA IOT ON OTHERS: ###
 
 More hints can be shared later, just tell me more about your setup.
+
+If not supported you can try to rebuild this:
+
+``sh
+project="gateway"
+url="https://github.com/mozilla-iot/${project}"
+branch="master"
+# sudo apt-get install docker-compose git time sudo # if on debian based OS
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+image="ubuntu:18.04" # or debian:latest ...
+sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
+time $sudo docker-compose up || time docker build . 
+``
+
+Success reports:
+
+* 2017-12-07 version worked on debian-10/aarch64 on Dragonboard 410c
 
 
 #### MOZILLA-IOT GATEWAY ON DEBIAN 9 (TODO): ####
