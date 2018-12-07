@@ -88,37 +88,47 @@ because we don't want to upgrade automatically released versions of iotjs
 if previously installed.
 
 
+Alternatively snapshot package that can be installed from community repo:
+
+* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs-snapshot
+* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
+* https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
+
+
 ### INSTALL IOTJS ON UBUNTU: ###
 
 Even if iotjs-1.0 landed in Ubuntu:
 
 * https://launchpad.net/ubuntu/+source/iotjs
 
-We will use a snapshot package that can be installed from community repo:
 
-* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
-
-To do this, just paste those lines into terminal:
+To do this, just paste those lines into terminal (one per one to make sure):
 
 
 ```sh
 sudo sync 
 sudo apt-get update -y
-sudo apt-get install -y gnupg
-. /etc/os-release
+
+sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt
+
+cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
 [ "debian" != "${ID}" ] || distro="${distro}.0"
 distro=$(echo "${distro}" | sed 's/.*/\u&/')
 [ "ubuntu" != "${ID}" ] || distro="x${distro}"
-url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/${distro}"
 file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
-echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
+echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
+
 sudo apt-get update -y
+
 apt-cache search --full iotjs
 version=$(apt-cache show "iotjs-snapshot" \
  | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+
 sudo apt-get install -y --allow-unauthenticated \
- iotjs-snapshot="$version" iotjs="$version"
+ iotjs-snapshot="${version}" iotjs="${version}"
+
 dpkg -s iotjs # Should print a 0.0* version
 which iotjs
 iotjs -h
