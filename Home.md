@@ -564,6 +564,7 @@ So for now consider this master branch stable.
 * https://github.com/MozillaFestival/mozfest-program-2018/issues/690
 * https://twitter.com/MozFestPrivSec/status/1035620604051955712
 * https://social.samsunginter.net/web/statuses/100969945665369600#
+* https://www.mozillapulse.org/entry/959
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
