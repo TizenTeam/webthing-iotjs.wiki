@@ -68,29 +68,23 @@ Steps are explained on related project's README file:
 * https://github.com/rzr/mastodon-lite
 
 
-### USING MASTODON-LITE WITH NODE: ###
+### USING MASTODON-LITE WITH IOTJS: ###
 
-Since It's also compatible with node, let's try the module published in NPM repo:
-
-* https://www.npmjs.com/package/mastodon-lite
-
-It can be added using npm tool:
+To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1st command from node to iotjs.
 
 ```sh
-ls package.json || npm init
-npm install mastodon-lite
-cd node_modules/mastodon-lite && npm test
+git clone https://github.com/rzr/mastodon-lite ; cd maston-lite
+iotjs example
 # error: TODO: edit configuration file ~/.mastodon-lite.json
-
 ```
 
-Then update the template file with your credentials:
+Error will be fixed once update the template file with your credentials:
 
 ```js
 // cat .mastodon-lite.json 
 {
   "access_token": "[TODO: Update with app token at https://mastodon.social/settings/applications]",
-  "host": "mastodon.social",
+  "host": "mastodon.social", //TODO update if using a different host
   "port": 443,
   "api": "/api/v1",
   "rejectUnauthorized": false
@@ -101,29 +95,7 @@ Run again it will list online activities in JSON.
 
 Run it with a message as first argument then it will post a public message to the web:
 
-```js
-npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case cc: @TizenHelper'
-```
-
-Message will be then visible to public (and followers notified):
-
-* https://mastodon.social/@tizenhelper/100600584825546990
-
-For more details check explanations on how to use and setup account:
-
-* https://github.com/rzr/mastodon-lite
-
-
-Note, If you want to use earlier GNU social instance
-it should work same or easy to adapt.
-
-
-### USING MASTODON-LITE WITH IOTJS: ###
-
-To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1st command from node to iotjs.
-
 ```sh
-git clone https://github.com/rzr/mastodon-lite
 iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThings hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @TizenHelper'
 ```
 
@@ -172,6 +144,56 @@ As suggested you can try and see posted message at:
 Status: Released 
 
 * https://www.npmjs.com/package/mastodon-lite/v/0.0.4
+
+
+### USING MASTODON-LITE WITH NODE: ###
+
+Since It's also compatible with node, let's try the module published in NPM repo:
+
+* https://www.npmjs.com/package/mastodon-lite
+
+It can be added using npm tool:
+
+```sh
+ls package.json || npm init
+npm install mastodon-lite
+cd node_modules/mastodon-lite && npm test
+# error: TODO: edit configuration file ~/.mastodon-lite.json
+
+```
+
+Then update the template file with your credentials:
+
+```js
+// cat .mastodon-lite.json 
+{
+  "access_token": "[TODO: Update with app token at https://mastodon.social/settings/applications]",
+  "host": "mastodon.social",
+  "port": 443,
+  "api": "/api/v1",
+  "rejectUnauthorized": false
+}
+```
+
+Run again it will list online activities in JSON.
+
+Run it with a message as first argument then it will post a public message to the web:
+
+```js
+npm test 'https://www.npmjs.com/package/mastodon-lite# #WebOfThings #MastodonLite can be used for #SocialIoT use case cc: @TizenHelper'
+```
+
+Message will be then visible to public (and followers notified):
+
+* https://mastodon.social/@tizenhelper/100600584825546990
+
+For more details check explanations on how to use and setup account:
+
+* https://github.com/rzr/mastodon-lite
+
+
+Note, If you want to use earlier GNU social instance
+it should work same or easy to adapt.
 
 
 ### MAKING A WEBTHING ACTUATOR USING NODE ###
