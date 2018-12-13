@@ -174,7 +174,7 @@ Status: Released
 * https://www.npmjs.com/package/mastodon-lite/v/0.0.4
 
 
-### MAKING A WEBTHING ACTUATOR UNSING NODE ###
+### MAKING A WEBTHING ACTUATOR USING NODE ###
 
 Node can used as well, it's very similar (note that hardcoded strings are differing):
 
