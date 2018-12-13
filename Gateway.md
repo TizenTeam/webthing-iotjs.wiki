@@ -240,6 +240,7 @@ yarn start
 Then you can browse the welcome page on unprivileged port 8080 (on loopback or host's IPs):
 
 * URL: http://localhost:8080/
+Install is done, now go back to [configuration](https://github.com/TizenTeam/webthing-iotjs/wiki/Gateway#log-in)
 
 
 ### REBUILD MOZILLA IOT GATEWAY ON DOCKER: ###
