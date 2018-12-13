@@ -232,7 +232,7 @@ For instance on Debian based system (ie: Ubuntu-18.04 LTS):
 sudo apt-get install sudo git curl npm # Adapt to other distros
 mkdir -p ~/mozilla-iot ; cd ~/mozilla-iot
 git clone --recursive https://github.com/mozilla-iot/gateway ; cd gateway
-npm install yarn
+sudo npm install yarn -g
 yarn
 yarn start
 ```
