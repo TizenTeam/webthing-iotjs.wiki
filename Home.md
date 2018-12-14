@@ -502,6 +502,13 @@ For reference the simplest thing was used as base to manage GPIO (as output):
 [![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
 
+#### WEBTHINGS-IOTJS ON WINDOWS ####
+
+Success was reported by installing WSL's Ubuntu on top of Windows 10, firewall might be disabled to connect from outside gateway:
+
+* https://docs.microsoft.com/en-us/windows/wsl/install-win10
+
+
 ### IOTJS ON TIZENRT: ###
 
 Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
