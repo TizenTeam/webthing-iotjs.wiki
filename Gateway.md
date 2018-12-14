@@ -520,7 +520,7 @@ so I will be even easier to migrate from Raspbian as both are debian based.
 Note, that Ubuntu is supporting armhf so we can use it.
 
 
-``sh
+```sh
 project="gateway"
 url="https://github.com/mozilla-iot/${project}"
 branch="master"
@@ -529,7 +529,7 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 image="ubuntu:18.04" # or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up || time docker build . 
-``
+```
 
 
 Expected:
@@ -556,7 +556,7 @@ More hints can be shared later, just tell me more about your setup.
 
 If not supported you can try to rebuild this:
 
-``sh
+```sh
 project="gateway"
 url="https://github.com/mozilla-iot/${project}"
 branch="master"
@@ -565,7 +565,7 @@ git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
 image="ubuntu:18.04" # or debian:latest ...
 sed -e "s|^FROM .*|FROM $image|g" -i Dockerfile
 time $sudo docker-compose up || time docker build . 
-``
+```
 
 Success reports:
 
