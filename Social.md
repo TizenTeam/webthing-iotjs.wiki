@@ -70,7 +70,8 @@ Steps are explained on related project's README file:
 
 ### USING MASTODON-LITE WITH IOTJS: ###
 
-To run it using iotjs (or even [[TizenRT]]) it's the very same just change the 1st command from node to iotjs.
+First, you need to install [[IotJs]] runtime, on supported OS (GNU/Linux, [[TizenRT]] etc) 
+then try the example from mastodon-lite project mentionned above:
 
 ```sh
 git clone https://github.com/rzr/mastodon-lite ; cd maston-lite
@@ -84,14 +85,14 @@ Error will be fixed once update the template file with your credentials:
 // cat .mastodon-lite.json 
 {
   "access_token": "[TODO: Update with app token at https://mastodon.social/settings/applications]",
-  "host": "mastodon.social", //TODO update if using a different host
+  "host": "mastodon.social", // TODO: update if using a different host
   "port": 443,
   "api": "/api/v1",
   "rejectUnauthorized": false
 }
 ```
 
-Run again it will list online activities in JSON.
+Run again it will list online activities in JSON format.
 
 Run it with a message as first argument then it will post a public message to the web:
 
