@@ -22,6 +22,10 @@ Note that IoT.js is also targeting constrained devices
 
 [![mcu](https://image.slidesharecdn.com/tizen-iotivity-mcu-20161029rzr-161031184157/95/iot-from-arduino-microcontrollers-to-tizen-products-using-iotivity-21-638.jpg)](https://www.slideshare.net/SamsungOSG/iot-from-arduino-microcontrollers-to-tizen-products-using-iotivity/21)
 
+So to recap, MCUs can serve WebThings API for Mozilla [[Gateway]] either in native language (C/C++)
+or using script runtime ([[IotJs]], uPython, enventually Lua too?)
+but [[Gateway]] is too resource consuming for that.
+
 
 ## DEMO: ##
 
@@ -36,6 +40,7 @@ A moisture [[sensor]] is just plugged on analog pin
 (and +5v GND, the digital pin was not used here,
 but it can be used for other boards without analog like RaspberryPi 
 and use potentiometer as "hardware threshold").
+
 
 
 ## RGB LAMP: ON ESP8266 ##
