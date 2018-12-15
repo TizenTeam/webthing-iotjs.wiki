@@ -115,6 +115,15 @@ code can be portable from on GNU/Linux OS to contrained devices
 without any rebuild effort, which is is not the case of Arduino compabible devices.
 
 
+## MORE WITH STM32 ##
+
+[[IotJs]] is also supporting NuttX kernel on STM32F4
+
+More hints shared at:
+
+* https://github.com/rzr/webthing-iotjs/issues/3
+
+
 ## STATUS: UPSTREAMED ##
 
 Related Upstreamed contributions:
