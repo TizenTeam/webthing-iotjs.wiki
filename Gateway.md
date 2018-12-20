@@ -404,10 +404,11 @@ are only distributed as source
 
 * TODO: package sqlite for node 10 on various arch:
 
-  * https://github.com/mapbox/node-sqlite3/issues/994
-  * https://github.com/TizenTeam/node-sqlite3
-  * https://github.com/mapbox/node-sqlite3/issues/418
-  * https://github.com/mapbox/node-sqlite3/pull/1028
+  * https://github.com/mapbox/node-sqlite3/issues/994# (Status: Closed)
+  * https://github.com/TizenTeam/node-sqlite3#
+  * https://github.com/mapbox/node-sqlite3/issues/418# (Status: Open)
+  * https://github.com/mapbox/node-sqlite3/pull/1076# (Status: Merged)
+  * https://github.com/mapbox/node-sqlite3/pull/1028# (Status: Open)
   * https://github.com/mapbox/node-sqlite3/blob/master/CHANGELOG.md#401
   * https://dl.bintray.com/rzr/devel/
 
@@ -476,7 +477,7 @@ time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 + npm install yarn
 Illegal instruction (core dumped)
 ```
-* https://github.com/nodejs/docker-node/issues/862
+* https://github.com/nodejs/docker-node/issues/862# (Status: Open)
 
 Alternatively in source's Dockerfile can be used too:
 
@@ -508,8 +509,8 @@ So there we rebuilt them on device
 
 Related:
 
-* https://github.com/mozilla-iot/gateway/pull/1402
-* https://github.com/docker/compose/issues/4874
+* https://github.com/mozilla-iot/gateway/pull/1402# (Status: Merged)
+* https://github.com/docker/compose/issues/4874# (Status: Closed)
 
 
 #### DOCKER: UBUNTU BASE ####
@@ -602,7 +603,7 @@ if a thing contain several properties of same type,
 this issue is not visible for all supported examples.
 
 
-* https://github.com/mozilla-iot/gateway/issues/1148
+* https://github.com/mozilla-iot/gateway/issues/1148 (Status: Released in 0.6.0)
   * https://github.com/mozilla-iot/gateway/pull/1249# (Status: Merged)
   * https://github.com/mozilla-iot/gateway/pull/1370# (Status: Merged)
 
@@ -620,6 +621,25 @@ git am 104738a9066b9a8887889967b2f3770e8566bc12.patch
 wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
+
+## TODO ##
+
+* https://github.com/mozilla-iot/thing-url-adapter
+  * Issues with Node10
+
+```sh
+npm install @abandonware/bluetooth-hci-socket
+```
+
+* https://github.com/mozilla-iot/thing-url-adapter/pull/64
+* https://github.com/mozilla-iot/gateway/pull/1441
+* https://www.npmjs.com/package/@abandonware/bluetooth-hci-socket#
+* https://github.com/noble/node-bluetooth-hci-socket/issues/84# (Status: In progress)
+* https://github.com/noble/node-bluetooth-hci-socket/issues/85# (Status: In progress)
+* https://github.com/noble/noble/pull/851# (Status: under Review)
+* https://github.com/noble/noble/issues/805# (Status: Open)
+* https://github.com/abandonware/noble/pull/1#
+* https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26
 
 ## LICENSE ##
 
