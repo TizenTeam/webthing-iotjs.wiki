@@ -133,6 +133,16 @@ More hints shared at:
 * https://mastodon.social/@rzr/101245261494651076
 
 
+Hints and work in progress:
+
+```sh
+git clone -b sandbox/rzr/nuttx/devel https://github.com/rzr/rzr-wip/ ; cd rzr-wip
+make nuttx/devel
+make iotjs/devel # Enable IoT.js on 2d build
+```
+
+
+
 ## STATUS: UPSTREAMED ##
 
 Related Upstreamed contributions:
