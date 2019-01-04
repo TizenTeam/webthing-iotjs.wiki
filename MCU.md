@@ -141,9 +141,10 @@ make nuttx/devel
 make iotjs/devel # Enable IoT.js on 2d build
 ```
 
-Alternativly arduino framework can be used with a couple of fixes:
+Alternatively arduino framework can be used with a couple of fixes:
 
 * https://github.com/stm32duino/STM32Ethernet/pull/17# (Under review)
+* https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Under review)
 
 
 ## STATUS: UPSTREAMED ##
