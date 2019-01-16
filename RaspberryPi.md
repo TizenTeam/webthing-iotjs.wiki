@@ -79,69 +79,16 @@ Get: 2 https://dl.bintray.com/rzr/raspbian-9-armhf raspbian/main armhf iotjs-sna
 If you the run console.log(process) again, you’ll see more interesting modules to use, like gpio, i2c, uart and more, and external modules can be also used; check on the work in progress for sharing modules to the IoT.js community. Of course, this can be reverted to the latest release by simply installing the iotjs package because it has higher priority than the snapshot version.
 
 ```sh
-
-How to Run IoT.js on the Raspberry PI 0
-
-IoT.js is a lightweight JavaScript platform for building Internet of Things devices; this article will show you how to run it on a few dollars worth of hardware. The First version of it was released last year for various platforms including Linux, Tizen, and NuttX (the base of Tizen:RT). The Raspberry Pi 2 is one of the reference targets, but for demo purposes we also tried to build for the Raspberry Pi Zero, which is the most limited and cheapest device of the family. The main difference is the CPU architecture, which is ARMv6 (like the Pi 1), while the Pi 2 is ARMv7, and the Pi 3 is ARMv8 (aka ARM64).
-
-IoT.js upstream uses a python helper script to crossbuild for supported devices, but instead of adding support to new device I tried to build on the device using native tools with cmake and the default compiler options; it simply worked! While working on this, I decided to package iotjs for debian to see how well it will support other architectures (MIPS, PPC, etc), we will see.
-
-Unfortunately, Debian armel isn’t optimized for ARMv6 and FPU, both of which are present on the Pi 1 and Pi 0, so the Raspbian project had to rebuild Debian for the ARMv6+VFP2 ARM variant to support all Raspberry Pi SBC’s.
-
-In this article, I’ll share hints for running IoT.js on Raspbian: the OS officially supported by the Raspberry foundation; the following instructions will work on any Pi device since a portability strategy was preferred over optimization. I’ll demonstrate three separate ways to do this: from packages, by building on the device, and by building in a virtual machine. By the way, an alternative to consider is to rebuild Tizen Yocto for  the Pi 0, but I’ll leave that as an exercise for the reader, you can accomplish this with a bitbake recipe, or you can ask for more hints in the comments section.
-
-How to Run IoT.js on the Raspberry PI 0 - tizen-pizero
-Install from Packages
-
-iotjs landed in Debian’s sid, and until it is in testing branch (and subsequently Raspbian and Ubuntu), the fastest way is to download it is via precompiled packages from my personal Raspbian repo
-9 lines
-
-Use it
-
-Usage is pretty straightforward, start with a hello world source:
-4 lines
-
-More details about the current environment can be used (this is for iotjs-1.0 with the default built-in modules):
-4 lines
-
-From here, you can look to use other built-in modules like http, fs, net, timer, etc.
-Need More Features?
-
-More modules can be enabled in the master branch, so I also built snapshot packages that can be installed to enable more key features like GPIO, I2C, and more. For your convenience, the snapshot package can be installed to replace the latest release:
-30 lines
-
-If you the run console.log(process) again, you’ll see more interesting modules to use, like gpio, i2c, uart and more, and external modules can be also used; check on the work in progress for sharing modules to the IoT.js community. Of course, this can be reverted to the latest release by simply installing the iotjs package because it has higher priority than the snapshot version.
-10 lines
-
-Build on the Device
-
-It’s also possible to build the snapshot package from source with extra packaging patches, found in the community branch of IoT.js (which can be rebased on upstream anytime).
-6 lines
-
-On the Pi 0, it took less than 30 minutes over NFS for this to finish. If you want to learn more you can follow similar instructions for building IoTivity on ARTIK;
-it might be slower, but it will extend life span of your SD Cards.
-Build on a Virtual Machine
-
-A faster alternative that’s somewhere between building on the device and setting up a cross build environment (which always has a risk of inconsistencies) is to rebuild IoT.js with QEMU, Docker, and binfmt.
-
-First install docker (I used 17.05.0-ce and 1.13.1-0ubuntu6), then install the remaining tools:
-5 lines
-
-It’s much faster this way, and took me less than five minutes. The files are inside the container, so they need to be copied back to host. I made a helper script for setup and to get the deb packages ready to be deployed on the device (sudo dpkg -i *.deb) :
-5 lines
-
-I used the Resin/rpi-raspbian docker image (thanks again Resin!). Finally, I want to also thank my coworker Stefan Schmidt for the idea after he setup a similar trick for EFL’s CI.
-Further Reading
-
-If you want to learn more, here are some additional resources to take your understanding further.
-
-    The IoT.js Main Website
-    IoT.js Wiki
-    IoT.js Introduction at FOSDEM
-
-Raspberry Pi is a trademark of the Raspberry Pi Foundation\
+root@raspberrypi:/home/user$ apt-get install iotjs
+(...)
+The following packages will be REMOVED:
+  iotjs-snapshot
+The following packages will be upgraded:
+  iotjs
+(...)
+Do you want to continue? [Y/n] y
+(...)
 ```
-
 
 ## Build on the Device ##
 
