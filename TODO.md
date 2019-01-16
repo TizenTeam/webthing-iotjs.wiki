@@ -1,0 +1,47 @@
+## Python ##
+
+Compare performance to python and uPy
+
+* https://github.com/mozilla-iot/webthing-python
+* https://pypi.org/project/webthing/
+* https://github.com/mozilla-iot/webthing-upy
+
+
+## Docker compose ##
+
+Or if using docker-compose:
+
+```
+docker-compose --verbose run start/board/artik530
+
+Recreating webthingnode_web_1
+Attaching to webthingnode_web_1
+web_1  | log: Loading platform: artik710
+web_1  | Usage:
+web_1  | /usr/bin/iotjs example/platform/index.js [port]
+web_1  | Try:
+web_1  | curl -H "Accept: application/json" http://localhost:8888
+web_1  |
+web_1  | log: SW404 ready:null
+web_1  | log: SW403 ready:null
+web_1  | log: gpio: RedLed: ready? (null expected): null
+web_1  | log: gpio: BlueLed: ready? (null expected): null
+web_1  | log: gpio: SW404: update: true
+(...)
+web_1  | log: gpio: BlueLed: writing: true
+(...)
+(... user hit Ctrl+C ...)
+Gracefully stopping... (press Ctrl+C again to force)
+Stopping webthingnode_web_1 ...
+Stopping webthingnode_web_1 ... done
+```
+
+## Windows ##
+
+* Use docker on windows or try WSL:
+  * https://docs.microsoft.com/en-us/windows/wsl/install-win10
+
+
+## Misc ##
+
+* https://gitlab.com/webthings/all-webthings/tree/master/webthings/system-resources
