@@ -244,6 +244,7 @@ Once you have verified IoT.js, then you can try to run WebThings as explained in
 ## RESOURCES: ##
 
 * https://s-opensource.org/tag/iotjs
+* https://github.com/Samsung/TizenRT/pull/2009# (Status: Merged)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
