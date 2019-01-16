@@ -1,13 +1,13 @@
 # IoT.js landed in Raspbian #
 
-Following previous efforts to deploy iotjs on Raspberry Pi 0, I am happy to announce that IoT.js 1.0 landed in Debian, and was sync’d to Raspbian for ArmHF and Ubuntu as well.
+Following previous efforts to deploy iotjs on Raspberry Pi 0, I am happy to announce that [[IoTjs]] 1.0 landed in Debian, and was sync’d to Raspbian for ArmHF and Ubuntu as well.
 
 While the package is targeting the next distro release, it can be easily installed on current versions by adding a couple of config files for “APT pinning”.
 
 If you haven’t set up Raspbian 9, just dump the current Raspbian image to SDcard (for the record I used version 2018-03-13-raspbian-stretch-lite)
 
 
-## Setup Raspbian ##
+## Setup IoT.js on Raspbian ##
 
 Boot your Pi.  To keep track of changes in /etc/, let’s install etckeeper:
 
@@ -21,7 +21,7 @@ Upgrade current packages:
 ```sh
 sudo apt-get upgrade
 sudo apt-get dist-upgrade
-``
+```
 
 Declare the current release as default source:
 
@@ -70,7 +70,7 @@ iotjs:
         -10 http://raspbian.raspberrypi.org/raspbian buster/main armhf Packages
 ```
 
-## Let’s install it: ##
+Let’s install it:
 
 ```sh
 sudo apt-get install iotjs
