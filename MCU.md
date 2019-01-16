@@ -42,7 +42,6 @@ but it can be used for other boards without analog like RaspberryPi
 and use potentiometer as "hardware threshold").
 
 
-
 ## RGB LAMP: ON ESP8266 ##
 
 Developing webthing on Arduino APIs or compatible platforms
@@ -141,6 +140,30 @@ make nuttx/devel
 make iotjs/devel # Enable IoT.js on 2d build
 ```
 
+
+### STM32F7 (IN PROGRESS) ###
+
+Basic [[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
+
+Usage:
+
+```sh
+mount -t procfs /proc ; ifconfig -a ;
+mkdir /tmp ; mount -t tmpfs /tmp ifdown eth0 ;
+ifconfig eth0 hw 00:80:E1:34:ff:ff; ifconfig ifup eth0; renew eth0;
+ifconfig ping 8.8.8.8 ; ping ifconfig.me 
+cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
+cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
+```
+
+Status:
+
+* TODO
+* https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
+
+
+### ARDUINO ###
+
 Alternatively arduino framework can be used with a couple of fixes:
 
 * https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
@@ -148,7 +171,7 @@ Alternatively arduino framework can be used with a couple of fixes:
 * https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
 
 
-## STATUS: UPSTREAMED ##
+#### STATUS: UPSTREAMED ####
 
 Related Upstreamed contributions:
 
@@ -166,6 +189,11 @@ Possible open tasks:
 
 * TODO: refactor to handle Arduino's WiFi shield too
 * TODO: port iotjs to arduino/ESP and compare performance
+
+
+## RESOURCES ##
+
+* https://bitbucket.org/nuttx/nuttx/pull-requests/818# (ESP)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
