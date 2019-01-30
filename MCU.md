@@ -194,6 +194,7 @@ Possible open tasks:
 ## RESOURCES ##
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/818# (ESP)
+* https://github.com/opendata-stuttgart/sensors-software/issues/33 (Open)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
