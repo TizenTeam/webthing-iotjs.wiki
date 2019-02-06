@@ -45,3 +45,10 @@ Stopping webthingnode_web_1 ... done
 ## Misc ##
 
 * https://gitlab.com/webthings/all-webthings/tree/master/webthings/system-resources
+
+
+## Adapter ##
+
+* https://github.com/xoseperez/espurna/issues/1506
+* https://github.com/xoseperez/espurna/wiki/RESTAPI
+
