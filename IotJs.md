@@ -69,7 +69,7 @@ sudo sync
 sudo apt-get update -y
 sudo apt-get install -y gnupg
 cat /etc/os-release
-distro="Debian_9.0" # TODO: or adapt to supported OS
+distro="Debian_9.0" # TODO: or adapt to supported OS using: lsb_release
 url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
 file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
 echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
