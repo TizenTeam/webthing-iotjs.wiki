@@ -431,16 +431,26 @@ I suggest to start making them for supported Node.js and then port to IoT.js (in
 * https://github.com/dbridges/bmp085-sensor/pull/7# (Review)
 
 * https://github.com/TizenTeam/bh1750
-* https://github.com/miroRucka/bh1750/pull/17# (Review)
+* https://github.com/miroRucka/bh1750/pull/17# (Merged)
+* https://github.com/miroRucka/bh1750/issues/20# (Open)
 
 While node needs an external module:
 
 * https://www.npmjs.com/package/i2c
-* https://github.com/kelly/node-i2c/issues/90
+* https://github.com/kelly/node-i2c/issues/90# (Open)
 
-Usage on Linux:
+Usage on GNU/Linux (here Raspbian):
 
 ```sh
+sudo apt-get install i2c-tools make git
+sudo raspi-config # Enable i2c
+lsmod  | grep i2c
+# i2c_bcm2835            16384  0
+# i2c_dev                16384  0
+ls -l /dev/i2c* || sudo reboot
+
+sudo /usr/sbin/i2cdetect -y 1
+
 git clone --recursive https://github.com/rzr/generic-sensors-lite
 make -C generic-sensors-lite runtime=iotjs run
 # (...)
@@ -531,6 +541,7 @@ For the record following repos were used:
 * https://developer.artik.io/documentation/artik/tutorials/sensor-tutorial.html# ARTIK Sensor Board
 * https://developer.artik.io/forums/t/artik-0530-and-i2c/5059# Support hints
 * https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/ARTIK-053_Dev_Brd_UG_V0.17_4-6-17.pdf# Pinout
+* https://github.com/kelly/node-i2c/issues/90# (TODO)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
