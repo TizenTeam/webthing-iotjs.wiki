@@ -148,9 +148,9 @@ Basic [[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
 Usage:
 
 ```sh
-mount -t procfs /proc ; ifconfig -a ;
-mkdir /tmp ; mount -t tmpfs /tmp ifdown eth0 ;
-ifconfig eth0 hw 00:80:E1:34:ff:ff; ifconfig ifup eth0; renew eth0;
+mount -t procfs /proc ; mkdir /tmp ; mount -t tmpfs /tmp ; df
+ifconfig ; ifdown eth0 ; ifconfig eth0 hw 00:80:E1:34:ff:ff; 
+ifconfig ifup eth0; renew eth0; ifconfig
 ifconfig ping 8.8.8.8 ; ping ifconfig.me 
 cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
 cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
