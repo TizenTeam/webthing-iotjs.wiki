@@ -51,4 +51,3 @@ Stopping webthingnode_web_1 ... done
 
 * https://github.com/xoseperez/espurna/issues/1506
 * https://github.com/xoseperez/espurna/wiki/RESTAPI
-
