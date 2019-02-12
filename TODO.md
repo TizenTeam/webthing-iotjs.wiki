@@ -49,5 +49,19 @@ Stopping webthingnode_web_1 ... done
 
 ## Adapter ##
 
-* https://github.com/xoseperez/espurna/issues/1506
+* https://github.com/xoseperez/espurna/issues/1506 (Open)
 * https://github.com/xoseperez/espurna/wiki/RESTAPI
+
+
+## XR ##
+
+Demos:
+
+* https://social.samsunginter.net/@rzr/101564201618024415
+* https://glitch.com/~gulliver-webxr-iot
+* http://gulliver.eu.org/calendrier:2019:02:09
+
+Ideas
+
+* visualize opensensemap's sensors
+* generic 3d browser
