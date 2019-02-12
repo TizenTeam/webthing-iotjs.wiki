@@ -50,7 +50,7 @@ and how to replicate the "notification" service, here demonstrated as proof of [
 
 ## MASTODON-LITE: ##
 
-Originally when I discovered IoT.js's HTTPS module,
+Originally when I discovered [[IoTjs]]'s HTTPS module,
 I made a simple command line client to post to the Mastodon social network:
 
 * https://github.com/rzr/mastodon-lite
@@ -70,7 +70,8 @@ Steps are explained on related project's README file:
 
 ### USING MASTODON-LITE WITH IOTJS: ###
 
-First, you need to install [[IotJs]] runtime, on supported OS (GNU/Linux, [[TizenRT]] etc) 
+First, you need to install [[IotJs]] runtime,
+on supported OS (GNU/Linux, [[TizenRT]] etc) 
 then try the example from mastodon-lite project mentionned above:
 
 ```sh
