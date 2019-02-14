@@ -1,3 +1,17 @@
+## MQTT ##
+
+IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
+
+* https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22
+
+Then it could be a good exercise to port nanomsg to IoT.js, and then make an adapter for moziot,
+the other simpler approach is to use nodejs (I can share ported code ask me)
+
+And then next one can try to do a RUST version:
+
+* https://github.com/hobinjk/mqtt-adapter/issues/2 (Open)
+
+
 ## Python ##
 
 Compare performance to python and uPy
@@ -67,11 +81,3 @@ Ideas
 * generic 3d browser
 
 
-## MQTT Support ##
-
-IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
-
-* https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22
-
-Then it could be a good exercise to port nanomsg to IoT.js, and then make an adapter for moziot,
-the other simpler approach is to use nodejs (I can share ported code ask me)
