@@ -65,3 +65,13 @@ Ideas
 
 * visualize opensensemap's sensors
 * generic 3d browser
+
+
+## MQTT Support ##
+
+IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
+
+* https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22
+
+Then it could be a good exercise to port nanomsg to IoT.js, and then make an adapter for moziot,
+the other simpler approach is to use nodejs (I can share ported code ask me)
