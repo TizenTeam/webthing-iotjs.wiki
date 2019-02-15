@@ -520,6 +520,8 @@ ToDo:
 
 Check hints at:
 
+[![color](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg?cb=1549557627)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Color")
+
 * https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem
 * https://social.samsunginter.net/@rzr/101564201618024415
 
