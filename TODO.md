@@ -1,3 +1,7 @@
+# TODO #
+
+Work in progress to be documented in separate pages.
+
 ## MQTT ##
 
 IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
@@ -11,8 +15,26 @@ And then next one can try to do a RUST version:
 
 * https://github.com/hobinjk/mqtt-adapter/issues/2 (Open)
 
+[![mqtt](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/preview_cards/images/000/004/349/original/031ec08b4344e8e7.jpeg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22 "MQTT")
 
-## Python ##
+
+## XR ##
+
+Demos:
+
+* https://social.samsunginter.net/@rzr/101564201618024415
+* https://glitch.com/~gulliver-webxr-iot
+* http://gulliver.eu.org/calendrier:2019:02:09
+
+Ideas
+
+* visualize opensensemap's sensors
+* generic 3d browser
+
+
+
+
+## PYTHON ##
 
 Compare performance to python and uPy
 
@@ -21,7 +43,7 @@ Compare performance to python and uPy
 * https://github.com/mozilla-iot/webthing-upy
 
 
-## Docker compose ##
+## DOCKER COMPOSE ##
 
 Or if using docker-compose:
 
@@ -50,34 +72,21 @@ Stopping webthingnode_web_1 ...
 Stopping webthingnode_web_1 ... done
 ```
 
-## Windows ##
+## WINDOWS ##
 
 * Use docker on windows or try WSL:
   * https://docs.microsoft.com/en-us/windows/wsl/install-win10
 
 
-## Misc ##
 
-* https://gitlab.com/webthings/all-webthings/tree/master/webthings/system-resources
-
-
-## Adapter ##
+## ADAPTER ##
 
 * https://github.com/xoseperez/espurna/issues/1506 (Open)
 * https://github.com/xoseperez/espurna/wiki/RESTAPI
 
 
-## XR ##
 
-Demos:
+## MISC ##
 
-* https://social.samsunginter.net/@rzr/101564201618024415
-* https://glitch.com/~gulliver-webxr-iot
-* http://gulliver.eu.org/calendrier:2019:02:09
-
-Ideas
-
-* visualize opensensemap's sensors
-* generic 3d browser
-
+* https://gitlab.com/webthings/all-webthings/tree/master/webthings/system-resources
 
