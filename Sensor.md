@@ -516,6 +516,12 @@ ToDo:
 * https://github.com/Samsung/TizenRT/issues/322
 * https://github.com/Samsung/TizenRT/issues/480
 
+### COLOR SENSOR ###
+
+Check hints at:
+
+* https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem
+* https://social.samsunginter.net/@rzr/101564201618024415
 
 ## STATUS: UPSTREAMING ##
 
