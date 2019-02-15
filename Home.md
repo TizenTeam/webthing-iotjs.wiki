@@ -514,17 +514,6 @@ Success was reported by installing WSL's Ubuntu on top of Windows 10, firewall m
 Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
 
 
-## EXAMPLE ##
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
-
-See [[Sensor]] page for more
-
-
 ### USING NODEJS: ###
 
 Generic code is also compatible with nodejs, 
@@ -537,7 +526,17 @@ or provide wrappers, to be tracked:
 * https://github.com/tizenteam/bh1750
 
 
-### EXTRA: ###
+## EXAMPLE ##
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
+
+See [[Sensor]] page for more
+
+## EXTRA: ##
 
 Here are [[Extra]] hints for demos parts not specific to IoT.js:
 
