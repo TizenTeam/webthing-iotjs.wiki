@@ -15,7 +15,7 @@ And then next one can try to do a RUST version:
 
 * https://github.com/hobinjk/mqtt-adapter/issues/2 (Open)
 
-[![mqtt](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/preview_cards/images/000/004/349/original/031ec08b4344e8e7.jpeg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22 "MQTT")
+[![mqtt](http://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-22-638.jpg?cb=1549557034)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22 "MQTT")
 
 
 ## XR ##
