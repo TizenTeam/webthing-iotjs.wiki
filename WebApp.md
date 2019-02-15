@@ -66,6 +66,12 @@ Used repository:
 [![screenshot](https://raw.githubusercontent.com/rzr/webthings-webapp/master/docs/screenshot.png)](https://player.vimeo.com/video/285833060#webthings-samsung-internet-20180629rzr "webthings-samsung-internet-20180629rzr")
 
 
+## NOTES ##
+
+cd ~/
+
+https://github.com/TizenTeam/gateway/commit/a0fbcdcc7a62d23d7b3430d4e8d5007a0d71133e.patch
+
 ## RESOURCES: ##
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
