@@ -222,6 +222,8 @@ More details explained in this blog post:
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
+[![adapters](http://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-23-638.jpg?cb=1549557034)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/23 "adapters")
+
 
 ### REBUILD MOZILLA IOT GATEWAY ON GNU/LINUX: ###
 
