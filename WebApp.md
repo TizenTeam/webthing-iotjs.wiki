@@ -68,9 +68,9 @@ Used repository:
 
 ## NOTES ##
 
-cd ~/
+Apply this patch for passing token: (TODO)
 
-https://github.com/TizenTeam/gateway/commit/a0fbcdcc7a62d23d7b3430d4e8d5007a0d71133e.patch
+* https://github.com/TizenTeam/gateway/commit/a0fbcdcc7a62d23d7b3430d4e8d5007a0d71133e.patch
 
 ## RESOURCES: ##
 
