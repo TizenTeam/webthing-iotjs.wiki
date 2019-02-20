@@ -390,6 +390,22 @@ Related:
 * https://github.com/EnotionZ/gpio/pull/53
 
 
+## COLOR SENSOR ##
+
+A good example to practice is this color sensor kit that provide a simulator 
+and also a driver for I2C TCS34725 sensor.
+
+* https://www.npmjs.com/package/color-sensor-js
+* https://github.com/rzr/color-sensor-js
+
+[![color](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg?cb=1549557627)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Color")
+
+More hints shared at:
+
+* https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem
+* https://social.samsunginter.net/@rzr/101564201618024415
+
+
 ## GENERIC SENSORS: ##
 
 Note: It's possible to use I2C sensors on IoT.js
@@ -516,14 +532,6 @@ ToDo:
 * https://github.com/Samsung/TizenRT/issues/322
 * https://github.com/Samsung/TizenRT/issues/480
 
-### COLOR SENSOR ###
-
-Check hints at:
-
-[![color](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg?cb=1549557627)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Color")
-
-* https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem
-* https://social.samsunginter.net/@rzr/101564201618024415
 
 ## STATUS: UPSTREAMING ##
 
