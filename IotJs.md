@@ -235,6 +235,11 @@ It will just log some environment info:
 
 Once you have verified IoT.js, then you can try to run WebThings as explained in the [[Home]] page.
 
+If looking for a simpler module check: 
+
+* https://www.npmjs.com/package/iotjs-express
+* https://github.com/rzr/iotjs-express
+
 
 ## STATUS AND TODO: ##
 
