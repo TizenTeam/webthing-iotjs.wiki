@@ -563,6 +563,7 @@ So for now consider this master branch stable.
 * Support Tizen
   * Enable testing:
   * https://github.com/mozilla-iot/webthing-tester
+* Use module: https://www.npmjs.com/package/iotjs-express
 
 
 ## RESOURCES: ##
