@@ -227,7 +227,9 @@ Note that If IoT.js should be downsized for ESP8266, maybe ESP32 could be consid
 Other devices supported by IoT.js can be considered too, such as ARTIK05x (on TizenRT)
 
 Tizen RT: A Lightweight RTOS Platform for Low-End IoT Devices from Samsung Open Source Group
-Standalone Tizen WebApp
+
+
+## Standalone Tizen WebApp ##
 
 Finally as a bonus chapter, while hacking on Tizen TM1, I made a standalone app that can login to Mozilla gateway and browse resources.
 
@@ -246,6 +248,10 @@ Feel free to contribute, for debugging purposes this URL can also be used
 https://tizenteam.github.io/webthings-webapp/
 
 More details on this experiment at https://github.com/rzr/webthings-webapp.
+
+[![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://vimeo.com/273037442#webthing-esp8266-webapp-20180602rzr "webthing-esp8266-webapp-20180602rzr")
+
+[![webthing-webapp-pwa-20180629rzr](https://i.vimeocdn.com/video/710493435.jpg)](https://player.vimeo.com/video/277663462#webthing-webapp-pwa-20180629rzr# "webthing-webapp-pwa-20180629rzr")
 
 
 ## Further Reading ##
