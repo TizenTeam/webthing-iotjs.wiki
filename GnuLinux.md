@@ -270,3 +270,7 @@ SOSCON 2016 JerryScript from Samsung Open Source Group
 
 Source: https://s-opensource.org/2018/06/21/webthing-iotjs/
 
+
+## LICENSE ##
+
+* https://creativecommons.org/licenses/by-sa/4.0/
