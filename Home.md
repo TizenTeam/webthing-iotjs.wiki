@@ -232,6 +232,24 @@ iotjs example/multiple-things
 ```
 
 
+## EXAMPLE: ##
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
+
+[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
+
+See [[Sensor]] page for more
+
+
+## SUPPORT: ##
+
+#### WEBTHINGS-IOTJS ON TIZENRT: ####
+
+Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
+
+
 #### WEBTHING-IOTJS ON RASPBIAN: ####
 
 Raspbian is a fork of Debian OS recompiled for Raspberry Pi, check [[IoTjs]] to install IoT.js,
@@ -249,13 +267,6 @@ More details how to run or rebuild IoT.js at:
 * https://s-opensource.org/2018/04/20/iot-js-landed-raspbian/
 
 
-#### WEBTHING-IOTJS ON DOCKER: ###
-
-For developer convenience previous instructions are also verified in a container too, check [[Docker]] page.
-
-It was tested on ARTIK530 or 710.
-
-
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
 
 You can also try a blinky example on Intel Edison (x86) on Jubilinux (a community Debian port)
@@ -268,19 +279,21 @@ For reference the simplest thing was used as base to manage GPIO (as output):
 [![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
 
-#### WEBTHINGS-IOTJS ON WINDOWS ####
+#### WEBTHING-IOTJS ON DOCKER: ###
+
+For developer convenience previous instructions are also verified in a container too, check [[Docker]] page.
+
+It was tested on ARTIK530 or 710.
+
+
+#### WEBTHINGS-IOTJS ON WINDOWS: ####
 
 Success was reported by installing WSL's Ubuntu on top of Windows 10, firewall might be disabled to connect from outside gateway:
 
 * https://docs.microsoft.com/en-us/windows/wsl/install-win10
 
 
-### IOTJS ON TIZENRT: ###
-
-Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
-
-
-### USING NODEJS: ###
+#### WEBTHINGS-IOTJS WITH NODEJS: ####
 
 Generic code is also compatible with nodejs, 
 and IO modules ([[Sensor]]) can be stubbed.
@@ -291,16 +304,6 @@ or provide wrappers, to be tracked:
 * https://github.com/TizenTeam/GpiO
 * https://github.com/tizenteam/bh1750
 
-
-## EXAMPLE ##
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
-
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
-
-See [[Sensor]] page for more
 
 ## EXTRA: ##
 
