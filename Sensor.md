@@ -392,11 +392,16 @@ Related:
 
 ## COLOR SENSOR ##
 
-A good example to practice is this color sensor kit that provide a simulator 
+A good example to practice is this color sensor kit that provides a simulator 
 and also a driver for I2C TCS34725 sensor.
 
 * https://www.npmjs.com/package/color-sensor-js
-* https://github.com/rzr/color-sensor-js
+* https://github.com/samsunginternet/color-sensor-js
+
+It should work with Adafruit RGB Color Sensor with IR Filter and White LED - TCS34725 [ADA1334] :
+
+* https://www.amazon.com/Adafruit-Color-Sensor-Filter-White/dp/B00OKCRU5M/ref=rzr-21#
+
 
 [![color](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg?cb=1549557627)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Color")
 
