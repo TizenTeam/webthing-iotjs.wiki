@@ -240,6 +240,14 @@ More info about this device:
 * https://www.artik.io/modules/artik-710/
 * https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/ (TODO)
 
+### MISC ###
+
+#### ARM64 ####
+
+Check arm64v8/node:carbon support:
+
+  * https://stackoverflow.com/questions/52988216/why-npm-install-fails-in-armv7-docker-image-when-installing-package-globally
+  * https://stackoverflow.com/questions/52196518/could-not-get-uid-gid-when-building-node-docker
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
