@@ -1,5 +1,10 @@
 # How to Run IoT.js on the Raspberry PI 0 #
 
+Article originaly published at:
+
+* https://s-opensource.org/
+* https://js.foundation/blog/2018/03/22/how-to-run-iot-js-on-the-raspberry-pi-0
+
 IoT.js is a lightweight JavaScript platform for building Internet of Things devices; this article will show you how to run it on a few dollars worth of hardware. The First version of it was released last year for various platforms including Linux, Tizen, and NuttX (the base of Tizen:RT). The Raspberry Pi 2 is one of the reference targets, but for demo purposes we also tried to build for the Raspberry Pi Zero, which is the most limited and cheapest device of the family. The main difference is the CPU architecture, which is ARMv6 (like the Pi 1), while the Pi 2 is ARMv7, and the Pi 3 is ARMv8 (aka ARM64).
 
 IoT.js upstream uses a python helper script to crossbuild for supported devices, but instead of adding support to new device I tried to build on the device using native tools with cmake and the default compiler options; it simply worked! While working on this, I decided to package iotjs for debian to see how well it will support other architectures (MIPS, PPC, etc), we will see.
@@ -102,13 +107,14 @@ cd iotjs
 sudo debi
 ```
 
-On the Pi 0, it took less than 30 minutes over NFS for this to finish. If you want to learn more you can follow similar instructions for building IoTivity on ARTIK;
+On the [[RaspberryPi]] 0, it took less than 30 minutes over NFS for this to finish.
+If you want to learn more you can follow similar instructions for building IoTivity on ARTIK;
 it might be slower, but it will extend life span of your SD Cards.
 
 
 ## Build on a Virtual Machine ##
 
-A faster alternative that’s somewhere between building on the device and setting up a cross build environment (which always has a risk of inconsistencies) is to rebuild IoT.js with QEMU, Docker, and binfmt.
+A faster alternative that’s somewhere between building on the device and setting up a cross build environment (which always has a risk of inconsistencies) is to rebuild IoT.js with QEMU, [[Docker]], and binfmt.
 
 First install docker (I used 17.05.0-ce and 1.13.1-0ubuntu6), then install the remaining tools:
 
