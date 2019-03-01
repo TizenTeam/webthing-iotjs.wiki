@@ -6,31 +6,48 @@ Originaly published at:
 
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
+
 ## Connecting sensors to Mozilla’s IoT Gateway ##
 
-Here is a 1st post about Mozilla’s IoT effort, and specifically the gateway project which is illustrating “Web Of Things” concept to create a decentralized Internet of Things, using Web technologies.
+Here is am updated post about our first Mozilla’s IoT efforts, the generic sensor adapter
+and specifically the gateway project which is illustrating "Web Of Things" 
+concept to create a decentralized Internet of Things, using Web technologies.
 
-Today we will focus on the gateway, as it is the core component of the whole framework. Version 0.4.0 was just released, so you can try it your own on Raspberry Pi 3.
+Today we will focus on the gateway, as it is the core component of the whole framework.
+Version 0.7.0 was released on begining of 2019,
+so you can try it your own on Raspberry Pi 3
+(but 1st version adapter was supporting 0.4.0 and later)
 
-The Raspberry Pi 3 is the reference platform, but it should be possible to port to other single board computers (supporting [[GnuLinux]] like ARTIK, etc).
+The Raspberry Pi 3 is the reference platform,
+but it should be possible to port to other single board computers (supporting [[GnuLinux]] like ARTIK, etc).
 
-The post will explain how to get started and how to establish basic automation using I2C sensors and actuators on gateway’s device (without any cloud connectivity).
+The post will explain how to get started and how to establish basic automation using I2C sensors 
+and actuators on gateway’s device (without any cloud connectivity).
 
 To get started, first install the gateway according to these straightforward instructions:
+
+* https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr
 
 
 ### Prepare SD Card ###
 
-You need to download the Raspbian based gateway-0.4.0.img.zip (1GB archive) and dump it to SD card (2.6GB min).
+You need to download the Raspbian based image "gateway-0.7.0.img.zip" (1GB archive) and dump it to SD card (2.6GB min TODO).
 
 ```sh
 lsblk # Identify your sdcard adapter ie:
 disk=/dev/disk/by-id/usb-Generic-TODO
-url=https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
-wget -O- $url | funzip | sudo dd of=$disk bs=8M oflag=dsync
 
-If you only want to use the gateway and not hack on it, you can skip this next part which enables a developer shell though SSH.  However, if you do want access to a developer shell, mount the 1st partition called “boot” (you may need to replug your SD card adapter) and add a file to enable SSH:
+version="0.7.0"
+url=https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.7.0.img.zip
+sudo apt-get install sudo wget unzip
+wget -O- "$url" | funzip | sudo dd of=$disk bs=8M oflag=dsync
+```
 
+TODO: 
+
+If you only want to use the gateway and not hack on it, you can skip this next part which enables a developer shell though SSH.
+However, if you do want access to a developer shell, mount the 1st partition called “boot” (you may need to replug your SD card adapter) and add a file to enable SSH:
+```sh
 sudo touch /media/$USER/boot/ssh
 sudo umount /media/$USER/*
 ```
@@ -53,16 +70,19 @@ sudo apt-get install etckeeper
 sudo passwd pi
 ```
 
+TODO
+
+
 ### Logging in ###
 
 You should now be able to access the web server, which is running on port 8080 (earlier version used 80):
 
-http://gateway.local:8080/
+http://gateway.local/
 
 It will redirect you to a page to configure wifi:
 
 ```sh
-URL: http://gateway.local:8080/
+URL: http://gateway.local/
 Welcome
 Connect to a WiFi network?
 FreeWifi_secure
@@ -74,7 +94,7 @@ OpenBar
 
 We can skip it for now:
 
-URL: http://gateway.local:8080/connecting
+URL: http://gateway.local/connecting
 WiFi setup skipped
 The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
 Skip
@@ -151,6 +171,7 @@ Save
 Then press “Done” at bottom.
 
 From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.
+
 
 ### Sensing Reality ###
 
@@ -256,6 +277,30 @@ To get value updated in the UI, they need to turned on first (try again if you f
 A GPIO adapter can be also used for actuators, as shown in this demo video.
 
 If you have other sensors, check if the community has shared a JS driver, and please let me know about integrating new sensors drivers in generic-sensors-lite
+
+## RESOURCES: ##
+
+* https://web.archive.org/web/20180928033135/https://en.wikipedia.org/wiki/Web_of_Things
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
+* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/tree/0.4.0
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik
+* https://web.archive.org/web/20180928033135/https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4
+* https://web.archive.org/web/20180928033135/https://iot.mozilla.org/gateway/
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/raspbian
+* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/pi
+* https://web.archive.org/web/20180928033135/https://en.wikipedia.org/wiki/Multicast_DNS
+* https://web.archive.org/web/20180928033135/https://w3c.github.io/sensors/
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/iotjs
+* https://web.archive.org/web/20180928033135/https://github.com/rzr/generic-sensors-lite
+* https://web.archive.org/web/20180928033135/https://www.npmjs.com/package/generic-sensors-lite
+* https://web.archive.org/web/20180928033135/https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/pull/886
+* https://web.archive.org/web/20180928033135/https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14
+* https://web.archive.org/web/20180928033135/https://www.gearbest.com/development-boards/pp_70483.html?vip=964144
+* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/addon-list/pull/54
+* https://web.archive.org/web/20180928033135/https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+* https://web.archive.org/web/20180928033135/https://github.com/rzr/generic-sensors-lite
 
 
 ## LICENSE ##
