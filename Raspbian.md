@@ -1,6 +1,13 @@
 # IoT.js landed in Raspbian #
 
-Following previous efforts to deploy iotjs on Raspberry Pi 0, I am happy to announce that [[IoTjs]] 1.0 landed in Debian, and was sync’d to Raspbian for ArmHF and Ubuntu as well.
+Article originaly published at:
+
+* https://s-opensource.org/
+
+
+Following previous efforts to deploy iotjs on [[RaspberryPi]] 0,
+I am happy to announce that [[IoTjs]] 1.0 landed in Debian,
+and was sync’d to Raspbian for ArmHF and Ubuntu as well.
 
 While the package is targeting the next distro release, it can be easily installed on current versions by adding a couple of config files for “APT pinning”.
 
@@ -37,7 +44,7 @@ Then add a repo file for the next release:
 cat /etc/apt/sources.list | sed 's/stretch/buster/g' | sudo tee /etc/apt/sources.list.d/raspi-buster.list
 ```
 
-Unless you want to test the upcoming release, it maybe be safer to avoid upgrading all packages yet.  In other words, we prefer that only iotjs should be available from this “not yet supported” repo.
+Unless you want to test the upcoming release, it maybe be safer to avoid upgrading all packages yet.  In other words, we prefer that only [[IotJs]] should be available from this “not yet supported” repo.
 
 ```sh
 cat<<EOT | sudo tee /etc/apt/preferences.d/raspi-buster.pref
