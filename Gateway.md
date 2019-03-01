@@ -248,7 +248,7 @@ Install is done, now go back to [configuration](https://github.com/TizenTeam/web
 
 ### REBUILD MOZILLA IOT GATEWAY ON DOCKER: ###
 
-While developing I made my own docker file:
+While developing I made my own [[Docker]] file:
 
 * [Dockerfile](https://github.com/TizenTeam/webthing-node/blob/sandbox/rzr/devel/artik/master/Dockerfile#TODO)
 
@@ -369,7 +369,7 @@ Related:
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
 
-* TODO: This part is not ready consider to run on regular desktop or reference hardware (RasPi)
+* TODO: This part is not ready consider to run on regular desktop or reference hardware ([[RasberryPi]])
 
 ```sh
 sudo="sudo"
