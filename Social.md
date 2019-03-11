@@ -14,7 +14,7 @@ W3C published a "Activity Pub" specification,
 it was then implemented into Mastodon FLOSS
 (also GNUsocial, StatusNet ...), this is what is going to be explained.
 
-But if you don't know about it you're welcome to join now and practice it (ping @rzr@social.samsunginter.net):
+But if you don't know about it you're welcome to join now and practice it (ping @TizenHelper):
 
 * https://joinmastodon.org/
 * https://en.wikipedia.org/wiki/Mastodon_(software)
@@ -98,7 +98,7 @@ Run again it will list online activities in JSON format.
 Run it with a message as first argument then it will post a public message to the web:
 
 ```sh
-iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThings hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @rzr@social.samsunginter.net'
+iotjs example 'https://github.com/rzr/webthing-iotjs/wiki/Social# #WebOfThings hints for #Social #IoT using #IoTjs @Mastodon @Mozilla #WebThing cc: @TizenHelper'
 ```
 
 Message also published:
@@ -233,7 +233,7 @@ Expected to be printed in node's shell:
 
 ```sh
 NODE_PATH=. node example/mastodon-thing
-@rzr@mastodon.social 's plants are drying (42) ! Can neighboor @rzr@social.samsunginter.net water them ?
+@rzr@mastodon.social 's plants are drying (42) ! Can neighboor @TizenHelper water them ?
 ```
 
 And message posted to the WWW:
