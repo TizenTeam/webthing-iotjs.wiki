@@ -246,7 +246,7 @@ sudo apt-get install i2c-tools # TODO
 
 TODO : add
 
- Generic Sensors 0.0.6 
+Generic Sensors 0.0.6 
  
 
 Until sensors adapter is officially supported by the mozilla iot gateway, you’ll need to install it on the device (and rebuild dependencies on the target) using:
