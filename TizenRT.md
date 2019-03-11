@@ -109,6 +109,21 @@ Before you start you should have:
 * The basic idea of flashing software onto a microprocessor board.
 
 
+### TODO: PIN VERSIONS ###
+
+Test tagged version
+
+```shell
+project="tizenrt"
+url="https://github.com/tizenteam/tizenrt"
+branch="webthing-iotjs/master"
+
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+make setup # Will install tools (on debian based OS) # ToDo adapt for others
+make -C rules/webthing-iotjs demo extra_dir=/tmp/$USER/$PWD
+```
+
+
 ### SETUP: ###
 
 Create your workspace directory and *cd* to it.
@@ -289,6 +304,17 @@ References:
 * https://github.com/Samsung/TizenRT/pull/2319# (Merged)
 
 
+## DOCKER: (IN PROGRESS) ##
+
+```sh
+project="tizenrt"
+url="https://github.com/tizenteam/tizenrt"
+branch="sandbox/rzr/webthing/master"
+git clone --recursive --depth 1 -b "$branch" "$url" ; cd "$project"
+# docker-compose up # TODO
+docker build -t tizenrt-webthing-iotjs .
+```
+
 ## TODO: ##
 
 ### I/O: ###
@@ -309,7 +335,7 @@ Check and fix I2C, ADC, SPI support:
 ## STATUS: ##
 
 * https://github.com/Samsung/TizenRT/pull/2360# (Merged)
-
+* https://github.com/Samsung/TizenRT/pull/2018# (Open)
 
 ## MORE RESOURCES: ###
 
