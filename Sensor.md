@@ -120,13 +120,18 @@ Then add each resources:
 * RedLed : 26 as ouput
 * GreenLed : 19 as output
 * BlueLed : 13 as output
-* ButtonSensor is GPIO "11" in input
+* ButtonSensor is GPIO "11" in input (active low)
 
 Input GPIO need an extra configuration using BCM tool:
 
-  sudo apt-get install wiringpi
-  gpio -g mode 11 up 
-
+```sh
+sudo cat /sys/kernel/debug/gpio
+#|  gpio-11  (                    |sysfs               ) in  lo IRQ
+sudo apt-get install wiringpi
+gpio -g mode 11 up 
+sudo grep 'gpio-11' /sys/kernel/debug/gpio
+#| gpio-11  (                    |sysfs               ) in  hi IRQ
+```
 
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
@@ -256,7 +261,7 @@ I used it on a Raspberry Pi using node, but it should work on any other device.
 
 For the record I used this Flex PiHat, and modified it to plug additional sensor in (clap):
 
-Setup isshould be done using the WebUI:
+Setup should be done using the WebUI:
 
 * http://gateway.local:8080/settings/addons# Configure
 * http://gateway.local:8080/settings/addons/config/gpio-adapter
