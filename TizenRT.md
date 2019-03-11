@@ -337,6 +337,7 @@ Check and fix I2C, ADC, SPI support:
 * https://github.com/Samsung/TizenRT/pull/2360# (Merged)
 * https://github.com/Samsung/TizenRT/pull/2018# (Open)
 
+
 ## MORE RESOURCES: ###
 
 * https://www.artik.io/
