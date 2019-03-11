@@ -67,6 +67,32 @@ Used repository:
 [![screenshot](https://raw.githubusercontent.com/rzr/webthings-webapp/master/docs/screenshot.png)](https://player.vimeo.com/video/285833060#webthings-samsung-internet-20180629rzr "webthings-samsung-internet-20180629rzr")
 
 
+## GATEWAY ##
+
+It should be configured to allow third party application:
+
+For example for:
+
+* https://webthings-webapp.samsunginter.net
+
+
+```
+tail /home/pi/mozilla-iot/gateway/src/models/oauthclients.ts
+
+// (...)
+
+oauthClients.register(
+  new ClientRegistry(new URL('https://webthings-webapp.samsunginter.net'), 'webapp-token',
+                     'WebApp Token Service',
+		     'webthings-webapp.samsunginter.net',
+                     '/things:readwrite'));
+
+export default oauthClients;
+
+
+```
+
+
 ### XR ###
 
 As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
@@ -97,3 +123,4 @@ Apply this patch for passing token: (TODO)
 ## LICENSE ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
+* URL: https://github.com/rzr/webthing-iotjs/wiki/WebApp
