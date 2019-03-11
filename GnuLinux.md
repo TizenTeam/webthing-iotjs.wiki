@@ -2,10 +2,8 @@
 
 * Originally posted at:
 
-https://web.archive.org/web/20181010152506/https://s-opensource.org/2018/06/21/webthing-iotjs/
-
-
-https://web.archive.org/web/20181010152518im_/https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif
+  * https://web.archive.org/web/20181010152506/https://s-opensource.org/2018/06/21/webthing-iotjs/
+  * https://web.archive.org/web/20181010152518im_/https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif
 
 ## Connect webthings devices to gateway ##
 
