@@ -34,13 +34,16 @@ To get started, first install the gateway according to these straightforward ins
 You need to download the Raspbian based image "gateway-0.7.0.img.zip" (1GB archive) and dump it to SD card (2.6GB min TODO).
 
 ```sh
-lsblk # Identify your sdcard adapter ie:
-disk=/dev/disk/by-id/usb-Generic-TODO
+
+sudo apt-get install sudo wget unzip file
 
 version="0.7.0"
-url=https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.7.0.img.zip
-sudo apt-get install sudo wget unzip
-wget -O- "$url" | funzip | sudo dd of=$disk bs=8M oflag=dsync
+url="https://github.com/mozilla-iot/gateway/releases/download/${version}/gateway-${version}.img.zip"
+
+lsblk # Identify your sdcard adapter ie:
+dev=/dev/disk/by-id/usb-Generic-TODO
+
+sudo sync && file "$dev" && wget -O- "$url" | funzip | sudo dd of="$dev" bs=8M oflag=dsync && sync
 ```
 
 TODO: 
@@ -58,17 +61,6 @@ Next, install the SD card in your Raspberry PI 3 (Older RPis could work too, par
 
 When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using mDNS (multicast DNS)
 
-```sh
-ping gateway.local
-ssh pi@gateway.local # Raspbian default password for pi user is "raspberry"
-```
-
-Let’s also track local changes to /etc by installing etckeeper, and change the default password.
-
-```sh
-sudo apt-get install etckeeper
-sudo passwd pi
-```
 
 TODO
 
@@ -89,7 +81,7 @@ FreeWifi_secure
 FreeWifi
 OpenBar
 ...
-(skip)
+(Skip)
 ```
 
 We can skip it for now:
@@ -101,14 +93,27 @@ Skip
 
 After a short delay, the user should be able to reconnect to the entry page:
 
-http://gateway.local:8080/
+* http://gateway.local/
 
 The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
+
+ Mozilla IoT
+Welcome
+
+Choose a secure web address for your gateway:
+.mozilla-iot.org
+
+Please keep me updated about new features and contribution opportunities. Privacy Policy
+
+
+"Skip"
+
 
 Then administrator is now welcome to register new users:
 
 ```sh
 URL: http://gateway.local:8080/signup/
+
 Mozilla IoT
 Welcome
 Create your first user account:
@@ -123,8 +128,13 @@ And we’re ready to use it:
 
 ```sh
 URL: http://gateway.local:8080/things
+
 Mozilla IoT
+
 No devices yet. Click + to scan for available devices.
+
+(Menu:)
+
 Things
 Rules
 Floorplan
@@ -136,7 +146,7 @@ Log out
 
 You can start filling your dashboard with Virtual Resources,
 
-First hit the “burger menu” icon, go to settings page, and then go to the addons page.
+First hit the “burger menu” icon, go to "settings" page, and then go to the "addons" page.
 
 Here you can enable a “Virtual Things” adapter:
 
@@ -146,15 +156,16 @@ virtual-things-adapter 0.1.4
 Mozilla IoT Virtual Things Adapter
 by Mozilla IoT
 ```
+    
+Click on "Add" then it will show as "Installing..." until "Added"
+
 
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
 ```sh
 URL: http://gateway.local:8080/settings/adapters
-VirtualThingsAdapter
-virtual-things
-ThingURLAdapter
-thing-url-adapter
+VirtualThingsAdapter (virtual-things)
+ThingURLAdapter (thing-url-adapter)
 ```
 
 You can then go back to the 1st Things page (it’s the first entry in the menu):
@@ -170,7 +181,8 @@ Save
 
 Then press “Done” at bottom.
 
-From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.
+From this point, you can decide to control a virtual lamp from the UI, 
+and even establish some basic rules (second entry in menu) with more virtual resources.
 
 
 ### Sensing Reality ###
@@ -183,7 +195,18 @@ While working on IoT.js‘s modules, I made a “generic-sensors-lite” module 
 
 Before using the mozilla-iot-generic-sensors-adapter, you need to enable the I2C bus on the gateway (version 0.4.0, master has I2C enabled by default).
 
+TODO: ssh
+
+Settings / Developper / Enable SSH
+
+
+
 ```sh
+ssh pi@gateway.local #
+
+pi@gateway.local's password: 
+
+
 sudo raspi-config
 Raspberry Pi Software Configuration Tool (raspi-config)
 5 Interfacing Options Configure connections to peripherals
@@ -205,7 +228,7 @@ Of course you’ll need at least one real sensor attached to the I2C pin of the 
 You can double check if addresses are present on I2C the bus:
 
 ```sh
-sudo apt-get install i2c-tools
+sudo apt-get install i2c-tools # TODO
 /usr/sbin/i2cdetect -y 1
 0 1 2 3 4 5 6 7 8 9 a b c d e f
 00: -- -- -- -- -- -- -- -- -- -- -- -- --
@@ -219,6 +242,12 @@ sudo apt-get install i2c-tools
 ```
 
 ### Install mozilla-iot-generic-sensors-adapter ###
+
+
+TODO : add
+
+ Generic Sensors 0.0.6 
+ 
 
 Until sensors adapter is officially supported by the mozilla iot gateway, you’ll need to install it on the device (and rebuild dependencies on the target) using:
 
@@ -259,13 +288,20 @@ Now we can add those sensors as new things (Save and done buttons):
 
 ```sh
 URL: http://gateway.local:8080/things
+
 Ambient Light Sensor
-Unknown device type
+(Multi Level Sensor)
 Save
+
 Temperature Sensor
-Unknown device type
+(Multi Level Sensor)
+
+Color Sensor
+(Custom thing)
 Save
 ```
+
+Then "Done" button
 
 Then they will appear as:
 
@@ -277,6 +313,29 @@ To get value updated in the UI, they need to turned on first (try again if you f
 A GPIO adapter can be also used for actuators, as shown in this demo video.
 
 If you have other sensors, check if the community has shared a JS driver, and please let me know about integrating new sensors drivers in generic-sensors-lite
+
+
+## MORE ##
+
+
+```sh
+ping gateway.local
+ssh pi@gateway.local # Raspbian default password for pi user is "raspberry"
+ssh: connect to host gateway.local port 22: Connection refused # TODO
+```
+
+Let’s also track local changes to /etc by installing etckeeper, and change the default password.
+
+```sh
+sudo apt-get update
+sudo apt-get install etckeeper
+sudo passwd pi
+sudo passwd 
+sudo apt-get install zile jq screen
+```
+
+Then install [[IoTjs]] and start implementing some webthings
+
 
 ## RESOURCES: ##
 
