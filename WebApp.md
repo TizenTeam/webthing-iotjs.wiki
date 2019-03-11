@@ -82,14 +82,13 @@ tail /home/pi/mozilla-iot/gateway/src/models/oauthclients.ts
 // (...)
 
 oauthClients.register(
-  new ClientRegistry(new URL('https://webthings-webapp.samsunginter.net'), 'webapp-token',
+  new ClientRegistry(new URL('https://webthings-webapp.samsunginter.net'),
+                     'webthings-webapp.samsunginter.net',
                      'WebApp Token Service',
-		     'webthings-webapp.samsunginter.net',
+                     'webthings-webapp.samsunginter.net',
                      '/things:readwrite'));
 
 export default oauthClients;
-
-
 ```
 
 
