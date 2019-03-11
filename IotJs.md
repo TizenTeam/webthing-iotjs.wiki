@@ -137,13 +137,13 @@ iotjs -h
 
 ### INSTALL IOTJS ON RASPBERRY PI: ###
 
-Raspbian is a fork of Debian OS recompiled for Raspberry Pi
+Raspbian is a fork of Debian [[GnuLunix]] OS recompiled for [[RaspberryPi]]
 
-Even if iotjs-1.0 landed in Raspbian:
+Even if iotjs-1.0 landed in [[Raspbian]]:
 
 * http://archive.raspbian.org/raspbian/pool/main/i/iotjs/
 
-We will install IoT.js snapshot package like we did for Debian
+We will install IoT.js snapshot package like we did for [[GnuLinux]] Debian
 but using this repository as source:
 
 * https://dl.bintray.com/rzr/raspbian-9-armhf/
@@ -161,15 +161,14 @@ apt-cache search ${package}
 version=$(apt-cache show "$package" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
-dpkg -s iotjs # Should print a 0.0* version
+dpkg -s iotjs # Should print a 0.0* version (e.g: 0.0+1.0+515+g060bbdd6-0~rzr0+1.0+546+gad1de281)
 
 /usr/bin/iotjs
 # Usage: iotjs [options] {script | script.js} [arguments]
 ```
 
-
-Note: Raspbian 8 or earlier are not supported so you need to setup Raspbian 9 or later.
-Download raspbian 9 image (Raspbian Stretch Lite) at:
+Note: [[Raspbian]] 8 or earlier are not supported so you need to setup [[Raspbian]] 9 or later.
+Download raspbian 9 image ([[Raspbian]] Stretch Lite) at:
 
 * https://www.raspberrypi.org/downloads/raspbian/
 * http://director.downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-10-11/2018-10-09-raspbian-stretch-lite.zip
