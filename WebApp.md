@@ -71,7 +71,7 @@ Used repository:
 
 It should be configured to allow third party application:
 
-``
+```
 app_url="https://$username.mozilla-iot.org/"
 token_name="$username.mozilla-iot.org"
 secrect="$token_name"
@@ -98,7 +98,6 @@ For example:
 Resources:
 
 * https://github.com/mozilla-iot/wiki/wiki/Running-OAuth-Locally
-
 
 
 ### XR ###
