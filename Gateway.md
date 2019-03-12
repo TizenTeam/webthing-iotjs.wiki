@@ -624,6 +624,7 @@ wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
 
+
 ## TODO ##
 
 * https://github.com/mozilla-iot/thing-url-adapter
@@ -642,6 +643,7 @@ npm install @abandonware/bluetooth-hci-socket
 * https://github.com/noble/noble/issues/805# (Status: Open)
 * https://github.com/abandonware/noble/pull/1#
 * https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26
+
 
 ## LICENSE ##
 
