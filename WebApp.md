@@ -115,6 +115,7 @@ More hints to come at:
 * https://github.com/rzr/webthing-iotjs/wiki/WebApp
 * https://github.com/caseyyee/aframe-ui-widgets/pull/17
 * https://github.com/caseyyee/aframe-ui-widgets
+* https://github.com/wmurphyrd/aframe-super-hands-component
 
 
 ## NOTES ##
