@@ -15,6 +15,7 @@ Ideas
 
 
 
+
 ### XR ###
 
 As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
@@ -36,6 +37,12 @@ More hints to come at:
 * https://github.com/mayognaise/aframe-mouse-cursor-component
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
+
+
+## WEBAPP ##
+
+[![webthings-webapp-aframe](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/007/588/original/3be48d764712ab7e.png)](https://social.samsunginter.net/@rzr/101742800300601130# "webthings-webapp-aframe")
+
 
 
 ## LICENSE ##
