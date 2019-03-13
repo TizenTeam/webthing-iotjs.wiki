@@ -100,22 +100,9 @@ Resources:
 * https://github.com/mozilla-iot/wiki/wiki/Running-OAuth-Locally
 
 
-### XR ###
+## XR ##
 
-As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
-
-* https://social.samsunginter.net/@rzr/101564201618024415
-
-Work is still in progress at:
-
-* https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
-
-More hints to come at:
-
-* https://github.com/rzr/webthing-iotjs/wiki/WebApp
-* https://github.com/caseyyee/aframe-ui-widgets/pull/17
-* https://github.com/caseyyee/aframe-ui-widgets
-* https://github.com/wmurphyrd/aframe-super-hands-component
+Check [[XR]] page
 
 
 ## NOTES ##
