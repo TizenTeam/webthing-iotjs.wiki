@@ -14,8 +14,6 @@ Ideas
 * generic 3d browser
 
 
-
-
 ### XR ###
 
 As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
