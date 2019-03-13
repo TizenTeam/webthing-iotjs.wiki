@@ -1,20 +1,19 @@
 # XR (VR/AR) #
 
-## MISC ##
-
-Demos:
-
-* https://social.samsunginter.net/@rzr/101564201618024415
-* https://glitch.com/~gulliver-webxr-iot
-* http://gulliver.eu.org/calendrier:2019:02:09
-
-Ideas
-
-* visualize opensensemap's sensors
-* generic 3d browser
+## WORK IN PROGRESS ##
 
 
-### XR ###
+## DEMO ##
+
+* https://webthings-webapp.samsunginter.net/00index.html
+
+## WEBAPP ##
+
+[![webthings-webapp-aframe](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/007/588/original/3be48d764712ab7e.png)](https://social.samsunginter.net/@rzr/101742800300601130# "webthings-webapp-aframe")
+
+More details on [[WebApp]] page
+
+## XR ##
 
 As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
 
@@ -37,10 +36,25 @@ More hints to come at:
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
 
 
-## WEBAPP ##
+## MISC ##
 
-[![webthings-webapp-aframe](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/007/588/original/3be48d764712ab7e.png)](https://social.samsunginter.net/@rzr/101742800300601130# "webthings-webapp-aframe")
+Demos:
 
+* https://social.samsunginter.net/@rzr/101564201618024415
+* https://glitch.com/~gulliver-webxr-iot
+* http://gulliver.eu.org/calendrier:2019:02:09
+
+Ideas:
+
+* visualize opensensemap's sensors
+* generic 3d browser
+
+
+Links:
+
+* https://github.com/ianpetrarca/webvr_boilerplate
+* https://www.laval-virtual.com/schedule-2019/#
+* https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D
 
 
 ## LICENSE ##
