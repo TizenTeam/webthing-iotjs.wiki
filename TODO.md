@@ -20,18 +20,7 @@ And then next one can try to do a RUST version:
 
 ## XR ##
 
-Demos:
-
-* https://social.samsunginter.net/@rzr/101564201618024415
-* https://glitch.com/~gulliver-webxr-iot
-* http://gulliver.eu.org/calendrier:2019:02:09
-
-Ideas
-
-* visualize opensensemap's sensors
-* generic 3d browser
-
-
+Check [[XR]] page
 
 
 ## PYTHON ##
