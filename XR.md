@@ -6,6 +6,9 @@
 ## DEMO ##
 
 * https://webthings-webapp.samsunginter.net/00index.html
+* https://is.gd/webxr
+* http://samsunginter.net/color-sensor-js/
+
 
 ## WEBAPP ##
 
