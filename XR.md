@@ -20,7 +20,7 @@ Work is still in progress at:
 
 Usage:
 
-* https://is.gd/wotxr [[WebApp]]
+* https://is.gd/wotxr ([[WebApp]])
 * https://is.gd/webxr (doc page)
 
 
@@ -51,6 +51,7 @@ xdg-open "$url"
 mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 ```
+
 
 
 ## DEMO ##
@@ -103,6 +104,8 @@ Controller:
 * https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
 * https://aframe.io/docs/0.7.0/guides/building-a-basic-scene.html
 * https://github.com/wmurphyrd/aframe-super-hands-component
+* https://github.com/aframevr/aframe/blob/master/docs/components/cursor.md#
+
 
 Links:
 
@@ -115,6 +118,10 @@ Links:
 * https://github.com/aframevr/aframe/blob/master/docs/introduction/interactions-and-controllers.md
 * https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
 * https://github.com/Samsung/TAU#
+* http://ngokevin.com/blog/aframe-component/
+* https://aframe.io/examples/showcase/supercraft/
+* https://deadpan-tuba.glitch.me/aframe.html
+
 
 ## LICENSE ##
 
