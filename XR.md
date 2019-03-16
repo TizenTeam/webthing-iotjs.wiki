@@ -3,8 +3,29 @@
 ## WORK IN PROGRESS ##
 
 
+Usage:
+
+* https://is.gd/wotxr
+
+
+### EXOKIT ###
+
+
+*  "file://$PWD//login.html#?url=https://sosg.mozilla-iot.org&token=${token}
+
+```sh
+gw_url="https://sosg.mozilla-iot.org"
+token="eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ijg1NWEyYWVjLWI2NTMtNDQ3Mi04MDllLTQyNGI4ZTk1NjQyMiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTUyNzM5MzQ4LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.JLgc7Gd5R5IvG5AHdQb1zBG311sOyGjT4bPlqPUYma1IPaxDJYCJQvfurqkNVd2l7MtLP7IGZlBdN7B3pDLzMA"
+base_url="https://webthings-webapp.samsunginter.net/"
+url="$base_url#?url=${gw_url}&token=${token}"
+mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+```
+
+
 ## DEMO ##
 
+* https://is.gd/wotxr
+* https://webthings-webapp.samsunginter.net/
 * https://webthings-webapp.samsunginter.net/00index.html
 * https://is.gd/webxr
 * http://samsunginter.net/color-sensor-js/
@@ -15,6 +36,7 @@
 [![webthings-webapp-aframe](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/007/588/original/3be48d764712ab7e.png)](https://social.samsunginter.net/@rzr/101742800300601130# "webthings-webapp-aframe")
 
 More details on [[WebApp]] page
+
 
 ## XR ##
 
@@ -37,8 +59,9 @@ More hints to come at:
 * https://github.com/mayognaise/aframe-mouse-cursor-component
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
-
-
+* https://github.com/etiennepinchon/aframe-material# Widgets
+  * https://etiennepinchon.github.io/aframe-material/
+  
 ## MISC ##
 
 Demos:
@@ -58,6 +81,10 @@ Links:
 * https://github.com/ianpetrarca/webvr_boilerplate
 * https://www.laval-virtual.com/schedule-2019/#
 * https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D
+* https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
+* http://www.vorlonjs.io/
+* https://codepen.io/utopiah/full/wOJgMW
+* https://github.com/webmixedreality/exokit#readme
 
 
 ## LICENSE ##
