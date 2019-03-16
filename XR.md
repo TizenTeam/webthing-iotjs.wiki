@@ -11,14 +11,32 @@ Usage:
 ### EXOKIT ###
 
 
-*  "file://$PWD//login.html#?url=https://sosg.mozilla-iot.org&token=${token}
+
 
 ```sh
 gw_url="https://sosg.mozilla-iot.org"
 token="eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ijg1NWEyYWVjLWI2NTMtNDQ3Mi04MDllLTQyNGI4ZTk1NjQyMiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTUyNzM5MzQ4LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.JLgc7Gd5R5IvG5AHdQb1zBG311sOyGjT4bPlqPUYma1IPaxDJYCJQvfurqkNVd2l7MtLP7IGZlBdN7B3pDLzMA"
 base_url="https://webthings-webapp.samsunginter.net/"
+base_url="${base_url}/login.html"
 url="$base_url#?url=${gw_url}&token=${token}"
+
+# On GNU/Linux:
+xdg-open "$url"
+
+# With exokit:
 mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+
+#git clone ... 
+base_url="file://$PWD//"
+base_url="${base_url}/login.html"
+url="$base_url#?url=${gw_url}&token=${token}"
+
+# On GNU/Linux
+xdg-open "$url"
+
+# With exokit:
+mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+
 ```
 
 
