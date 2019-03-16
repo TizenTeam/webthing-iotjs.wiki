@@ -1,6 +1,21 @@
 # XR (VR/AR) #
 
+
 ## WORK IN PROGRESS ##
+
+As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
+
+* https://hacks.mozilla.org/2019/03/connecting-real-things-to-virtual-worlds-using-web/
+* https://social.samsunginter.net/@rzr/101564201618024415
+
+Special thanks to Fabien, for A-Frame PoC:
+
+* https://fabien.benetou.fr/Events/WoTWebXRGulliverFebruary2019
+
+
+Work is still in progress at:
+
+* https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
 
 
 Usage:
@@ -8,10 +23,7 @@ Usage:
 * https://is.gd/wotxr
 
 
-### EXOKIT ###
-
-
-
+Automated login:
 
 ```sh
 gw_url="https://sosg.mozilla-iot.org"
@@ -57,15 +69,6 @@ More details on [[WebApp]] page
 
 
 ## XR ##
-
-As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
-
-* https://hacks.mozilla.org/2019/03/connecting-real-things-to-virtual-worlds-using-web/
-* https://social.samsunginter.net/@rzr/101564201618024415
-
-Work is still in progress at:
-
-* https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
 
 More hints to come at:
 
