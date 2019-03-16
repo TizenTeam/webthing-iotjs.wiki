@@ -20,8 +20,8 @@ Work is still in progress at:
 
 Usage:
 
-* https://is.gd/wotxr# [[WebApp]]
-* https://is.gd/webxr# (doc page)
+* https://is.gd/wotxr [[WebApp]]
+* https://is.gd/webxr (doc page)
 
 
 Automated login:
