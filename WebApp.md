@@ -120,6 +120,7 @@ curl https://github.com/TizenTeam/gateway/commit/a0fbcdcc7a62d23d7b3430d4e8d5007
 ## RESOURCES: ##
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
+* https://stackoverflow.com/questions/41636754/how-to-clear-a-service-worker-cache-in-firefox
 
 
 ## LICENSE ##
