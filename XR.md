@@ -20,7 +20,8 @@ Work is still in progress at:
 
 Usage:
 
-* https://is.gd/wotxr
+* https://is.gd/wotxr# [[WebApp]]
+* https://is.gd/webxr# (doc page)
 
 
 Automated login:
@@ -76,7 +77,6 @@ More hints to come at:
 * https://github.com/caseyyee/aframe-ui-widgets/pull/17
 * https://github.com/caseyyee/aframe-ui-widgets
 * https://aframe.io/docs/0.2.0/components/cursor.html
-* https://stackoverflow.com/questions/48198657/handling-gearvr-controller-events-in-aframe
 * https://github.com/mayognaise/aframe-mouse-cursor-component
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
@@ -97,16 +97,24 @@ Ideas:
 * generic 3d browser
 
 
+Controller:
+
+* https://stackoverflow.com/questions/48198657/handling-gearvr-controller-events-in-aframe
+* https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
+* https://aframe.io/docs/0.7.0/guides/building-a-basic-scene.html
+* https://github.com/wmurphyrd/aframe-super-hands-component
+
 Links:
 
 * https://github.com/ianpetrarca/webvr_boilerplate
 * https://www.laval-virtual.com/schedule-2019/#
 * https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D
-* https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
 * http://www.vorlonjs.io/
 * https://codepen.io/utopiah/full/wOJgMW
 * https://github.com/webmixedreality/exokit#readme
-
+* https://github.com/aframevr/aframe/blob/master/docs/introduction/interactions-and-controllers.md
+* https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
+* https://github.com/Samsung/TAU#
 
 ## LICENSE ##
 
