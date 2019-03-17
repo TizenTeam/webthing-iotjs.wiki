@@ -122,6 +122,7 @@ Links:
 * https://aframe.io/examples/showcase/supercraft/
 * https://deadpan-tuba.glitch.me/aframe.html
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
+* http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
 
 
 ## LICENSE ##
