@@ -24,35 +24,6 @@ Usage:
 * https://is.gd/webxr (doc page)
 
 
-Automated login:
-
-```sh
-gw_url="https://sosg.mozilla-iot.org"
-token="eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ijg1NWEyYWVjLWI2NTMtNDQ3Mi04MDllLTQyNGI4ZTk1NjQyMiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTUyNzM5MzQ4LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.JLgc7Gd5R5IvG5AHdQb1zBG311sOyGjT4bPlqPUYma1IPaxDJYCJQvfurqkNVd2l7MtLP7IGZlBdN7B3pDLzMA"
-base_url="https://webthings-webapp.samsunginter.net/"
-base_url="${base_url}/login.html"
-url="$base_url#?url=${gw_url}&token=${token}"
-
-# On GNU/Linux:
-xdg-open "$url"
-
-# With exokit:
-mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
-
-#git clone ... 
-base_url="file://$PWD//"
-base_url="${base_url}/login.html"
-url="$base_url#?url=${gw_url}&token=${token}"
-
-# On GNU/Linux
-xdg-open "$url"
-
-# With exokit:
-mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
-
-```
-
-
 
 ## DEMO ##
 
@@ -110,12 +81,143 @@ Log:
 
 * https://github.com/supermedium/superframe/tree/master/components/log/
 
-Controller:
+
+### A-FRAME ###
+
+* https://venturebeat.com/2019/02/12/glitch-and-mozilla-launch-webvr-starter-kit-for-building-vr-websites/
+
+
+### ANDROID ###
+
+```sh
+package=com.sec.android.app.sbrowser
+url='http://is.gd/webxr'
+activity='com.sec.android.app.sbrowser/.SBrowserMainActivity'
+
+adb devices # Plug USB before
+#| List of devices attached
+#| ad0ffffffffffffff      device
+
+adb shell ip address show dev wlan0 # note ip
+
+adb tcpip 5555 # keep usb connectivity
+
+adb connect 192.168.1.58 # Or adapt
+#| connected to 192.168.1.58:5555
+
+# Stop package
+adb shell am force-stop $package
+
+# Clean cache
+adb shell pm clear $package
+
+# Start package
+adb shell monkey -p $package -c android.intent.category.LAUNCHER 1
+
+# Start activity and open URL
+adb shell am start \
+-n $activity \
+-a android.intent.action.VIEW \
+-d "$url"
+
+# Open URL (for default browsers)
+adb shell am start -a android.intent.action.VIEW -d "$url"
+
+adb shell dumpsys package $package
+```
+
+* https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-adb
+
+
+### SVRBROWER ###
+
+* https://developer.samsung.com/internet#tech02
+* https://developer.samsung.com/internet/gearvr/web-guide
+* https://developer.samsung.com/internet/gearvr/releases 
+* https://github.com/SamsungInternet/support/issues/84# Inspect
+* https://github.com/SamsungInternet/support/issues/16# Intend
+* https://developer.samsung.com/forum/board/thread/view.do?boardName=SDK&messageId=301081&messageNumber=27240&listLines=15&startId=zzzzz~&startPage=253&curPage=255
+* https://immersive-web.github.io/webvr/# Legacy
+* https://forums.oculusvr.com/developer/discussion/52446/samsung-internet-in-vr-mode-with-intent
+
+
+```sh
+package=com.sec.android.app.svrbrowser
+activity=com.sec.android.app.svrbrowser/.UnityPlayerNativeActivity
+application=com.sec.android.app.svrbrowser.VrBrowserApplication
+url='https://is.gd/webxr'
+
+adb shell pm list package | grep ${package}
+adb shell dumpsys package $package | grep ${activity}
+adb shell am force-stop $package
+adb shell pm clear $package 
+
+# Plug in GearVR headset, it will switch to VR dashboard
+adb shell am start -n "$activity"
+
+# TODO: pass url
+adb shell am start \
+ -n $activity \
+ -a android.intent.action.VIEW \
+ -d "$url"
+
+
+# Workaround:
+
+text="is.gd/webxr"
+# text="http%3A%2F%2F$text"
+# 1st Focus on URL bar (TODO : use adb shell input tap 300 700 ?)
+adb shell input keyevent 67 && adb shell input text "$text" && adb shell input keyevent 66
+
+```
+
+* https://social.samsunginter.net/@rzr/101736969065590976
+* https://github.com/SamsungInternet/blog/blob/master/content/pages/docs/remote-debugging.md
+* https://stackoverflow.com/questions/45041320/adb-shell-input-text-with-space
+
+
+### LOGIN: ###
+
+Automated login hack:
+
+```sh
+gw_url="https://sosg.mozilla-iot.org"
+token="eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Ijg1NWEyYWVjLWI2NTMtNDQ3Mi04MDllLTQyNGI4ZTk1NjQyMiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTUyNzM5MzQ4LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.JLgc7Gd5R5IvG5AHdQb1zBG311sOyGjT4bPlqPUYma1IPaxDJYCJQvfurqkNVd2l7MtLP7IGZlBdN7B3pDLzMA"
+base_url="https://webthings-webapp.samsunginter.net/"
+base_url="${base_url}/login.html"
+url="$base_url#?url=${gw_url}&token=${token}"
+
+# On GNU/Linux:
+xdg-open "$url"
+
+# With exokit (TBC):
+url='http://rzr.online.fr/x/vr/' # TODO
+mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+
+
+#git clone ... 
+base_url="file://$PWD//"
+base_url="${base_url}/login.html"
+url="$base_url#?url=${gw_url}&token=${token}"
+
+# On GNU/Linux
+xdg-open "$url"
+
+# With exokit:
+mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+
+```
+
+
+### Controller: ###
 
 * https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
 * https://aframe.io/docs/0.9.0/components/laser-controls.html
 * https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
 * https://github.com/aframevr/aframe/blob/master/docs/components/gearvr-controls.md
+* https://github.com/aframevr/aframe/blob/master/src/components/gearvr-controls.js
+* https://github.com/aframevr/aframe/pull/2545
+  
 * https://supermedium.com/superframe/components/thumb-controls/
 * https://github.com/supermedium/superframe/tree/master/components/thumb-controls
 * https://github.com/aframevr/aframe/blob/master/docs/components/tracked-controls.md
@@ -127,9 +229,19 @@ Controller:
 * https://github.com/aframevr/aframe/issues/3524# Events
 * https://citrine-forgery.glitch.me/# Log Events
   * https://glitch.com/edit/#!/citrine-forgery?path=index.html:17:0
+* https://github.com/aframevr/aframe/commits/master/src/components/gearvr-controls.js
 
-Links:
+Is there any X/Y track pad events ?
 
+```sh
+com.sec.android.app.svrbrowser.apk
+```
+
+
+
+### Links: ###
+
+* https://immersive-web.github.io/webxr/# Specs
 * https://proxy-controls.donmccurdy.com/#/
 * https://github.com/ianpetrarca/webvr_boilerplate
 * https://www.laval-virtual.com/schedule-2019/#
