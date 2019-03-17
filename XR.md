@@ -70,6 +70,14 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 More details on [[WebApp]] page
 
 
+## TODO ##
+
+How to clean cache of sVRbrowser ?
+
+* Settings app/ Force stop ...
+* https://refreshyourcache.com/en/cache-test/
+
+
 ## XR ##
 
 More hints to come at:
@@ -98,8 +106,19 @@ Ideas:
 * generic 3d browser
 
 
+Log:
+
+* https://github.com/supermedium/superframe/tree/master/components/log/
+
 Controller:
 
+* https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
+* https://aframe.io/docs/0.9.0/components/laser-controls.html
+* https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
+* https://github.com/aframevr/aframe/blob/master/docs/components/gearvr-controls.md
+* https://supermedium.com/superframe/components/thumb-controls/
+* https://github.com/supermedium/superframe/tree/master/components/thumb-controls
+* https://github.com/aframevr/aframe/blob/master/docs/components/tracked-controls.md
 * https://stackoverflow.com/questions/48198657/handling-gearvr-controller-events-in-aframe
 * https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
 * https://aframe.io/docs/0.7.0/guides/building-a-basic-scene.html
@@ -109,6 +128,7 @@ Controller:
 
 Links:
 
+* https://proxy-controls.donmccurdy.com/#/
 * https://github.com/ianpetrarca/webvr_boilerplate
 * https://www.laval-virtual.com/schedule-2019/#
 * https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D
