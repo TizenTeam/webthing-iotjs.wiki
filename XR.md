@@ -76,7 +76,7 @@ How to clean cache of sVRbrowser ?
 
 * Settings app/ Force stop ...
 * https://refreshyourcache.com/en/cache-test/
-
+* https://videos.support.samsung.com/detail/video/5689392646001
 
 ## XR ##
 
@@ -125,6 +125,8 @@ Controller:
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://github.com/aframevr/aframe/blob/master/docs/components/cursor.md#
 * https://github.com/aframevr/aframe/issues/3524# Events
+* https://citrine-forgery.glitch.me/# Log Events
+  * https://glitch.com/edit/#!/citrine-forgery?path=index.html:17:0
 
 Links:
 
@@ -143,8 +145,8 @@ Links:
 * https://deadpan-tuba.glitch.me/aframe.html
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
-* https://glitch.com/edit/#!/citrine-forgery?path=index.html:17:0
-* https://citrine-forgery.glitch.me/
+
+
 
 
 ## LICENSE ##
