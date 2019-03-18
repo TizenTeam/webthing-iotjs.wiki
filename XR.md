@@ -12,11 +12,12 @@ Special thanks to Fabien, for A-Frame PoC:
 
 * https://fabien.benetou.fr/Events/WoTWebXRGulliverFebruary2019
 
-
 Work is still in progress at:
 
 * https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
 
+
+## DEMO ##
 
 Usage:
 
@@ -24,15 +25,16 @@ Usage:
 * https://is.gd/webxr (doc page)
 
 
+Misc:
 
-## DEMO ##
-
-* https://is.gd/wotxr
 * https://webthings-webapp.samsunginter.net/
 * https://webthings-webapp.samsunginter.net/00index.html
 * https://is.gd/webxr
 * http://samsunginter.net/color-sensor-js/
-
+* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
+* https://glitch.com/~color-sensor-webthing
+  * https://color-sensor-webthing.glitch.me/
+  
 
 ## WEBAPP ##
 
@@ -54,10 +56,10 @@ How to clean cache of sVRbrowser ?
 More hints to come at:
 
 * https://github.com/rzr/webthing-iotjs/wiki/WebApp
-* https://github.com/caseyyee/aframe-ui-widgets/pull/17
+* https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
 * https://github.com/caseyyee/aframe-ui-widgets
 * https://aframe.io/docs/0.2.0/components/cursor.html
-* https://github.com/mayognaise/aframe-mouse-cursor-component
+* https://github.com/mayognaise/aframe-mouse-cursor-component# Released in v0.6.1
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
 * https://github.com/etiennepinchon/aframe-material# Widgets
@@ -94,16 +96,10 @@ package=com.sec.android.app.sbrowser
 url='http://is.gd/webxr'
 activity='com.sec.android.app.sbrowser/.SBrowserMainActivity'
 
-adb devices # Plug USB before
+adb kill-server
+adb devices -l # Plug USB before
 #| List of devices attached
 #| ad0ffffffffffffff      device
-
-adb shell ip address show dev wlan0 # note ip
-
-adb tcpip 5555 # keep usb connectivity
-
-adb connect 192.168.1.58 # Or adapt
-#| connected to 192.168.1.58:5555
 
 # Stop package
 adb shell am force-stop $package
@@ -124,6 +120,14 @@ adb shell am start \
 adb shell am start -a android.intent.action.VIEW -d "$url"
 
 adb shell dumpsys package $package
+
+adb shell ip address show dev wlan0 # note ip
+
+adb tcpip 5555 # then disconnect usb
+
+adb connect 192.168.1.58 # Or adapt
+#| connected to 192.168.1.58:5555
+
 ```
 
 * https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-adb
@@ -166,6 +170,7 @@ adb shell am start \
 
 text="is.gd/webxr"
 # text="http%3A%2F%2F$text"
+
 # 1st Focus on URL bar (TODO : use adb shell input tap 300 700 ?)
 adb shell input keyevent 67 && adb shell input text "$text" && adb shell input keyevent 66
 
@@ -208,6 +213,15 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 ```
 
+### VR: ###
+
+Normally it should display a cube that goes from Red to Green and then Blue:
+
+```sh
+url=http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
+mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+```
+
 
 ### Controller: ###
 
@@ -230,13 +244,14 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 * https://citrine-forgery.glitch.me/# Log Events
   * https://glitch.com/edit/#!/citrine-forgery?path=index.html:17:0
 * https://github.com/aframevr/aframe/commits/master/src/components/gearvr-controls.js
+* https://github.com/chenzlabs/auto-detect-controllers#readme
+* https://github.com/bryik/aframe-controller-cursor-component
 
 Is there any X/Y track pad events ?
 
 ```sh
 com.sec.android.app.svrbrowser.apk
 ```
-
 
 
 ### Links: ###
@@ -257,8 +272,7 @@ com.sec.android.app.svrbrowser.apk
 * https://deadpan-tuba.glitch.me/aframe.html
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
-
-
+* https://trac.videolan.org/vlc/ticket/22052
 
 
 ## LICENSE ##
