@@ -30,6 +30,8 @@ Misc:
 
 * https://webthings-webapp.samsunginter.net/
 * https://webthings-webapp.samsunginter.net/00index.html
+* https://webthings-webapp.samsunginter.net/devel.html
+* https://webthings-webapp.samsunginter.net/devel.html?&viewUrl=getusermedia.html
 * https://is.gd/webxr
 * http://samsunginter.net/color-sensor-js/
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
