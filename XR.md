@@ -48,6 +48,8 @@ Misc:
 * https://github.com/mokargas/aframe-colorwheel-component# Color
   * https://glitch.com/edit/#!/mokargas-aframe-colorwheel-component?path=
   * https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html
+  * https://github.com/mokargas/aframe-colorwheel-component/issues/1
+* https://github.com/supermedium/superframe/tree/master/components/event-set
 
 
 ### CONTROLLER: ###
@@ -56,6 +58,7 @@ Misc:
 
 * https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
 * https://aframe.io/docs/0.9.0/components/laser-controls.html
+  * https://aframe.io/docs/0.8.0/components/laser-controls.html
 * https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
 * https://github.com/aframevr/aframe/blob/master/docs/components/gearvr-controls.md
 * https://github.com/aframevr/aframe/blob/master/src/components/gearvr-controls.js
@@ -266,6 +269,33 @@ Normally it should display a cube that goes from Red to Green and then Blue:
 ```sh
 url=http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
 mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
+```
+
+### SETUP ###
+
+See [[WebApp]] page
+
+
+```sh
+
+oauthClients.register(
+  new ClientRegistry(new URL('https://webthings-webapp.samsunginter.net/login.html'),
+                     'webthings-webapp.samsunginter.net',
+                     'WebApp Token Service',
+                     'webthings-webapp.samsunginter.net',
+                     '/things:readwrite')
+);
+
+
+oauthClients.register(
+  new ClientRegistry(new URL('https://webthings-webapp.samsunginter.net/index.html'),
+                     'webthings-webapp.samsunginter.net',
+                     'WebApp Token Service',
+                     'webthings-webapp.samsunginter.net',
+                     '/things:readwrite')
+);
+
+
 ```
 
 
