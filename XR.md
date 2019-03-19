@@ -37,7 +37,8 @@ Misc:
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
 * https://glitch.com/~color-sensor-webthing
   * https://color-sensor-webthing.glitch.me/
-  
+* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
+
 
 ### COMPONENTS: ###
 
@@ -266,7 +267,8 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 ```
 
-### VR: ###
+
+### AR: ###
 
 Normally it should display a cube that goes from Red to Green and then Blue:
 
@@ -274,6 +276,9 @@ Normally it should display a cube that goes from Red to Green and then Blue:
 url=http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
 mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 ```
+
+* https://trac.videolan.org/vlc/ticket/22052# Video
+
 
 ### SETUP ###
 
@@ -321,7 +326,7 @@ oauthClients.register(
 * https://deadpan-tuba.glitch.me/aframe.html
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
-* https://trac.videolan.org/vlc/ticket/22052# Video
+* https://riptutorial.com/Download/aframe.pdf
 
 
 ## LICENSE: ##
