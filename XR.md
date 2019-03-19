@@ -56,8 +56,6 @@ How to clean cache of sVRbrowser ?
 More hints to come at:
 
 * https://github.com/rzr/webthing-iotjs/wiki/WebApp
-* https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
-* https://github.com/caseyyee/aframe-ui-widgets
 * https://aframe.io/docs/0.2.0/components/cursor.html
 * https://github.com/mayognaise/aframe-mouse-cursor-component# Released in v0.6.1
 * https://github.com/wmurphyrd/aframe-super-hands-component
@@ -65,6 +63,7 @@ More hints to come at:
 * https://github.com/etiennepinchon/aframe-material# Widgets
   * https://etiennepinchon.github.io/aframe-material/
   
+
 ## MISC ##
 
 Demos:
@@ -225,6 +224,8 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 ### Controller: ###
 
+* https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
+
 * https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
 * https://aframe.io/docs/0.9.0/components/laser-controls.html
 * https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
@@ -241,8 +242,8 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://github.com/aframevr/aframe/blob/master/docs/components/cursor.md#
 * https://github.com/aframevr/aframe/issues/3524# Events
-* https://citrine-forgery.glitch.me/# Log Events
-  * https://glitch.com/edit/#!/citrine-forgery?path=index.html:17:0
+* https://glitch.com/~rzr-wip-gvr# Log Events
+  * https://rzr-wip-gvr.glitch.me/
 * https://github.com/aframevr/aframe/commits/master/src/components/gearvr-controls.js
 * https://github.com/chenzlabs/auto-detect-controllers#readme
 * https://github.com/bryik/aframe-controller-cursor-component
@@ -252,6 +253,14 @@ Is there any X/Y track pad events ?
 ```sh
 com.sec.android.app.svrbrowser.apk
 ```
+
+### Components: ###
+
+* https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
+  * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
+* https://github.com/etiennepinchon/aframe-material# 2D Widgets
+  * https://github.com/etiennepinchon/aframe-material/issues/38#
+* https://github.com/mokargas/aframe-colorwheel-component# Color
 
 
 ### Links: ###
@@ -265,14 +274,13 @@ com.sec.android.app.svrbrowser.apk
 * https://codepen.io/utopiah/full/wOJgMW
 * https://github.com/webmixedreality/exokit#readme
 * https://github.com/aframevr/aframe/blob/master/docs/introduction/interactions-and-controllers.md
-* https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
 * https://github.com/Samsung/TAU#
 * http://ngokevin.com/blog/aframe-component/
 * https://aframe.io/examples/showcase/supercraft/
 * https://deadpan-tuba.glitch.me/aframe.html
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
-* https://trac.videolan.org/vlc/ticket/22052
+* https://trac.videolan.org/vlc/ticket/22052# Video
 
 
 ## LICENSE ##
