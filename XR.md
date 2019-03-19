@@ -40,7 +40,7 @@ Misc:
 ### COMPONENTS: ###
 
 * https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
-  * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
+    * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
   * https://glitch.com/edit/#!/caseyyee-aframe-ui-widgets
 * https://github.com/etiennepinchon/aframe-material# 2D Widgets
   * https://etiennepinchon.github.io/aframe-material/
@@ -50,7 +50,7 @@ Misc:
   * https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html
   * https://github.com/mokargas/aframe-colorwheel-component/issues/1
 * https://github.com/supermedium/superframe/tree/master/components/event-set
-
+* https://glitch.com/~webcam-as-aframe-texture# GetUserMedia
 
 ### CONTROLLER: ###
 
