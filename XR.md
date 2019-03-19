@@ -17,12 +17,13 @@ Work is still in progress at:
 * https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
 
 
-## DEMO ##
+### DEMO ###
 
 Usage:
 
 * https://is.gd/wotxr ([[WebApp]])
 * https://is.gd/webxr (doc page)
+* https://glitch.com/@rzr
 
 
 Misc:
@@ -36,7 +37,55 @@ Misc:
   * https://color-sensor-webthing.glitch.me/
   
 
-## WEBAPP ##
+### COMPONENTS: ###
+
+* https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
+  * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
+  * https://glitch.com/edit/#!/caseyyee-aframe-ui-widgets
+* https://github.com/etiennepinchon/aframe-material# 2D Widgets
+  * https://etiennepinchon.github.io/aframe-material/
+  * https://github.com/etiennepinchon/aframe-material/issues/38#
+* https://github.com/mokargas/aframe-colorwheel-component# Color
+  * https://glitch.com/edit/#!/mokargas-aframe-colorwheel-component?path=
+  * https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html
+
+
+### CONTROLLER: ###
+
+* https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
+
+* https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
+* https://aframe.io/docs/0.9.0/components/laser-controls.html
+* https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
+* https://github.com/aframevr/aframe/blob/master/docs/components/gearvr-controls.md
+* https://github.com/aframevr/aframe/blob/master/src/components/gearvr-controls.js
+* https://github.com/aframevr/aframe/pull/2545
+  
+* https://github.com/chenzlabs/gearvr-controls/issues/3
+  
+* https://supermedium.com/superframe/components/thumb-controls/
+* https://github.com/supermedium/superframe/tree/master/components/thumb-controls
+* https://github.com/aframevr/aframe/blob/master/docs/components/tracked-controls.md
+* https://stackoverflow.com/questions/48198657/handling-gearvr-controller-events-in-aframe
+* https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
+* https://aframe.io/docs/0.7.0/guides/building-a-basic-scene.html
+* https://github.com/wmurphyrd/aframe-super-hands-component
+* https://github.com/aframevr/aframe/blob/master/docs/components/cursor.md#
+* https://github.com/aframevr/aframe/issues/3524# Events
+* https://glitch.com/~rzr-wip-gvr# Log Events
+  * https://rzr-wip-gvr.glitch.me/
+* https://github.com/aframevr/aframe/commits/master/src/components/gearvr-controls.js
+* https://github.com/chenzlabs/auto-detect-controllers#readme
+* https://github.com/bryik/aframe-controller-cursor-component
+
+Is there any X/Y track pad events ?
+
+```sh
+com.sec.android.app.svrbrowser.apk
+```
+
+
+## WEBAPP: ##
 
 [![webthings-webapp-aframe](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/007/588/original/3be48d764712ab7e.png)](https://social.samsunginter.net/@rzr/101742800300601130# "webthings-webapp-aframe")
 
@@ -60,8 +109,6 @@ More hints to come at:
 * https://github.com/mayognaise/aframe-mouse-cursor-component# Released in v0.6.1
 * https://github.com/wmurphyrd/aframe-super-hands-component
 * https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
-* https://github.com/etiennepinchon/aframe-material# Widgets
-  * https://etiennepinchon.github.io/aframe-material/
   
 
 ## MISC ##
@@ -83,12 +130,12 @@ Log:
 * https://github.com/supermedium/superframe/tree/master/components/log/
 
 
-### A-FRAME ###
+### A-FRAME: ###
 
 * https://venturebeat.com/2019/02/12/glitch-and-mozilla-launch-webvr-starter-kit-for-building-vr-websites/
 
 
-### ANDROID ###
+### ANDROID: ###
 
 ```sh
 package=com.sec.android.app.sbrowser
@@ -222,50 +269,10 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 ```
 
 
-### Controller: ###
-
-* https://www.samsung.com/uk/mobile-accessories/gear-vr-controller/#
-
-* https://aframe.io/docs/0.9.0/introduction/interactions-and-controllers.html
-* https://aframe.io/docs/0.9.0/components/laser-controls.html
-* https://github.com/aframevr/aframe/blob/master/docs/components/laser-controls.md
-* https://github.com/aframevr/aframe/blob/master/docs/components/gearvr-controls.md
-* https://github.com/aframevr/aframe/blob/master/src/components/gearvr-controls.js
-* https://github.com/aframevr/aframe/pull/2545
-  
-* https://supermedium.com/superframe/components/thumb-controls/
-* https://github.com/supermedium/superframe/tree/master/components/thumb-controls
-* https://github.com/aframevr/aframe/blob/master/docs/components/tracked-controls.md
-* https://stackoverflow.com/questions/48198657/handling-gearvr-controller-events-in-aframe
-* https://github.com/caseyyee/aframe-ui-widgets/issues/11# Controller
-* https://aframe.io/docs/0.7.0/guides/building-a-basic-scene.html
-* https://github.com/wmurphyrd/aframe-super-hands-component
-* https://github.com/aframevr/aframe/blob/master/docs/components/cursor.md#
-* https://github.com/aframevr/aframe/issues/3524# Events
-* https://glitch.com/~rzr-wip-gvr# Log Events
-  * https://rzr-wip-gvr.glitch.me/
-* https://github.com/aframevr/aframe/commits/master/src/components/gearvr-controls.js
-* https://github.com/chenzlabs/auto-detect-controllers#readme
-* https://github.com/bryik/aframe-controller-cursor-component
-
-Is there any X/Y track pad events ?
-
-```sh
-com.sec.android.app.svrbrowser.apk
-```
-
-### Components: ###
-
-* https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
-  * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
-* https://github.com/etiennepinchon/aframe-material# 2D Widgets
-  * https://github.com/etiennepinchon/aframe-material/issues/38#
-* https://github.com/mokargas/aframe-colorwheel-component# Color
-
-
-### Links: ###
+### LINKS: ###
 
 * https://immersive-web.github.io/webxr/# Specs
+* https://github.com/dmarcos/document-register-element
 * https://proxy-controls.donmccurdy.com/#/
 * https://github.com/ianpetrarca/webvr_boilerplate
 * https://www.laval-virtual.com/schedule-2019/#
@@ -283,7 +290,7 @@ com.sec.android.app.svrbrowser.apk
 * https://trac.videolan.org/vlc/ticket/22052# Video
 
 
-## LICENSE ##
+## LICENSE: ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
 * URL: https://github.com/rzr/webthing-iotjs/wiki/XR
