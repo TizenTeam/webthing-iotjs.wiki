@@ -52,7 +52,9 @@ Misc:
   * https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html
   * https://github.com/mokargas/aframe-colorwheel-component/issues/1
 * https://github.com/supermedium/superframe/tree/master/components/event-set
-* https://glitch.com/~webcam-as-aframe-texture# GetUserMedia
+* https://glitch.com/~getusermedia
+  * https://glitch.com/~webcam-as-aframe-texture# GetUserMedia
+
 
 ### CONTROLLER: ###
 
