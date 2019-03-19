@@ -38,6 +38,7 @@ Misc:
 * https://glitch.com/~color-sensor-webthing
   * https://color-sensor-webthing.glitch.me/
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
+* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=http://192.100.0.63:8888
 
 
 ### COMPONENTS: ###
