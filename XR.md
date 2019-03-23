@@ -1,4 +1,7 @@
-# XR (VR/AR) #
+# WoTxR : WoT to XR(VR/AR) #
+
+[![Presentation](https://image.slidesharecdn.com/wotxr-20190320rzr-190321133446/95/wotxr20190320rzr-1-638.jpg)](http://www.slideshare.net/slideshow/embed_code/key/cPtJI8DNhzpE4#wotxr-20190320rzr
+# "WoTxR")
 
 
 ## WORK IN PROGRESS ##
