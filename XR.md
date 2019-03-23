@@ -1,6 +1,6 @@
 # WoTxR : WoT to XR(VR/AR) #
 
-[![Presentation](https://image.slidesharecdn.com/wotxr-20190320rzr-190321133446/95/wotxr20190320rzr-1-638.jpg)](http://www.slideshare.net/slideshow/embed_code/key/cPtJI8DNhzpE4#wotxr-20190320rzr# "WoTxR")
+[![Presentation](https://camo.githubusercontent.com/a31c09f76b5309cc7fbf0122a271913a5c9d91a3/68747470733a2f2f696d6167652e736c696465736861726563646e2e636f6d2f776f7478722d3230313930333230727a722d3139303332313133333434362f39352f776f7478723230313930333230727a722d312d3633382e6a7067#wotxr-20190320rzr#)](http://www.slideshare.net/slideshow/embed_code/key/cPtJI8DNhzpE4#wotxr-20190320rzr# "WoTxR")
 
 
 ## WORK IN PROGRESS ##
