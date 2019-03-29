@@ -193,7 +193,7 @@ Then press “Done” at bottom.
 From this point, you can decide to control a virtual lamp from the UI, 
 and even establish some basic rules (second entry in menu) with more virtual resources.
 
-https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png
+[![virtual-things](https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/19# "virtual-things")
 
 
 ### Sensing Reality ###
@@ -245,7 +245,7 @@ i2c_bcm2835 16384 0
 
 Of course you’ll need at least one real sensor attached to the I2C pin of the board.  Today only 2 modules are supported:
 
-* [BH1750](https://www.gearbest.com/development-boards/pp_70483.html?vip=964144): for [measuring illuminance](https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14) (module is about 1 or 2 USD)
+* [BH1750](https://www.gearbest.com/development-boards/pp_70483.html?vip=964144): for [measuring illuminance](https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171/14#) (module is about 1 or 2 USD)
 * BMP085: for measuring temperature, or any compatible sensor (ie: BMP180)
 
 You can double check if addresses are present on I2C the bus:
