@@ -4,7 +4,7 @@
 
 Originally published at:
 
-* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+* https://web.archive.org/web/20181208022842/https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
 
 ## Connecting sensors to Mozilla’s IoT Gateway ##
@@ -26,12 +26,13 @@ and actuators on gateway’s device (without any cloud connectivity).
 
 To get started, first install the gateway according to these straightforward instructions:
 
-* https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr
+[![mozilla-iot-gateway-sensors-20180406rzr](https://i.vimeocdn.com/video/705407512.jpg)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
 ### Prepare SD Card ###
 
-You need to download the Raspbian based image "gateway-0.7.0.img.zip" (1GB archive) and dump it to SD card (2.6GB min TODO).
+You need to download the Raspbian based image "gateway-0.7.0.img.zip"
+and dump contents of the 1GB archive to SD card (4GB should be enough as 2.6GB will be used).
 
 ```sh
 
@@ -339,27 +340,27 @@ Then install [[IoTjs]] and start implementing some webthings
 
 ## RESOURCES: ##
 
-* https://web.archive.org/web/20180928033135/https://en.wikipedia.org/wiki/Web_of_Things
+* https://en.wikipedia.org/wiki/Web_of_Things
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
-* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/tree/0.4.0
+* https://github.com/mozilla-iot/gateway/tree/0.4.0
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik
-* https://web.archive.org/web/20180928033135/https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4
-* https://web.archive.org/web/20180928033135/https://iot.mozilla.org/gateway/
+* https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4
+* https://iot.mozilla.org/gateway/
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/raspbian
-* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
+* https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/pi
-* https://web.archive.org/web/20180928033135/https://en.wikipedia.org/wiki/Multicast_DNS
-* https://web.archive.org/web/20180928033135/https://w3c.github.io/sensors/
+* https://en.wikipedia.org/wiki/Multicast_DNS
+* https://w3c.github.io/sensors/
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/iotjs
-* https://web.archive.org/web/20180928033135/https://github.com/rzr/generic-sensors-lite
-* https://web.archive.org/web/20180928033135/https://www.npmjs.com/package/generic-sensors-lite
-* https://web.archive.org/web/20180928033135/https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/gateway/pull/886
-* https://web.archive.org/web/20180928033135/https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14
-* https://web.archive.org/web/20180928033135/https://www.gearbest.com/development-boards/pp_70483.html?vip=964144
-* https://web.archive.org/web/20180928033135/https://github.com/mozilla-iot/addon-list/pull/54
-* https://web.archive.org/web/20180928033135/https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-* https://web.archive.org/web/20180928033135/https://github.com/rzr/generic-sensors-lite
+* https://github.com/rzr/generic-sensors-lite
+* https://www.npmjs.com/package/generic-sensors-lite
+* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+* https://github.com/mozilla-iot/gateway/pull/886
+* https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14
+* https://www.gearbest.com/development-boards/pp_70483.html?vip=964144
+* https://github.com/mozilla-iot/addon-list/pull/54
+* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+* https://github.com/rzr/generic-sensors-lite
 
 
 ## LICENSE ##
