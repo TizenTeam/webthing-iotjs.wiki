@@ -10,7 +10,8 @@ Originally published at:
 ## Connecting sensors to Mozilla’s IoT Gateway ##
 
 Here is am updated post about our first Mozilla’s IoT efforts, the generic sensor adapter
-and specifically the gateway project which is illustrating "Web Of Things" 
+and specifically the gateway project which is illustrating 
+["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things)
 concept to create a decentralized Internet of Things, using Web technologies.
 
 Today we will focus on the gateway, as it is the core component of the whole framework.
@@ -340,7 +341,6 @@ Then install [[IoTjs]] and start implementing some webthings
 
 ## RESOURCES: ##
 
-* https://en.wikipedia.org/wiki/Web_of_Things
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
 * https://github.com/mozilla-iot/gateway/tree/0.4.0
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik
