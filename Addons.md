@@ -380,6 +380,8 @@ https://vimeo.com/273037442
 
 ## RESOURCES: ##
 
+* https://github.com/rzr/webthing-iotjs/wiki/Sensor
+* https://github.com/rzr/webthing-iotjs/wiki/Gateway
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik 
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/raspbian
