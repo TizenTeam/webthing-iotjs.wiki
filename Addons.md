@@ -52,7 +52,9 @@ url="https://github.com/mozilla-iot/gateway/releases/download/${version}/gateway
 lsblk # Identify your sdcard adapter ie:
 dev=/dev/disk/by-id/usb-Generic-TODO
 
-sudo sync && file "$dev" && wget -O- "$url" | funzip | sudo dd of="$dev" bs=8M oflag=dsync && sync
+sudo sync && file "$dev" 
+wget -O- "$url" | funzip | sudo dd of="$dev" bs=8M oflag=dsync 
+sync
 ```
 
 TODO: 
