@@ -5,6 +5,7 @@
 Originally published at:
 
 * https://web.archive.org/web/20181208022842/https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+* https://github.com/rzr/webthing-iotjs/wiki/Addons
 
 
 ## Connecting sensors to Mozilla’s IoT Gateway ##
@@ -32,7 +33,7 @@ along GPIO actuators (all without any cloud connectivity).
 To get started, first install the gateway according to
 [project's straightforward instructions](https://iot.mozilla.org/gateway/):
 
-[![mozilla-iot-gateway-sensors-20180406rzr](https://i.vimeocdn.com/video/705407512.jpg)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
+[![mozilla-iot-gateway-sensors-20180406rzr](https://i.vimeocdn.com/video/705407512.jpg)](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png#https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
 ### Prepare SD Card ###
