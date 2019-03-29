@@ -2,7 +2,7 @@
 
 [[Gateway]] can be extended using addons
 
-Originaly published at:
+Originally published at:
 
 * https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
 
