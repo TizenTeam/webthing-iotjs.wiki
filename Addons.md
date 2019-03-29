@@ -46,7 +46,7 @@ and dump contents of the 1GB archive to SD card (4GB should be enough as 2.6GB w
 
 sudo apt-get install sudo wget unzip file
 
-version="0.7.0"
+version="0.7.0" # Or later
 url="https://github.com/mozilla-iot/gateway/releases/download/${version}/gateway-${version}.img.zip"
 
 lsblk # Identify your sdcard adapter ie:
@@ -68,7 +68,8 @@ sudo umount /media/$USER/*
 
 ### First boot ###
 
-Next, install the SD card in your Raspberry PI 3 (Older RPis could work too, particularly if you have a wifi adapter).
+Next, install the SD card in your Raspberry PI 3
+(Older RPis could work too, particularly if you have a wifi adapter).
 
 When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using 
 [mDNS (multicast DNS)](https://en.wikipedia.org/wiki/Multicast_DNS)
@@ -79,13 +80,12 @@ TODO
 
 ### Logging in ###
 
-You should now be able to access the web server, which is running on port 8080 (earlier version used 80):
+Either you connect to the gateway by WiFi or Wired (running in your LAN),
+for later case you should be able to access the web server by a fixed address
 
-http://gateway.local/
+First page will propose to configure to user's WiFi:
 
-It will redirect you to a page to configure wifi:
-
-```sh
+```
 URL: http://gateway.local/
 Welcome
 Connect to a WiFi network?
@@ -98,10 +98,12 @@ OpenBar
 
 We can skip it for now:
 
+```
 URL: http://gateway.local/connecting
 WiFi setup skipped
 The gateway is now being started. Navigate to gateway.local in your web browser while connected to same network as the gateway to continue setup.
 Skip
+```
 
 After a short delay, the user should be able to reconnect to the entry page:
 
@@ -109,7 +111,7 @@ After a short delay, the user should be able to reconnect to the entry page:
 
 The gateway can be registered on mozilla.org for remote management, but we can skip this for now.
 
-```sh
+```
 Mozilla IoT
 Welcome
 
@@ -124,7 +126,7 @@ Please keep me updated about new features and contribution opportunities. Privac
 
 Then administrator is now welcome to register new users:
 
-```sh
+```
 URL: http://gateway.local:8080/signup/
 
 Mozilla IoT
@@ -139,7 +141,7 @@ Next
 
 And we’re ready to use it:
 
-```sh
+```
 URL: http://gateway.local:8080/things
 
 Mozilla IoT
@@ -155,6 +157,7 @@ Settings
 Log out
 ```
 
+
 ### Filling dashboard ###
 
 You can start filling your dashboard with Virtual Resources,
@@ -163,7 +166,7 @@ First hit the “burger menu” icon, go to "settings" page, and then go to the 
 
 Here you can enable a “Virtual Things” adapter:
 
-```sh
+```
 URL: http://gateway.local:8080/settings/addons/
 virtual-things-adapter 0.1.4
 Mozilla IoT Virtual Things Adapter
@@ -175,7 +178,7 @@ Click on "Add" then it will show as "Installing..." until "Added"
 
 Once enabled It should be listed along ThingURLAdapter on the adapters page:
 
-```sh
+```
 URL: http://gateway.local:8080/settings/adapters
 VirtualThingsAdapter (virtual-things)
 ThingURLAdapter (thing-url-adapter)
@@ -185,7 +188,7 @@ You can then go back to the 1st Things page (it’s the first entry in the menu)
 
 We can start adding “things” by pressing the bottom menu.
 
-```sh
+```
 URL: http://gateway.local:8080/things
 Virtual On/Off Color Light
 Color Light
@@ -224,8 +227,9 @@ you need to enable the I2C bus on the gateway (version 0.4.0, master has I2C ena
 
 TODO: ssh
 
+```
 Settings / Developper / Enable SSH
-
+```
 
 
 ```sh
@@ -304,7 +308,7 @@ Generic Sensors for Mozilla IoT Gateway
 
 It will appear on the adapters page too:
 
-```sh
+```
 URL: https://gateway.local/settings/adapters
 VirtualThingsAdapter
 virtual-things
@@ -316,7 +320,7 @@ generic-sensors-adapter
 
 Now we can add those sensors as new things (Save and done buttons):
 
-```sh
+```
 URL: http://gateway.local:8080/things
 
 Ambient Light Sensor
