@@ -15,24 +15,30 @@ and specifically the gateway project which is illustrating
 concept to create a decentralized Internet of Things, using Web technologies.
 
 Today we will focus on the gateway, as it is the core component of the whole framework.
-Version 0.7.0 was released on begining of 2019,
+["Version 0.7.0 was released"](https://github.com/mozilla-iot/gateway/releases)
+on begining of 2019,
 so you can try it your own on Raspberry Pi 3
 (but 1st version adapter was supporting 0.4.0 and later)
 
 The Raspberry Pi 3 is the reference platform,
-but it should be possible to port to other single board computers (supporting [[GnuLinux]] like ARTIK, etc).
+but it should be possible to port to other single board computers (supporting [[GnuLinux]] like 
+[ARTIK](https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr)
+, etc).
 
-The post will explain how to get started and how to establish basic automation using I2C sensors 
-and actuators on gateway’s device (without any cloud connectivity).
+The post will explain how to get started and how to establish basic automation using 
+[I2C sensors on gateway’s device](https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4)
+along GPIO actuators (all without any cloud connectivity).
 
-To get started, first install the gateway according to these straightforward instructions:
+To get started, first install the gateway according to
+[project's straightforward instructions](https://iot.mozilla.org/gateway/):
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://i.vimeocdn.com/video/705407512.jpg)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
 ### Prepare SD Card ###
 
-You need to download the Raspbian based image "gateway-0.7.0.img.zip"
+You need to 
+[download the Raspbian based image "gateway-0.7.0.img.zip"](https://github.com/mozilla-iot/gateway/releases/download/)
 and dump contents of the 1GB archive to SD card (4GB should be enough as 2.6GB will be used).
 
 ```sh
@@ -61,7 +67,8 @@ sudo umount /media/$USER/*
 
 Next, install the SD card in your Raspberry PI 3 (Older RPis could work too, particularly if you have a wifi adapter).
 
-When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using mDNS (multicast DNS)
+When it has completed the first boot, you can check that the Avahi daemon is registering “gateway.local” using 
+[mDNS (multicast DNS)](https://en.wikipedia.org/wiki/Multicast_DNS)
 
 
 TODO
@@ -186,16 +193,30 @@ Then press “Done” at bottom.
 From this point, you can decide to control a virtual lamp from the UI, 
 and even establish some basic rules (second entry in menu) with more virtual resources.
 
+https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png
+
 
 ### Sensing Reality ###
 
 Because IoT is not about virtual worlds, let’s see how to deal with the physical world using sensors and actuators.
 
-For sensors, there are many way to connect them to computers using analog or digital inputs on different buses.  To make it easier for applications developers, this can be abstracted using W3C’s generic sensors API.
+For sensors, there are many way to connect them to computers using analog or digital inputs on different buses.
+To make it easier for applications developers, this can be abstracted following
+[W3C’s generic sensors API](https://w3c.github.io/sensors/).
 
-While working on IoT.js‘s modules, I made a “generic-sensors-lite” module that abstracted a couple of I2C drivers from the NPM repository.  To verify the concept, I have made an adapter for Mozilla’s IoT Gateway (which is running Node.js), so I published the generic-sensors-lite NPM module first.
+While working on IoT.js‘s modules, I made a 
+[“generic-sensors-lite”](https://www.npmjs.com/package/generic-sensors-lite)
+module that abstracted a couple of I2C drivers from the NPM repository. 
 
-Before using the mozilla-iot-generic-sensors-adapter, you need to enable the I2C bus on the gateway (version 0.4.0, master has I2C enabled by default).
+To verify the concept, I have made an 
+[adapter for Mozilla’s IoT Gateway (which is running Node.js)]([https://github.com/rzr/mozilla-iot-generic-sensors-adapter), so I published the generic-sensors-lite NPM module first for NodeJs (it's supporting both runtimes).
+
+
+[I2C bus is enabled by default](https://github.com/mozilla-iot/gateway/pull/886)
+
+
+Before using the mozilla-iot-generic-sensors-adapter,
+you need to enable the I2C bus on the gateway (version 0.4.0, master has I2C enabled by default).
 
 TODO: ssh
 
@@ -224,7 +245,7 @@ i2c_bcm2835 16384 0
 
 Of course you’ll need at least one real sensor attached to the I2C pin of the board.  Today only 2 modules are supported:
 
-* BH1750: for measuring illuminance (module is about 1 or 2 USD
+* [BH1750](https://www.gearbest.com/development-boards/pp_70483.html?vip=964144): for [measuring illuminance](https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14) (module is about 1 or 2 USD)
 * BMP085: for measuring temperature, or any compatible sensor (ie: BMP180)
 
 You can double check if addresses are present on I2C the bus:
@@ -251,7 +272,10 @@ TODO : add
 Generic Sensors 0.0.6 
  
 
-Until sensors adapter is officially supported by the mozilla iot gateway, you’ll need to install it on the device (and rebuild dependencies on the target) using:
+Until sensors adapter is officially supported by the mozilla iot gateway, 
+you’ll need to install it on the device (and rebuild dependencies on the target) using:
+
+https://github.com/mozilla-iot/addon-list/pull/54
 
 ```sh
 url=https://github.com/rzr/mozilla-iot-generic-sensors-adapter
@@ -310,11 +334,14 @@ Then they will appear as:
 * http://gateway.local:8080/things/0 (for Ambient Light Sensor)
 * http://gateway.local:8080/things/1 (for Temperature Sensor)
 
-To get value updated in the UI, they need to turned on first (try again if you find a big, and file tickets I will forward to drivers authors).
+To get value updated in the UI, they need to turned on first (try again if you find a big, and 
+[file tickets](https://github.com/rzr/mozilla-iot-generic-sensors-adapter/issues)
+I will forward to drivers authors).
 
 A GPIO adapter can be also used for actuators, as shown in this demo video.
 
-If you have other sensors, check if the community has shared a JS driver, and please let me know about integrating new sensors drivers in generic-sensors-lite
+If you have other sensors, check if the community has shared a JS driver,
+and please let me know about integrating [new sensors drivers in generic-sensors-lite](https://github.com/rzr/generic-sensors-lite/issues)
 
 
 ## MORE ##
@@ -338,27 +365,18 @@ sudo apt-get install zile jq screen
 
 Then install [[IoTjs]] and start implementing some webthings
 
+https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png
+
+https://vimeo.com/273037442
+
 
 ## RESOURCES: ##
 
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
-* https://github.com/mozilla-iot/gateway/tree/0.4.0
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik
-* https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4
-* https://iot.mozilla.org/gateway/
+* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik 
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/raspbian
-* https://github.com/mozilla-iot/gateway/releases/download/0.4.0/gateway-0.4.0.img.zip
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/pi
-* https://en.wikipedia.org/wiki/Multicast_DNS
-* https://w3c.github.io/sensors/
 * https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/iotjs
-* https://github.com/rzr/generic-sensors-lite
-* https://www.npmjs.com/package/generic-sensors-lite
-* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-* https://github.com/mozilla-iot/gateway/pull/886
-* https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171#14
-* https://www.gearbest.com/development-boards/pp_70483.html?vip=964144
-* https://github.com/mozilla-iot/addon-list/pull/54
 * https://github.com/rzr/mozilla-iot-generic-sensors-adapter
 * https://github.com/rzr/generic-sensors-lite
 
