@@ -310,6 +310,12 @@ oauthClients.register(
 
 ```
 
+### BABYLONJS: (WIP) ###
+
+[![BabylonJs](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/009/060/small/a10838b8e2b9d5eb.png#)](https://social.samsunginter.net/@rzr/101863145113328753# "BabylonJs")
+
+* https://doc.babylonjs.com/api/
+
 
 ### LINKS: ###
 
