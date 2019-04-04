@@ -1,5 +1,6 @@
 # DOCKER #
 
+
 ## WEBTHING-IOTJS ON DOCKER: ##
 
 For developer convenience previous instructions are also verified in a Docker container too:
@@ -8,10 +9,17 @@ For developer convenience previous instructions are also verified in a Docker co
 # sudo=sudo # TODO: setup docker for user
 sudo apt-get install docker.io docker-compose # Or adapt for non Debian based OS
 # sudo=sudo # if docker not configured for user
-$sudo docker run --net host  rzrfreefr/webthing-iotjs:webthing-iotjs-0.8.2
+$sudo docker run --net host rzrfreefr/webthing-iotjs:latest
 
 curl http://localhost:8888/1/properties/level
 {"level":8.188338644265732
+```
+
+Note, before of buffered output, it should take some time to display
+wait some minutes before it gets flushed to console,
+also make sure that port is not used, you can check before:
+```sh
+sudo lsof | grep :8888
 ```
 
 * https://hub.docker.com/r/rzrfreefr/webthing-iotjs/
@@ -211,16 +219,18 @@ This time a new example is running,
 it is implenting Hardware Input/Output (GPIO) of the device itself.
 
 Once connected to the [[Gateway]] using [[Gateway]]'s thing URL adapter),
-user can log in the UI or [[WebApp]] and then control "on board" LEDs and monitor Buttons & ADC [[sensors]].
+user can log in the UI or [[WebApp]] and then control "on board" LEDs
+and monitor [[Sensor]]s (Buttons & ADC).
 
 [![artik710](https://pbs.twimg.com/media/DkQ3b9MXsAAA3hu?name=900x900&format=png#artik710.png)](https://twitter.com/RzrFreeFr/status/1028008260253745152#artik710.png "#ARTIK710 WebThing")
 
 
-Status: Merged upstream in webthing-node
+Status: Merged upstream in webthing-node and released
 
-* https://github.com/mozilla-iot/webthing-node/pull/30
+* https://github.com/mozilla-iot/webthing-node/pull/30# (Released)
 
-Note, that we overrode the image because iotjs's snapshot is not supporting armel, but armhf or x86 etc.
+Note, that we overrode the image because iotjs's snapshot is not supporting armel,
+but armhf or x86 etc.
 Debian:9 armv7l is supported and for Ubuntu you could build iotjs in container.
 
 * https://github.com/moby/moby/issues/34875
@@ -240,6 +250,7 @@ More info about this device:
 * https://www.artik.io/modules/artik-710/
 * https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/ (TODO)
 
+
 ### MISC ###
 
 #### ARM64 ####
@@ -248,6 +259,7 @@ Check arm64v8/node:carbon support:
 
   * https://stackoverflow.com/questions/52988216/why-npm-install-fails-in-armv7-docker-image-when-installing-package-globally
   * https://stackoverflow.com/questions/52196518/could-not-get-uid-gid-when-building-node-docker
+
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
