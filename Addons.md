@@ -1,6 +1,6 @@
 # MOZILLA IOT GATEWAY ADD-ONS #
 
-## Connecting sensors to Mozilla’s IoT Gateway: ##
+## CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY: ##
 
 Here is an up to date article about my first "Mozilla-IoT" contribution,
 the generic sensors adapter for the Things gateway project
@@ -37,7 +37,7 @@ To get started, first install the gateway according to
 [![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
-### Prepare SD Card: ###
+### PREPARE SD CARD: ###
 
 To use adapter version 0.4.0 or later of gateway is needed,
 but I encourage to install a fresh latest release.
@@ -61,7 +61,7 @@ wget -O- "$url" | funzip | sudo dd of="$dev" bs=8M oflag=dsync
 sync
 ```
 
-### First boot: ###
+### FIRST BOOT: ###
 
 Next, install the SD card in your Raspberry Pi, 
 (Older RPis could work too, even if you no wifi adapter).
@@ -74,7 +74,7 @@ that the Avahi daemon is registering "gateway.local" using
 It should takes a couple of minutes to get up, if unsure you can ping 'gateway.local'.
 
 
-### Logging in: ###
+### LOGGING IN: ###
 
 Either you connect to the gateway by WiFi or Wired (running in your LAN),
 for later case you should be able to access the web server by a fixed address.
@@ -163,7 +163,7 @@ No devices yet. Click + to scan for available devices.
 ```
 
 
-### Filling dashboard: ###
+### FILLING DASHBOARD: ###
 
 You can start filling your dashboard with Virtual Resources,
 
@@ -215,7 +215,7 @@ with more virtual resources.
 [![virtual-things](https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/19# "virtual-things")
 
 
-### Sensing Reality: ###
+### SENSING REALITY: ###
 
 Because IoT is not about virtual worlds
 ([is it?](https://social.samsunginter.net/@rzr/101867385704982854)), 
@@ -249,7 +249,7 @@ For actuators, either you use virtual things,
 or use GPIO adapter and make some wiring on PI header.
 
 
-### Install mozilla-iot-generic-sensors-adapter: ###
+### INSTALL MOZILLA-IOT-GENERIC-SENSORS-ADAPTER: ###
 
 Since addon landed in repository so the procedure is same:
 
@@ -283,7 +283,7 @@ Then "Done" button at bottom of page.
 
 Then they will appear on page and they should be turned on individually on respective page:
 
-* http://gateway.local/things/generic-sensors-0# (Ambiant)
+* http://gateway.local/things/generic-sensors-0# (Ambient)
 * http://gateway.local/things/generic-sensors-1# (Color)
 * http://gateway.local/things/generic-sensors-2# (Temperature)
 
@@ -309,9 +309,9 @@ npm install
 ```
 
 
-## SIMULATE ##
+## SIMULATE: ##
 
-If you don't have the sensors, they can be mocked using "simulator" controllers,
+If you don't have any sensors devices, they can be mocked using "simulator" controllers,
 
 For example the Color Sensor is removed, 
 it can be edited from adaptor's schemas:
