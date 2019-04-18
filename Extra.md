@@ -6,7 +6,7 @@ This wiki contain extra documentation not specific to WebThings on IoT.js :
 * [[Gateway]] page is the starting point to connect your [[Home]]'s Webthings
 * [[WebApp]] gives hints about creating offline webapps for browsing [[Gateway]]'s things
 * [[MCU]] page is listing some developements on Microcontrollers (Arduino, ESP, but not [[TizenRT]])
-* [[Addons]] about adapters ([[Sensors]], [[Social]] ...)
+* [[Addons]] about adapters ([[I2C]], [[Sensors]], [[Social]] ...)
 
 While those pages mention use of IoT.js not not only:
 
