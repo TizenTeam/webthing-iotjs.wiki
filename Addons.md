@@ -297,6 +297,35 @@ please let me know about supporting in:
 
 
 
+## SIMULATE ##
+
+If you don't have the sensors, they can be mocked using "simulator" controllers,
+
+For example the Color Sensor is removed, 
+it can be edited from adaptor's schemas:
+
+From Menu / Settings / Addons /  Generic Sensors / Configure
+
+```
+URL: http://gateway.local/settings/addons/config/generic-sensors-adapter
+
+generic-sensors
+(...)
+type: customSensor
+sensorType: colorSensor
+sensorController: tcs34725
+(...)
+```
+
+Replace "sensorController" value to "simulator", and press Apply.
+Then back to "things" page, add the "Color Sensor" ,
+turn it on and you'll see the color updated randomly each seconds.
+
+Note that color sensor is 
+[not yet an approved "W3C generic sensor"](https://github.com/w3c/ambient-light/issues/9#)
+but it can be a good example to learn IoT.js, WebThings or even do some
+[UI/XR experiments](https://github.com/samsunginternet/color-sensor-js#)
+
 
 ## EXTRA / MORE ##
 
