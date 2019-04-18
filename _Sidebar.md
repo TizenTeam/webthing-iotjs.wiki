@@ -12,7 +12,7 @@
   * Notification service using Mastodon FLOSS
 * [[TizenRT]]: 
   * webthing-iotjs on ARTIK05x
-* [[Sensor]]: 
+* [[Sensor]]: and [[Actuator]]
   * Physical interactions
 * [[Extra]] hints:
   * [[Docker]]: About running in container

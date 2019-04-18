@@ -1,15 +1,15 @@
 # MOZILLA IOT GATEWAY ADD-ONS #
 
-## Connecting sensors to Mozilla’s IoT Gateway ##
+## Connecting sensors to Mozilla’s IoT Gateway: ##
 
-Here is an updated post about our first Mozilla’s IoT efforts,
-the generic sensors adapter and specifically the gateway project
+Here is an up to date article about my first "Mozilla-IoT" contribution,
+the generic sensors adapter for the Things gateway project
 which is illustrating 
 ["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things)
 concept to create a decentralized Internet of Things,
 using Web technologies.
 
-Today we will focus on the gateway,
+Today we will focus on Mozilla's gateway,
 as it is the core component of the whole framework.
 ["Version 0.8.0 was released"](https://github.com/mozilla-iot/gateway/releases)
 on begining of 2019,
@@ -24,7 +24,7 @@ but it should be possible to port to other single board computers
 The post will explain how to get started and 
 how to establish basic automation using 
 [I2C sensors on gateway’s device](https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4)
-along GPIO actuators (all with "PrivacyByDesign" or without any cloud connection).
+along actuators (all with "PrivacyByDesign" or without any cloud connection).
 
 To get started, first install the gateway according to
 [project's straightforward instructions](https://iot.mozilla.org/gateway/):
@@ -32,7 +32,7 @@ To get started, first install the gateway according to
 [![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
-### Prepare SD Card ###
+### Prepare SD Card: ###
 
 To use adapter version 0.4.0 or later of gateway is needed,
 but I encourage to install a fresh latest release.
@@ -56,7 +56,7 @@ wget -O- "$url" | funzip | sudo dd of="$dev" bs=8M oflag=dsync
 sync
 ```
 
-### First boot ###
+### First boot: ###
 
 Next, install the SD card in your Raspberry Pi, 
 (Older RPis could work too, even if you no wifi adapter).
@@ -68,7 +68,7 @@ you can check that the Avahi daemon is registering "gateway.local" using
 It should takes a couple of minutes, if unsure you can try to ping 'gateway.local'.
 
 
-### Logging in ###
+### Logging in: ###
 
 Either you connect to the gateway by WiFi or Wired (running in your LAN),
 for later case you should be able to access the web server by a fixed address.
@@ -157,7 +157,7 @@ No devices yet. Click + to scan for available devices.
 ```
 
 
-### Filling dashboard ###
+### Filling dashboard: ###
 
 You can start filling your dashboard with Virtual Resources,
 
@@ -210,10 +210,10 @@ with more virtual resources.
 [![virtual-things](https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/19# "virtual-things")
 
 
-### Sensing Reality ###
+### Sensing Reality: ###
 
 Because IoT is not about virtual worlds
-([https://social.samsunginter.net/@rzr/101867385704982854](is it?)), 
+([is it?](https://social.samsunginter.net/@rzr/101867385704982854)), 
 let’s see how to deal with the physical world using sensors and actuators.
 
 For sensors, there are many way to connect them to computers
@@ -239,11 +239,13 @@ Today only 3 modules are supported, and they are easy to find:
 * [BMP085](https://www.amazon.com/JBtek-Barometric-Pressure-Temperature-Altitude/dp/B00UUS12PO/ref=rzr-21#): for measuring temperature, or any compatible sensor (ie: BMPX8X)
 * [TCS34725](https://www.amazon.com/Adafruit-Color-Sensor-Filter-White/dp/B00OKCRU5M/ref=rzr-21#): [color sensor](https://github.com/samsunginternet/color-sensor-js)
 
+For actuators, either you use virtual things,
+or use GPIO adapter and make some wiring on PI header.
 
-### Install mozilla-iot-generic-sensors-adapter ###
 
+### Install mozilla-iot-generic-sensors-adapter: ###
 
-The addon landed in repository so the procedure is same:
+Since addon landed in repository so the procedure is same:
 
 Go to addon menu, select, add, it's trivial
 
