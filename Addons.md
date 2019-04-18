@@ -37,7 +37,7 @@ along GPIO actuators (all with "PrivacyByDesign" or without any cloud connection
 To get started, first install the gateway according to
 [project's straightforward instructions](https://iot.mozilla.org/gateway/):
 
-[![mozilla-iot-gateway-sensors-20180406rzr](https://camo.githubusercontent.com/0e2e84abd8807bbb64d9080a4bbc8a3754e4c0dd/68747470733a2f2f7765622e617263686976652e6f72672f7765622f32303138313132393133313932302f68747470733a2f2f732d6f70656e736f757263652e6f72672f77702d636f6e74656e742f75706c6f6164732f323031382f30342f6d6f7a696c6c612d696f742d676174657761792d73656e736f72732d3230313830343036727a722d31303234783537362e706e672368747470733a2f2f692e76696d656f63646e2e636f6d2f766964656f2f3730353430373531322e6a7067#mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
+[![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 TODO: (but 1st version adapter was supporting 0.4.0 and later)
 
