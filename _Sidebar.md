@@ -19,5 +19,5 @@
   * [[MCU]]: About microcontrollers (not supported by [[TizenRT]])
   * [[WebApp]]: Alternate browser (Tizen and PWA)
   * [[GnuLinux]]: Article about Edison and other
-  * [[Raspbian]]: Artcile about [[RaspberryPi]]
+  * [[Raspbian]]: Article about [[RaspberryPi]]
   * [[TODO]]: Work in progress
