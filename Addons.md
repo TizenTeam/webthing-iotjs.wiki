@@ -329,6 +329,7 @@ but it can be a good example to learn IoT.js, WebThings or even do some
 
 If you have or want other sensors to be supported,
 [just file a ticket in "generic-sensors-lite"](https://github.com/rzr/generic-sensors-lite/issues)
+.
 
 Developing on device is also possible.
 Just enable SSH and clone the adapter:
