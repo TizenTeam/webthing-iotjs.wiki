@@ -309,6 +309,9 @@ cd $dir
 npm install
 ```
 
+[![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/85/mozillathingsfosdem2019-21-320.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25)
+
+
 
 ## SIMULATE: ##
 
@@ -340,12 +343,14 @@ but it can be a good example to learn IoT.js, WebThings or even do some
 [UI/XR experiments](https://github.com/samsunginternet/color-sensor-js#).
 
 
+
 ## RESOURCES: ##
 
 * https://github.com/rzr/mozilla-iot-generic-sensors-adapter
 * https://www.npmjs.com/package/generic-sensors-lite
 * https://github.com/rzr/webthing-iotjs/wiki/Gateway
 * https://github.com/rzr/webthing-iotjs/wiki/Sensor
+* https://fosdem.org/2019/schedule/event/project_things/
 
 
 ## LICENSE: ##
