@@ -309,7 +309,7 @@ cd $dir
 npm install
 ```
 
-[![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/85/mozillathingsfosdem2019-21-320.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25)
+[![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-24-638.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25)
 
 
 
