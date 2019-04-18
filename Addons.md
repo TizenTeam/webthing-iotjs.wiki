@@ -68,7 +68,8 @@ Next, install the SD card in your Raspberry Pi,
 
 When it has completed the first boot,
 you can check on your router
-that the Avahi daemon is registering "gateway.local" using
+that the 
+[Avahi](https://en.wikipedia.org/wiki/Avahi_(software)) daemon is registering "gateway.local" using
 [mDNS (multicast DNS)](https://en.wikipedia.org/wiki/Multicast_DNS)
 
 It should takes a couple of minutes to get up, if unsure you can ping 'gateway.local'.
