@@ -91,9 +91,11 @@ Misc:
 
 Is there any X/Y track pad events ?
 
-```sh
+```
 com.sec.android.app.svrbrowser.apk
 ```
+
+* https://github.com/mozilla/hubs/wiki/Hubs-Controls#touchscreen-controls
 
 
 ## WEBAPP: ##
