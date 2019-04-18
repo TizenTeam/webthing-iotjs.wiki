@@ -239,12 +239,13 @@ To verify the concept, I have made an
 , so I published the generic-sensors-lite NPM module first for NodeJs (it's supporting both runtimes).
 
 
-Of course you’ll need at least one real sensor attached to the I2C pin of the board.
-Today only 3 modules are supported:
+Of course you’ll need at least one real sensor attached to the I2C pins of the board.
 
-* [BH1750](https://www.gearbest.com/development-boards/pp_70483.html?vip=964144): for [measuring illuminance](https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171/14#) (module is about 1 or 2 USD)
-* BMP085: for measuring temperature, or any compatible sensor (ie: BMP180)
-* TCS34725: [color sensor](https://github.com/samsunginternet/color-sensor-js)
+Today only 3 modules are supported, and they are easy to find:
+
+* [BH1750](https://www.amazon.com/HiLetgo-BH1750FVI-Digital-Intensity-Arduino/dp/B01DLG4NZC/ref=rzr-21#): for [measuring illuminance](https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171/14#) (module is about 1 or 2 USD)
+* [BMP085](https://www.amazon.com/JBtek-Barometric-Pressure-Temperature-Altitude/dp/B00UUS12PO/ref=rzr-21#): for measuring temperature, or any compatible sensor (ie: BMPX8X)
+* [TCS34725](https://www.amazon.com/Adafruit-Color-Sensor-Filter-White/dp/B00OKCRU5M/ref=rzr-21#): [color sensor](https://github.com/samsunginternet/color-sensor-js)
 
 
 ### Install mozilla-iot-generic-sensors-adapter ###
@@ -335,23 +336,18 @@ turn it on and you'll see the color updated randomly each seconds.
 Note that color sensor is 
 [not yet an approved "W3C generic sensor"](https://github.com/w3c/ambient-light/issues/9#)
 but it can be a good example to learn IoT.js, WebThings or even do some
-[UI/XR experiments](https://github.com/samsunginternet/color-sensor-js#)
+[UI/XR experiments](https://github.com/samsunginternet/color-sensor-js#).
 
 
 ## RESOURCES: ##
 
-* https://github.com/rzr/webthing-iotjs/wiki/Sensor
 * https://github.com/rzr/webthing-iotjs/wiki/Gateway
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/category/internet-of-things/
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/artik 
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/raspbian
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/pi
-* https://web.archive.org/web/20180928033135/https://s-opensource.org/tag/iotjs
+* https://github.com/rzr/webthing-iotjs/wiki/Sensor
 * https://github.com/rzr/mozilla-iot-generic-sensors-adapter
 * https://github.com/rzr/generic-sensors-lite
 
 
-## LICENSE ##
+## LICENSE: ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
 
