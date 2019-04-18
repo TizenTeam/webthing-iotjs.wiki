@@ -10,12 +10,13 @@ concept to create a decentralized Internet of Things,
 using Web technologies.
 
 Today we will focus on Mozilla's gateway,
-as it is the core component of the whole framework.
+as it is the core component of the whole "Things" framework.
 ["Version 0.8.0 was released"](https://github.com/mozilla-iot/gateway/releases)
-on begining of 2019,
+on this 2019's spring,
 so you can try it your own on Raspberry Pi.
 
-The Raspberry Pi 3 is the reference platform, 2 is working fine too
+The Raspberry Pi 3 is the reference platform,
+RPi 2 is working fine too
 but it should be possible to port to other single board computers
 (supporting [[GnuLinux]] like 
 [ARTIK](https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr)
@@ -24,10 +25,14 @@ but it should be possible to port to other single board computers
 The post will explain how to get started and 
 how to establish basic automation using 
 [I2C sensors on gateway’s device](https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4)
-along actuators (all with "PrivacyByDesign" or without any cloud connection).
+along actuators
+(all with 
+["PrivacyByDesign"](https://en.wikipedia.org/wiki/Privacy_by_design)
+)
+or without any cloud connection).
 
 To get started, first install the gateway according to
-[project's straightforward instructions](https://iot.mozilla.org/gateway/):
+[project's straightforward instructions](https://iot.mozilla.org/gateway/).
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
@@ -62,10 +67,11 @@ Next, install the SD card in your Raspberry Pi,
 (Older RPis could work too, even if you no wifi adapter).
 
 When it has completed the first boot,
-you can check that the Avahi daemon is registering "gateway.local" using 
+you can check on your router
+that the Avahi daemon is registering "gateway.local" using
 [mDNS (multicast DNS)](https://en.wikipedia.org/wiki/Multicast_DNS)
 
-It should takes a couple of minutes, if unsure you can try to ping 'gateway.local'.
+It should takes a couple of minutes to get up, if unsure you can ping 'gateway.local'.
 
 
 ### Logging in: ###
@@ -89,7 +95,7 @@ public
 [Skip]
 ```
 
-We can skip it for now, but pressing the bottom button.
+We can skip it for now, by pressing the bottom "Skip" button.
 
 ```
 URL: http://gateway.local/connecting
@@ -188,9 +194,8 @@ ThingURLAdapter (thing-url-adapter)
 VirtualThingsAdapter (virtual-things)
 ```
 
-You can then go back to the "Things" page (it’s the first entry in the menu):
-
-We can start adding "things" by pressing the bottom "+" icon.
+You can then go back to the "Things" page (it’s the first entry in the menu);
+we can start adding "things" by pressing the bottom "+" icon.
 
 ```
 URL: http://gateway.local/things
@@ -201,7 +206,7 @@ Color Light
 [Save]
 ```
 
-Then press "Done" at bottom of list.
+Then press "Save" and "Done" at bottom of list.
 
 From this point, you can decide to control a virtual lamp from the UI, 
 and even establish some basic rules (second entry in menu) 
@@ -228,7 +233,8 @@ module that abstracted a couple of I2C drivers from the NPM repository.
 
 To verify the concept, I have made an 
 [adapter for Mozilla’s IoT Gateway (which is running Node.js)]([https://github.com/rzr/mozilla-iot-generic-sensors-adapter)
-, so I published the generic-sensors-lite NPM module first for NodeJs (it's supporting both runtimes).
+, so I published the generic-sensors-lite NPM module first for NodeJs
+(it's supporting both runtimes).
 
 
 Of course you’ll need at least one real sensor attached to the I2C pins of the board.
