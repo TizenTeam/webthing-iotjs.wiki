@@ -1,3 +1,13 @@
+# I2C #
+
+[[Gateway]] can be extended using [[Addons]]
+
+Originally published at:
+
+* https://web.archive.org/web/20181208022842/https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+* https://github.com/rzr/webthing-iotjs/wiki/Addons
+
+
 ## EXTRA / MORE ##
 
 TODO: (but 1st version adapter was supporting 0.4.0 and later)

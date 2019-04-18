@@ -1,13 +1,5 @@
 # MOZILLA IOT GATEWAY ADD-ONS #
 
-[[Gateway]] can be extended using addons
-
-Originally published at:
-
-* https://web.archive.org/web/20181208022842/https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
-* https://github.com/rzr/webthing-iotjs/wiki/Addons
-
-
 ## Connecting sensors to Mozilla’s IoT Gateway ##
 
 Here is an updated post about our first Mozilla’s IoT efforts,
@@ -341,10 +333,10 @@ but it can be a good example to learn IoT.js, WebThings or even do some
 
 ## RESOURCES: ##
 
+* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+* https://www.npmjs.com/package/generic-sensors-lite
 * https://github.com/rzr/webthing-iotjs/wiki/Gateway
 * https://github.com/rzr/webthing-iotjs/wiki/Sensor
-* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-* https://github.com/rzr/generic-sensors-lite
 
 
 ## LICENSE: ##
