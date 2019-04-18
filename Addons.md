@@ -29,7 +29,7 @@ along actuators (all with "PrivacyByDesign" or without any cloud connection).
 To get started, first install the gateway according to
 [project's straightforward instructions](https://iot.mozilla.org/gateway/):
 
-[![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://vimeo.com/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
+[![mozilla-iot-gateway-sensors-20180406rzr](https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://player.vimeo.com/video/263556462#mozilla-iot-gateway-sensors-20180406rzr# "mozilla-iot-gateway-sensors-20180406rzr")
 
 
 ### Prepare SD Card: ###
