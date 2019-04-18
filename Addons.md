@@ -291,25 +291,7 @@ Then they will appear on page and they should be turned on individually on respe
 
 To get value updated in the UI, they need to be turned on first
 
-If you have or want other sensors to be supported it is possible,
-please let me know about supporting in:
-[new sensors drivers in generic-sensors-lite](https://github.com/rzr/generic-sensors-lite/issues)
-
-
-Note, 
-If you dare to develop new features
-[I2C bus is enabled by default](https://github.com/mozilla-iot/gateway/pull/886), 
-Just enable SSH and clone the adapter on device:
-
-```sh
-url=https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-dir=${HOME}/.mozilla-iot/addons/generic-sensors-adapter
-git clone --depth 1 $url $dir
-cd $dir
-npm install
-```
-
-[![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-24-638.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25)
+[![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-24-638.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25#webthing-iotjs-opendata#)
 
 
 
@@ -342,6 +324,39 @@ Note that color sensor is
 but it can be a good example to learn IoT.js, WebThings or even do some
 [UI/XR experiments](https://github.com/samsunginternet/color-sensor-js#).
 
+
+## MORE: ##
+
+If you have or want other sensors to be supported,
+[just file a ticket in "generic-sensors-lite"](https://github.com/rzr/generic-sensors-lite/issues)
+
+Developing on device is also possible.
+Just enable SSH and clone the adapter:
+
+```sh
+url=https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+dir=${HOME}/.mozilla-iot/addons/generic-sensors-adapter
+git clone --depth 1 $url $dir
+cd $dir
+npm install
+```
+
+[I2C bus is enabled by default](https://github.com/mozilla-iot/gateway/pull/886),
+on issues you can double check if sensors' addresses are present on I2C the bus:
+
+```sh
+sudo apt-get install i2c-tools
+/usr/sbin/i2cdetect -y 1
+#|      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+#| 00: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 20: -- -- -- 23 -- -- -- -- -- 29 -- -- -- -- -- --
+#| 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+#| 70: -- -- -- -- -- -- -- 77
+```
 
 
 ## RESOURCES: ##
