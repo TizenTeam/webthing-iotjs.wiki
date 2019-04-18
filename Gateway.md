@@ -406,12 +406,14 @@ are only distributed as source
 
 * TODO: package sqlite for node 10 on various arch:
 
+  * https://github.com/mapbox/node-sqlite3/commits?author=rzr
   * https://github.com/mapbox/node-sqlite3/issues/994# (Status: Closed)
   * https://github.com/TizenTeam/node-sqlite3#
-  * https://github.com/mapbox/node-sqlite3/issues/418# (Status: Open)
-  * https://github.com/mapbox/node-sqlite3/pull/1076# (Status: Merged)
+  * https://github.com/mapbox/node-sqlite3/issues/418# (Status: Open, [[Docker]])
+  * https://github.com/mapbox/node-sqlite3/pull/1076# (Status: Released)
   * https://github.com/mapbox/node-sqlite3/pull/1028# (Status: Open)
   * https://github.com/mapbox/node-sqlite3/blob/master/CHANGELOG.md#401
+  * https://github.com/mapbox/node-sqlite3/pull/1147# (Status: Open)
   * https://dl.bintray.com/rzr/devel/
 
 
