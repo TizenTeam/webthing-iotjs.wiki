@@ -16,7 +16,9 @@ Special thanks to Fabien, for A-Frame PoC:
 
 Work is still in progress at:
 
-* https://github.com/SamsungInternet/webthings-webapp/tree/aframe/master
+* https://github.com/SamsungInternet/webthings-webapp/
+
+[![#wotxr-20190320rzr](https://i.vimeocdn.com/video/776695905.jpg#)](https://player.vimeo.com/video/331347754#wotxr-20190320rzr# "#wotxr-20190320rzr"]
 
 
 ### DEMO ###
