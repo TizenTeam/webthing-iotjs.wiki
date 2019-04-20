@@ -42,7 +42,66 @@ but it can be used for other boards without analog like RaspberryPi
 and use potentiometer as "hardware threshold").
 
 
-## RGB LAMP: ON ESP8266 ##
+
+## MORE WITH STM32 (IN PROGRESS) ##
+
+Update: It's is working for me, I can explain more, ask me at:
+
+* https://github.com/rzr/webthing-iotjs/issues/3
+
+
+[[IotJs]] is also supporting NuttX kernel on STM32F4
+
+Track status at:
+
+* https://github.com/rzr/webthing-iotjs/issues/3
+
+More hints shared at:
+
+* https://mastodon.social/@rzr/101245261494651076
+
+
+Hints and work in progress:
+
+```sh
+git clone -b sandbox/rzr/nuttx/devel https://github.com/rzr/rzr-wip/ ; cd rzr-wip
+make nuttx/devel
+make iotjs/devel # Enable IoT.js on 2d build
+```
+
+
+### STM32F7 (IN PROGRESS) ###
+
+Basic [[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
+
+Usage:
+
+```sh
+mount -t procfs /proc ; mkdir /tmp ; mount -t tmpfs /tmp ; df
+ifconfig ; ifdown eth0 ; ifconfig eth0 hw 00:80:E1:34:ff:ff; 
+ifconfig ifup eth0; renew eth0; ifconfig
+ifconfig ping 8.8.8.8 ; ping ifconfig.me 
+cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
+cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
+```
+
+* TODO
+* https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
+
+
+### ARDUINO ###
+
+Alternatively arduino framework can be used with a couple of fixes:
+
+* https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
+* https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Merged)
+* https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
+
+
+
+## ESP8266: RGB LAMP ##
+
+Note: [[IotJs]] is not used here, only [[Arduino]] API.
 
 Developing webthing on Arduino APIs or compatible platforms
 such as Espressif ESP8266 or ESP32
@@ -66,7 +125,9 @@ Watch video for more:
 [![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "webthing-esp8266-webapp-20180602rzr Demo video")
 
 
-## LEVELSENSOR: ON ARDUINO ##
+## ARDUINO: LEVELSENSOR ##
+
+Note: [[IotJs]] is not used here, only [[Arduino]] API.
 
 Since I shared a slightly more advanced example that handle ADC port,
 it was used to monitor the moisture of the ground of a plant, or any analogic sensor:
@@ -117,58 +178,6 @@ and a few others plus QEmu.
 The key feature for Javascript developers is IoT.js support, this mean 
 code can be portable from on GNU/Linux OS to contrained devices
 without any rebuild effort, which is is not the case of Arduino compabible devices.
-
-
-## MORE WITH STM32 (IN PROGRESS) ##
-
-[[IotJs]] is also supporting NuttX kernel on STM32F4
-
-Track status at:
-
-* https://github.com/rzr/webthing-iotjs/issues/3
-
-More hints shared at:
-
-* https://mastodon.social/@rzr/101245261494651076
-
-
-Hints and work in progress:
-
-```sh
-git clone -b sandbox/rzr/nuttx/devel https://github.com/rzr/rzr-wip/ ; cd rzr-wip
-make nuttx/devel
-make iotjs/devel # Enable IoT.js on 2d build
-```
-
-
-### STM32F7 (IN PROGRESS) ###
-
-Basic [[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
-
-Usage:
-
-```sh
-mount -t procfs /proc ; mkdir /tmp ; mount -t tmpfs /tmp ; df
-ifconfig ; ifdown eth0 ; ifconfig eth0 hw 00:80:E1:34:ff:ff; 
-ifconfig ifup eth0; renew eth0; ifconfig
-ifconfig ping 8.8.8.8 ; ping ifconfig.me 
-cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
-cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
-```
-
-Status:
-
-* TODO
-* https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
-
-
-### ARDUINO ###
-
-Alternatively arduino framework can be used with a couple of fixes:
-
-* https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
-* https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Merged)
-* https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
 
 
 #### STATUS: UPSTREAMED ####
