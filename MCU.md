@@ -42,7 +42,6 @@ but it can be used for other boards without analog like RaspberryPi
 and use potentiometer as "hardware threshold").
 
 
-
 ## MORE WITH STM32 (IN PROGRESS) ##
 
 Update: It's is working for me, I can explain more, ask me at:
@@ -50,7 +49,7 @@ Update: It's is working for me, I can explain more, ask me at:
 * https://github.com/rzr/webthing-iotjs/issues/3
 
 
-[[IotJs]] is also supporting NuttX kernel on STM32F4
+[[IotJs]] is also supporting [[NuttX]] kernel on STM32F7.
 
 Track status at:
 
@@ -85,8 +84,11 @@ cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
 cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 ```
 
-* TODO
+#### STATUS #### 
+
 * https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
+* https://github.com/pando-project/libtuv/pull/136# (Review)
+* https://github.com/pando-project/jerryscript/pull/2838# (Review)
 
 
 ### ARDUINO ###
@@ -96,7 +98,6 @@ Alternatively arduino framework can be used with a couple of fixes:
 * https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
 * https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Merged)
 * https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
-
 
 
 ## ESP8266: RGB LAMP ##
