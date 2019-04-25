@@ -87,8 +87,9 @@ cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 #### STATUS #### 
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
-* https://github.com/pando-project/libtuv/pull/136# (Review)
-* https://github.com/pando-project/jerryscript/pull/2838# (Review)
+* https://github.com/pando-project/libtuv/pull/136# (Merged)
+* https://github.com/pando-project/jerryscript/pull/2838# (Merged)
+* https://github.com/pando-project/iotjs/pull/1864#
 
 
 ### ARDUINO ###
