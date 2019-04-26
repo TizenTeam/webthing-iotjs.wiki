@@ -15,7 +15,7 @@ The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity fo
 Mozilla's Things project is one of them,
 this is no need to introduce Mozilla's organization,
 it is mostly known for Firefox web-browser or MDN website.
-but do you know about their
+But do you know about their
 [commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures](https://blog.mozilla.org/opendesign/)?
 
 Things framework is inspired by ["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things) 
