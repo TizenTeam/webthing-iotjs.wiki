@@ -17,7 +17,8 @@ and its [commitment to keep the web open by developing opensource focussing on u
 The world changed so much since Internet was widely deployed and massivly adopted.
 so regulations are also evolving.
 
-In 2018 [EU with GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation), was established
+In 2018 [GDPR from EU](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation), was established.
+
 [Articles 25 and 32](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679&from=EN#d1e3063-1-1)
 is encouraging services operator to invest into "PrivacyByDesign" systems,
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
