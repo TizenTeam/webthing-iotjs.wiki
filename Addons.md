@@ -20,7 +20,7 @@ so regulations are also evolving.
 In 2018 [EU with GDPR](https://en.wikipedia.org/wiki/General_Data_Protection_Regulation), was established
 [Articles 25 and 32](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679&from=EN#d1e3063-1-1)
 is encouraging services operator to invest into "PrivacyByDesign" systems,
-[https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f](IoT is obviously part of this).
+[IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
 
 The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects,
 so we joined the flow and we shared a couple of contributions to community.
