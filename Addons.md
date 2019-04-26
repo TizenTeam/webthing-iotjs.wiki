@@ -2,7 +2,7 @@
 
 ## CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY: ##
 
-### CONTEXT ###
+### CONTEXT: ###
 
 Since Internet was widely deployed and massively adopted,
 the world changed so much so regulations are also evolving.
@@ -12,7 +12,7 @@ In 2018 [GDPR from EU](https://en.wikipedia.org/wiki/General_Data_Protection_Reg
 are encouraging services operators to invest into "[PrivacyByDesign](https://en.wikipedia.org/wiki/Privacy_by_design)" systems,
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
 
-### THINGS ###
+### THINGS PROJECT: ###
 
 The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects.
 
