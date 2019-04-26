@@ -2,6 +2,8 @@
 
 ## CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY: ##
 
+### CONTEXT ###
+
 Since Internet was widely deployed and massively adopted,
 the world changed so much so regulations are also evolving.
 
@@ -11,6 +13,9 @@ are encouraging services operators to invest into "[PrivacyByDesign](https://en.
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
 
 The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects,
+
+
+### THINGS ###
 
 Mozilla's Things project is one of them,
 this is no need to introduce Mozilla's organization,
