@@ -2,18 +2,6 @@
 
 ## CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY: ##
 
-Here is an up to date article about my first "Mozilla-IoT" contribution,
-the generic sensors adapter for the Things gateway project
-which is illustrating 
-["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things)
-concept to create a decentralized Internet of Things,
-using Web technologies.
-
-First let me introduce about this Things project from Mozilla organization.
-
-Mozilla is mostly known for Firefox web-browser 
-and its [commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures](https://blog.mozilla.org/opendesign/).
-
 The world changed so much since Internet was widely deployed and massivly adopted.
 so regulations are also evolving.
 
@@ -23,7 +11,17 @@ are encouraging services operators to invest into "[PrivacyByDesign](https://en.
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
 
 The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects,
-so we joined the flow and we shared a couple of contributions to community.
+
+Mozilla things projet is one of them, the organization is mostly known for Firefox web-browser and its 
+[commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures](https://blog.mozilla.org/opendesign/),
+but let me introduce about this "Things project" from Mozilla organization.
+
+Things framework is inspired by ["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things) 
+concepts and is somehow decentralized because user data stays in user's network 
+unless explicitly shared to a peer, this a good base to experiment with.
+
+My first "Mozilla-IoT" contribution was the "generic sensors adapter"
+for the Things gateway.
 
 Today we will focus on Mozilla's gateway,
 as it is the core component of the whole "Things" framework.
