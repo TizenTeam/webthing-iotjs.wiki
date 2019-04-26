@@ -12,10 +12,9 @@ In 2018 [GDPR from EU](https://en.wikipedia.org/wiki/General_Data_Protection_Reg
 are encouraging services operators to invest into "[PrivacyByDesign](https://en.wikipedia.org/wiki/Privacy_by_design)" systems,
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
 
-The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects,
-
-
 ### THINGS ###
+
+The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects.
 
 Mozilla's Things project is one of them,
 this is no need to introduce Mozilla's organization,
