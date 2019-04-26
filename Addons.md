@@ -12,9 +12,11 @@ are encouraging services operators to invest into "[PrivacyByDesign](https://en.
 
 The paradigm shift from "cloud centric IoT" to the Edge is a good opportunity for FLOSS projects,
 
-Mozilla things projet is one of them, the organization is mostly known for Firefox web-browser and its 
-[commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures](https://blog.mozilla.org/opendesign/),
-but let me introduce about this "Things project" from Mozilla organization.
+Mozilla's Things project is one of them,
+this is no need to introduce Mozilla's organization,
+it is mostly known for Firefox web-browser or MDN website.
+but do you know about their
+[commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures](https://blog.mozilla.org/opendesign/)?
 
 Things framework is inspired by ["Web Of Things"](https://en.wikipedia.org/wiki/Web_of_Things) 
 concepts and is somehow decentralized because user data stays in user's network 
