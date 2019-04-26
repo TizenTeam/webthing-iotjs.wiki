@@ -277,7 +277,12 @@ manually or by rule engine.
 
 Related:
 
-* https://github.com/mozilla-iot/addon-list/pull/158# (Merged)
+* https://github.com/mozilla-iot/addon-list/pull/158# (Released: ~0.8.1)
+
+
+## STATUS ##
+
+* https://github.com/pando-devs/iotjs-modules/pull/18# (Review)
 
 
 ## RESOURCES ##

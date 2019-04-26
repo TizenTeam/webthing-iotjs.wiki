@@ -342,6 +342,7 @@ oauthClients.register(
 * https://glitch.com/edit/#!/airy-language?path=index.html:51:0
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
 * https://riptutorial.com/Download/aframe.pdf
+* https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Thursday
 
 
 ## LICENSE: ##

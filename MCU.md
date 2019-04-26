@@ -84,13 +84,15 @@ cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
 cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 ```
 
-#### STATUS #### 
+#### STATUS ####
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
 * https://github.com/pando-project/libtuv/pull/136# (Merged)
 * https://github.com/pando-project/jerryscript/pull/2838# (Merged)
-* https://github.com/pando-project/iotjs/pull/1864#
-
+* https://github.com/pando-project/iotjs/pull/1867# (Merged)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/859/nucleo-144-regenerate-f767-netnsh/diff# (Merged)
+* https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register# (Open)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/860/nucleo-144-mount-sysfs-for-ifconfig-for/diff# (Open)
 
 ### ARDUINO ###
 

@@ -117,10 +117,11 @@ distro="${ID}_${VERSION_ID}"
 distro=$(echo "${distro}" | sed 's/.*/\u&/')
 [ "ubuntu" != "${ID}" ] || distro="x${distro}"
 url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/${distro}"
-file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
+file="/etc/apt/sources.list.d/home:rzrfreefr:snapshot.list"
+curl -s ${url}/Release.key | gpg --with-fingerprint
+curl ${url}/Release.key | sudo apt-key add -v -
 echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
-
-sudo apt-get update -y
+sudo apt-get clean ; sudo apt-get update -y
 
 apt-cache search --full iotjs
 version=$(apt-cache show "iotjs-snapshot" \
