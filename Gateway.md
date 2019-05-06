@@ -636,8 +636,8 @@ git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 npm install @abandonware/bluetooth-hci-socket
 ```
 
-* https://github.com/mozilla-iot/thing-url-adapter/pull/64
-* https://github.com/mozilla-iot/gateway/pull/1441
+* https://github.com/mozilla-iot/thing-url-adapter/pull/64# (Status: Closed)
+* https://github.com/mozilla-iot/gateway/pull/1441# (Satus: Closed)
 * https://www.npmjs.com/package/@abandonware/bluetooth-hci-socket#
 * https://github.com/noble/node-bluetooth-hci-socket/issues/84# (Status: In progress)
 * https://github.com/noble/node-bluetooth-hci-socket/issues/85# (Status: In progress)
@@ -645,6 +645,11 @@ npm install @abandonware/bluetooth-hci-socket
 * https://github.com/noble/noble/issues/805# (Status: Open)
 * https://github.com/abandonware/noble/pull/1#
 * https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26
+
+
+## RESOURCES: ##
+
+* https://github.com/mozilla-iot/thing-url-adapter
 
 
 ## LICENSE ##
