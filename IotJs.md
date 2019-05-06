@@ -246,10 +246,12 @@ If looking for a simpler module check:
 * Update IoT.js in [[TizenRT]]
   * https://github.com/Samsung/iotjs/pull/1780
 
+
 ## RESOURCES: ##
 
-* https://s-opensource.org/tag/iotjs
 * https://github.com/Samsung/TizenRT/pull/2009# (Status: Merged)
+* http://www.sosconhistory.net/2017/pdf/day2_1150_3.pdf
+* https://groups.io/g/iotjs-dev
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
