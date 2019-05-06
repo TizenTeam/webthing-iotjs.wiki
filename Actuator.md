@@ -171,10 +171,12 @@ curl -X PUT -d '{ "Hand": 45 }' https://webthing-iotjs-robot.glitch.me/propertie
 #| {"Hand":45}
 
 curl https://webthing-iotjs-robot.glitch.me/properties
-#| {"Hand":45,"Arm":0,"Shoulder":0,"Body":0}p
+#| {"Hand":45,"Arm":0,"Shoulder":0,"Body":0}
 ```
 
 Notes to follow about XR View and CAD design (GLTF)...
+
+* https://components101.com/sites/default/files/component_datasheet/SG90%20Servo%20Motor%20Datasheet.pdf#
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
