@@ -158,6 +158,24 @@ git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 make start/board/traffic-phat
 ```
 
+### PWM: (WORK IN PROGRESS) ###
+
+Experimental Robot:
+
+```sh
+
+curl https://webthing-iotjs-robot.glitch.me/properties
+#| {"Hand":0,"Arm":0,"Shoulder":0,"Body":0}
+
+curl -X PUT -d '{ "Hand": 45 }' https://webthing-iotjs-robot.glitch.me/properties/Hand
+#| {"Hand":45}
+
+curl https://webthing-iotjs-robot.glitch.me/properties
+#| {"Hand":45,"Arm":0,"Shoulder":0,"Body":0}p
+```
+
+Notes to follow about XR View and CAD design (GLTF)...
+
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
