@@ -92,7 +92,11 @@ cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 * https://github.com/pando-project/iotjs/pull/1867# (Merged)
 * https://bitbucket.org/nuttx/nuttx/pull-requests/859/nucleo-144-regenerate-f767-netnsh/diff# (Merged)
 * https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register# (Open)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/860/nucleo-144-mount-sysfs-for-ifconfig-for/diff# (Open)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/860/nucleo-144-mount-sysfs-for-ifconfig-for/diff# (Merged)
+* https://github.com/pando-project/iotjs/pull/1869# (Merged)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/862# (Open)
+* https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
+
 
 ### ARDUINO ###
 
@@ -101,6 +105,14 @@ Alternatively arduino framework can be used with a couple of fixes:
 * https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
 * https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Merged)
 * https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
+
+
+### MISC ###
+
+* https://www.youtube.com/watch?v=VXsTLzI6idA
+* https://bitbucket.org/nuttx/nuttx/src/master/configs/nucleo-144/README.txt
+* http://nuttx.org/doku.php?id=wiki:howtos:port-drivers_stm32f7
+* https://bitbucket.org/nuttx/nuttx/commits/f06a2cabb578#chg-configs/nucleo-144/src/stm32_pwm.c
 
 
 ## ESP8266: RGB LAMP ##
@@ -127,6 +139,7 @@ Watch video for more:
 * https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10
 
 [![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "webthing-esp8266-webapp-20180602rzr Demo video")
+
 
 
 ## ARDUINO: LEVELSENSOR ##
