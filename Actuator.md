@@ -180,5 +180,3 @@ Notes to follow about XR View and CAD design (GLTF)...
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
-
-(edit test)
