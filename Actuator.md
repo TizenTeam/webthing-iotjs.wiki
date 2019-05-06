@@ -158,7 +158,7 @@ git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 make start/board/traffic-phat
 ```
 
-### PWM: (WORK IN PROGRESS) ###
+## PWM: (WORK IN PROGRESS) ##
 
 Experimental Robot:
 
