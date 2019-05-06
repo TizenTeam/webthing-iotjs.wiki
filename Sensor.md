@@ -2,7 +2,7 @@
 
 ## INTRODUCTION: ##
 
-In IoT and embedded world, sensors and [[Actuators]]
+In IoT and embedded world, sensors and [[Actuator]]
 are key components to interact with the external physical world,
 which is the base of many use cases or [[Concept]]s.
 
@@ -300,6 +300,12 @@ More hints shared at:
 
 * https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem
 * https://social.samsunginter.net/@rzr/101564201618024415
+
+Relate to:
+
+* https://github.com/w3c/ambient-light/issues/9
+* https://github.com/mozilla-iot/schemas/issues/48
+* https://ams.com/search#/TMD37821
 
 
 ## GENERIC SENSORS: ##
