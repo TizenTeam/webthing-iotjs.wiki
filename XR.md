@@ -20,7 +20,6 @@ Work is still in progress at:
 
 [![#wotxr-20190320rzr](https://i.vimeocdn.com/video/776695905.jpg#)](https://player.vimeo.com/video/331347754#wotxr-20190320rzr# "#wotxr-20190320rzr")
 
-
 ### DEMO ###
 
 Usage:
@@ -44,6 +43,13 @@ Misc:
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=http://192.100.0.63:8888
 
+
+### TWIN ###
+
+* http://twins.thing.cloudns.org/
+* http://twins.thing.cloudns.org/?url=https://rzr-twins.glitch.me
+* http://twins.thing.cloudns.org/?url=http://192.168.1.13:8888
+* https://rzr-twins.glitch.me/properties
 
 ### COMPONENTS: ###
 
