@@ -44,12 +44,13 @@ Misc:
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=http://192.100.0.63:8888
 
 
-### TWIN ###
+### TWINS ###
 
 * http://twins.thing.cloudns.org/
 * http://twins.thing.cloudns.org/?url=https://rzr-twins.glitch.me
 * http://twins.thing.cloudns.org/?url=http://192.168.1.13:8888
 * https://rzr-twins.glitch.me/properties
+
 
 ### COMPONENTS: ###
 
