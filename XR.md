@@ -57,6 +57,7 @@ Misc:
 * https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
     * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
   * https://glitch.com/edit/#!/caseyyee-aframe-ui-widgets
+  * https://caseyyee-aframe-ui-widgets.glitch.me/
 * https://github.com/etiennepinchon/aframe-material# 2D Widgets
   * https://etiennepinchon.github.io/aframe-material/
   * https://github.com/etiennepinchon/aframe-material/issues/38#
