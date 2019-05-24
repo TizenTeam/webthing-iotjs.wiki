@@ -20,6 +20,7 @@ Work is still in progress at:
 
 [![#wotxr-20190320rzr](https://i.vimeocdn.com/video/776695905.jpg#)](https://player.vimeo.com/video/331347754#wotxr-20190320rzr# "#wotxr-20190320rzr")
 
+
 ### DEMO ###
 
 Usage:
@@ -335,6 +336,7 @@ oauthClients.register(
 
 * http://things.rzr.cloudns.org/motor.html
 
+
 ### LINKS: ###
 
 * https://immersive-web.github.io/webxr/# Specs
@@ -355,6 +357,12 @@ oauthClients.register(
 * http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
 * https://riptutorial.com/Download/aframe.pdf
 * https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Thursday
+* https://kigiri.github.io/fetch/
+* https://blog.mozvr.com/a-saturday-night-gltf-workflow/# GLTF
+* https://github.com/mimeindustries/MeArm/issues/5# OSHW
+* https://en.wikipedia.org/wiki/COLLADA#
+* https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Wednesday#
+* https://github.com/KhronosGroup/glTF-Blender-IO/issues/403#
 
 
 ## LICENSE: ##

@@ -1,4 +1,4 @@
-# MOZILLA IOT GATEWAY ADD-ONS #
+# ADDONS #
 
 ## CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY: ##
 
@@ -11,6 +11,7 @@ In 2018 [GDPR from EU](https://en.wikipedia.org/wiki/General_Data_Protection_Reg
 [Articles 25 and 32](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679&from=EN#d1e3063-1-1)
 are encouraging services operators to invest into "[PrivacyByDesign](https://en.wikipedia.org/wiki/Privacy_by_design)" systems,
 [IoT is obviously part of this](https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f).
+
 
 ### THINGS PROJECT: ###
 
@@ -314,7 +315,6 @@ To get value updated in the UI, they need to be turned on first
 [![webthing-iotjs-opendata-20190202rzr](https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-24-638.jpg)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25#webthing-iotjs-opendata#)
 
 
-
 ## SIMULATE: ##
 
 If you don't have any sensors devices, they can be mocked using "simulator" controllers,
@@ -392,6 +392,7 @@ sudo apt-get install i2c-tools
 ## LICENSE: ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
+
 
 <!--  LocalWords: 
  -->
