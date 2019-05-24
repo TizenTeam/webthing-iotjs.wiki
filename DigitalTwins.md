@@ -5,7 +5,7 @@
 
 ## TUTORIAL: ##
 
-[!Tutorial](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-1-638.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr "tutorial")
+[![Tutorial](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-1-638.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr "tutorial")
 
 
 ## MORE: ##
