@@ -337,6 +337,14 @@ oauthClients.register(
 * http://things.rzr.cloudns.org/motor.html
 
 
+### NOTES ###
+
+#### CORS ####
+
+* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
+* http://twins.thing.cloudns.org/aframe/?url=https://rzr-twins.glitch.me
+
+
 ### LINKS: ###
 
 * https://immersive-web.github.io/webxr/# Specs
