@@ -14,12 +14,12 @@
 ### SIMULATE: ###
 
 * http://twins.thing.cloudns.org/aframe/
-* https://rzr-twins.glitch.me/properties
-* https://glitch.com/edit/#!/rzr-twins
+* https://twins.glitch.me/properties
+* https://glitch.com/edit/#!/twins
 
 ```sh
-url=https://rzr-twins.glitch.me
-curl -X PUT -d '{ "Arm": 42 }' $url/properties/Arm
+url=https://twins.glitch.me
+curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 ```
 
 ### PHYSICAL: ###
