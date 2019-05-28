@@ -344,6 +344,10 @@ oauthClients.register(
 * http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
 * http://twins.thing.cloudns.org/aframe/?url=https://rzr-twins.glitch.me
 
+It appears that Glitch uses cookies, it would break CORS if rejected:
+
+* https://www.eff.org/privacybadger/faq#What-is-a-third-party-tracker
+
 
 ### LINKS: ###
 
