@@ -22,11 +22,26 @@ url=https://twins.glitch.me
 curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 ```
 
+
+```sh
+git clone https://github.com/rzr/twins ; cd twins
+make start
+url=http://localhost:8888
+curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
+```
+
+
 ### PHYSICAL: ###
 
 STM32F7 based [[MCU]] is running webthing-iotjs with [[IoTjs]] for NuttX (until [[TizenRT]] is supporting this board).
 
 * http://twins.thing.cloudns.org/aframe/?url=http://webthing-host:8888
+
+More details soon:
+
+* https://github.com/pando-project/iotjs/pull/1884# (Merged)
+* https://github.com/pando-project/iotjs/pull/1886# (Review)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/494/generic-auto-romfs/diff
 
 
 ## MORE: ##
@@ -34,4 +49,4 @@ STM32F7 based [[MCU]] is running webthing-iotjs with [[IoTjs]] for NuttX (until 
 * [[XR]] Notes
 * https://community.st.com/s/feed/0D50X0000ArV5ykSQC
 * https://github.com/rzr/webthing-iotjs/issues/3
-
+* https://social.samsunginter.net/@rzr/102139995659879619
