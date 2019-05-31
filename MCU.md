@@ -84,6 +84,9 @@ cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
 cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 ```
 
+[![STM32](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-15-1024.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr# "STM32")
+
+
 #### STATUS ####
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
