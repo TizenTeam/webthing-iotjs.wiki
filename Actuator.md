@@ -32,9 +32,10 @@ you may consider to use webthing-node which is fully supporting websockets
 
 To illustrate [[Concept]], watch Sensor part of the "Smart Orchid" demo video:
 
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
-
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
+
+* <https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm>
+
 
 The simplest use case is just basic interaction from the RaspberryPi's button to the artik ARTIK05x's LED.
 
@@ -62,29 +63,29 @@ NodeJS is supporting this with different external implementations,
 the most generic one is using "sysfs" (Linux kernel interface
 and thus provide genericity among different hardware (ARTIK, RPi etc):
 
-* https://github.com/EnotionZ/GpiO
+* <https://github.com/EnotionZ/GpiO>
 
 While IoT.js uses a built in module, which can be optionally enabled at built time:
 
-* https://github.com/Samsung/iotjs/blob/master/docs/api/IoT.js-API-GPIO.md
+* <https://github.com/Samsung/iotjs/blob/master/docs/api/IoT.js-API-GPIO.md>
 
 Unfortunately API are not aligned, so I made an abstraction class to provide portability:
 
 * Node.js:
-  * https://github.com/mozilla-iot/webthing-node/blob/master/example/platform/gpio/gpio-property.js
+  * <https://github.com/mozilla-iot/webthing-node/blob/master/example/platform/gpio/gpio-property.js>
   
 * IoT.js:
-   * https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/devel/master/example/platform/gpio/gpio-property.js
+  * <https://github.com/rzr/webthing-iotjs/blob/master/example/platform/gpio/gpio-property.js>
 
 Note Raspberry Pi users might be used to "WiringPi" library,
 it can be installed also as Node.js module:
 
-* https://www.npmjs.com/package/wiring-pi
-* https://github.com/WiringPi/WiringPi-Node#readme
+* <https://www.npmjs.com/package/wiring-pi>
+* <https://github.com/WiringPi/WiringPi-Node#readme>
 
 To avoid rewriting GPIO calls, a wrapper class can be also used for IoT.js:
 
-* https://github.com/rzr/iotjs-wiringpi
+* <https://github.com/SamsungInternet/wiringpi-iotjs>
 
 
 ## ON/OFF ACTUATORS: ##
@@ -110,8 +111,8 @@ like "Flex RaspberryPi's hat":
 
 Setup is done using the web UI:
 
-* http://gateway.local:8080/settings/addons# Configure
-* http://gateway.local:8080/settings/addons/config/gpio-adapter
+* <http://gateway.local:8080/settings/addons#> Configure
+* <http://gateway.local:8080/settings/addons/config/gpio-adapter#>
 
 Then add each resources:
 
@@ -134,9 +135,9 @@ sudo grep 'gpio-11' /sys/kernel/debug/gpio
 
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
-* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/26
-* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/27
-* https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/28
+* <https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/26>
+* <https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/27>
+* <https://www.slideshare.net/SamsungOSG/iotivity-tutorial-prototyping-iot-devices-on-gnulinux/28>
 
 
 ### RASPBERRY PI ###
@@ -158,9 +159,17 @@ git clone --recursive --depth 1 -b "$branch" "$url" && cd "$project"
 make start/board/traffic-phat
 ```
 
-## PWM: (WORK IN PROGRESS) ##
+## PWM: ##
 
-Experimental Robot:
+Pulse width modulation can be used to produce sounds using buzzers, or control servo motors
+
+
+### PWM ON EDISON: ###
+
+Intel edison is supporting PWM, A passive buzzer can be connected on PWM0 (aka GPIO12) pin and ground.
+
+
+### Experimental Robot: ###
 
 ```sh
 
@@ -176,9 +185,16 @@ curl https://webthing-iotjs-robot.glitch.me/properties
 
 Notes to follow about XR View and CAD design (GLTF)...
 
-* https://components101.com/sites/default/files/component_datasheet/SG90%20Servo%20Motor%20Datasheet.pdf#
+* <https://components101.com/sites/default/files/component_datasheet/SG90%20Servo%20Motor%20Datasheet.pdf#>
+
+
+### PWM RESOURCES: ###
+
+* <https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr/14#>
+* <https://github.com/djdeath/pwm/issues/2#>
+* <https://github.com/EnotionZ/gpio/issues/60#>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
