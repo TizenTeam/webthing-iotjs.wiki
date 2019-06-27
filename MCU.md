@@ -12,7 +12,7 @@ like espresif ESP8266, ESP32 etc.
 
 Mozilla's is supporting Arduino API for through this SDK project:
 
-* https://github.com/mozilla-iot/webthing-arduino
+* <https://github.com/mozilla-iot/webthing-arduino>
 
 
 The supported language to program MCU webthings is currently C/C++.
@@ -31,7 +31,7 @@ but [[Gateway]] is too resource consuming for that.
 
 "Smart Orchid Demo" showed a light controller and arduino moisture sensor:
 
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+* <https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm>
 
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 
@@ -42,7 +42,7 @@ but it can be used for other boards without analog like RaspberryPi
 and use potentiometer as "hardware threshold").
 
 
-## MORE WITH STM32 (IN PROGRESS) ##
+## MORE WITH STM32 ##
 
 Update: It's is working for me, I can explain more, ask me at:
 
@@ -69,9 +69,9 @@ make iotjs/devel # Enable IoT.js on 2d build
 ```
 
 
-### STM32F7 (IN PROGRESS) ###
+### STM32F7 ###
 
-Basic [[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
+[[IoTjs]] is running on Nucleo-f767zi on [[NuttX]] OS:
 
 Usage:
 
@@ -87,6 +87,55 @@ cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 [![STM32](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-15-1024.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr# "STM32")
 
 
+#### SUPPORT ####
+
+* ADC: ADC0 (=ADC1_3)
+* CAN: TODO
+* GPIO: In progress
+* I2C: TODO
+* PWM: 4
+* SPI: TODO
+* UART: TODO
+
+Pinout:
+
+* https://os.mbed.com/platforms/ST-Nucleo-F767ZI/
+* PB1 @ CN12: 12th from top on right
+
+ADC:
+
+* http://www.nuttx.org/Documentation/NuttxPortingGuide.html#analogdrivers
+* https://youtu.be/oSowWYLDDRI# B20K
+
+
+PWM:
+
+* https://youtu.be/1DWK77Djg6Y#
+
+GPIO:
+
+* https://bitbucket.org/nuttx/nuttx/pull-requests/913# (Merged)
+
+```sh
+nsh>  ls -l /dev/gpout1
+ crw-rw-rw-       0 /dev/gpout1
+nsh> gpio  /dev/gpout1
+Driver: /dev/gpout1
+  Output pin:    Value=1
+nsh> gpio -o 0  /dev/gpout1
+Driver: /dev/gpout1
+  Output pin:    Value=1
+  Writing:       Value=0
+  Verify:        Value=0
+nsh> gpio -o 1  /dev/gpout1
+Driver: /dev/gpout1
+  Output pin:    Value=0
+  Writing:       Value=1
+  Verify:        Value=1
+nsh> 
+
+```
+
 #### STATUS ####
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
@@ -94,11 +143,12 @@ cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 * https://github.com/pando-project/jerryscript/pull/2838# (Merged)
 * https://github.com/pando-project/iotjs/pull/1867# (Merged)
 * https://bitbucket.org/nuttx/nuttx/pull-requests/859/nucleo-144-regenerate-f767-netnsh/diff# (Merged)
-* https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register# (Open)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/860/nucleo-144-mount-sysfs-for-ifconfig-for/diff# (Merged)
+* https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register# (Resolved)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/860# (Merged)
 * https://github.com/pando-project/iotjs/pull/1869# (Merged)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/862# (Open)
-* https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
+* https://bitbucket.org/nuttx/nuttx/pull-requests/862# (Merged)
+* https://bitbucket.org/nuttx/nuttx/pull-requests/898# (Merged)
+* https://community.st.com/s/feed/0D50X0000ArV5ykSQC#
 
 
 ### ARDUINO ###
@@ -108,6 +158,13 @@ Alternatively arduino framework can be used with a couple of fixes:
 * https://github.com/stm32duino/STM32Ethernet/pull/17# (Merged)
 * https://github.com/stm32duino/Arduino_Core_STM32/pull/401# (Merged)
 * https://github.com/mozilla-iot/webthing-arduino/pull/41# (Merged)
+
+
+### NUTTX ###
+
+* <https://github.com/lws-project/iotjs/blob/master/docs/build/Build-for-STM32F4-NuttX.md>
+* <https://github.com/lws-project/iotjs/blob/master/docs/targets/nuttx/stm32f4dis/IoT.js-API-Stm32f4dis.md#gpio-pin>
+* <https://www.youtube.com/watch?v=VXsTLzI6idA#> GPIO
 
 
 ### MISC ###
