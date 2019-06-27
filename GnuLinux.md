@@ -5,9 +5,11 @@
   * https://web.archive.org/web/20181010152506/https://s-opensource.org/2018/06/21/webthing-iotjs/
   * https://web.archive.org/web/20181010152518im_/https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif
 
+
 ## Connect webthings devices to gateway ##
 
-So called “Webthings” (understand “servers”) are implementing WebThing API (this relates to W3C Web of Things (WoT) Thing Description).
+So called “Webthings” (understand “servers”) are implementing WebThing API 
+(this relates to W3C Web of Things (WoT) Thing Description).
 Various languages can be used for implementation, today “Things Framework” page is listing NodeJS, Python, Java, Rust and ESP8266 (+ESP32).
 
 Today’s challenge is to try IoT.js (the Internet of Things framework using JavaScript), as alternate runtime to NodeJS (on v8) and thus gain performance.
@@ -57,8 +59,9 @@ U-Boot 2014.04 (Feb 09 2015 - 15:40:31)
 (...)
 Jubilinux Stretch (Debian 9) jubilinux ttyMFD2
 rootlinux login: 
-# Log in as root:edison and change password
+# Log in as root:edison and change password (or edison:edison and use sudo su)
 root@jubilinux:~# passwd
+
 root@jubilinux:~# cat /etc/os-release 
 PRETTY_NAME="Jubilinux Stretch (Debian 9)"
 NAME="Jubilinux Stretch"
