@@ -1,10 +1,12 @@
 # SENSORS #
 
+
 ## INTRODUCTION: ##
 
 In IoT and embedded world, sensors and [[Actuator]]
 are key components to interact with the external physical world,
 which is the base of many use cases or [[Concept]]s.
+
 
 ## DEMO: ##
 
@@ -25,6 +27,7 @@ To recap here are all elements we will explain in following chapters:
 * "Ambient Light" and "Temperature" using generic-sensor-lite connected to RaspberryPi
 * "Moisture" Level Sensor on [[Extra]] Arduino [[MCU]] board
 * Actuator RGB Lamp on ESP8266 [[MCU]]
+
 
 ## ON/OFF SENSORS: ##
     
@@ -462,6 +465,7 @@ For the record following repos were used:
 * https://github.com/kelly/node-i2c/issues/90# (TODO)
 * https://www.w3.org/das/roadmap
 
+
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
