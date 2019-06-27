@@ -74,6 +74,21 @@ Stopping webthingnode_web_1 ... done
 * https://github.com/xoseperez/espurna/wiki/RESTAPI
 
 
+## SENSOR: ##
+
+* https://www.amazon.com/WINGONEER-Voltage-Detector-Terminal-Arduino/dp/B06XHKZCD4/ref=rzr-21#
+* http://qqtrading.com.my/voltage-sensor-module#
+* http://www.instructables.com/id/Arduino-Voltage-Sensor-0-25V/#
+
+
+## PWM: ##
+
+* https://www.npmjs.com/package/pwm
+* https://github.com/djdeath/pwm
+* https://www.npmjs.com/package/raspi-pwm
+* https://www.npmjs.com/package/raspi-soft-pwm
+* https://www.npmjs.com/package/rpio-pwm
+
 
 ## MISC ##
 
