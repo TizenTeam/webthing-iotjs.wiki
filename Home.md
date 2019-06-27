@@ -336,6 +336,15 @@ So for now consider this master branch stable.
   * https://github.com/pando-project/iotjs-modules/pull/16
 
 
+### TROUBLESHOTING: ###
+
+Hints for various issues:
+
+  error: Fail to listen (check HTTP port "8888")
+
+Probably port is used by other process, change to something different (check using nmap).
+
+
 ## RESOURCES: ##
 
 * https://s-opensource.org/2018/06/21/webthing-iotjs/
@@ -357,4 +366,4 @@ So for now consider this master branch stable.
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
