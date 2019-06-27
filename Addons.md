@@ -382,16 +382,16 @@ sudo apt-get install i2c-tools
 
 ## RESOURCES: ##
 
-* https://github.com/rzr/mozilla-iot-generic-sensors-adapter
-* https://www.npmjs.com/package/generic-sensors-lite
-* https://github.com/rzr/webthing-iotjs/wiki/Gateway
-* https://github.com/rzr/webthing-iotjs/wiki/Sensor
-* https://fosdem.org/2019/schedule/event/project_things/
+* <https://github.com/rzr/mozilla-iot-generic-sensors-adapter>
+* <https://www.npmjs.com/package/generic-sensors-lite>
+* <https://github.com/rzr/webthing-iotjs/wiki/Gateway>
+* <https://github.com/rzr/webthing-iotjs/wiki/Sensor>
+* <https://fosdem.org/2019/schedule/event/project_things/>
 
 
 ## LICENSE: ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
 
 
 <!--  LocalWords: 
