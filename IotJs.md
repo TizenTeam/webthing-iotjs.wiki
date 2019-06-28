@@ -24,7 +24,7 @@ It can run on many devices such as regular Linux system but maybe not your favor
 other MCU/MPU target to consider is ARTIK05x, as shown at end of demo,
 you could try to compare to Arduino, but I wouldn't dare.
 
-?ARTIK05x are running full featured OS, called [[TizenRT]],
+ARTIK05x are running full featured OS, called [[TizenRT]],
 don't confuse with Linux based Tizen, this one has a different kernel
 and is targeting lower class architectures.
 
@@ -137,7 +137,8 @@ iotjs -h
 
 TODO: solve this issue:
 
-    "Release: The following signatures were invalid:" "W: GPG error: http://download.opensuse.org/repositories/home:/"
+    "Release: The following signatures were invalid:" 
+    "W: GPG error: http://download.opensuse.org/repositories/home:/"
 
 
 ### INSTALL IOTJS ON RASPBERRY PI: ###
@@ -273,20 +274,19 @@ for (var arg in process.argv) {
 ## STATUS AND TODO: ##
 
 * Update IoT.js in [[TizenRT]]
-  * https://github.com/Samsung/iotjs/pull/1780# (Status: Closed)
+  * <https://github.com/Samsung/iotjs/pull/1780#> (Status: Closed)
 
 
 ## RESOURCES: ##
 
-* https://github.com/pando-project/iotjs/blob/master/docs/api/IoT.js-API-reference.md
-* https://github.com/Samsung/TizenRT/pull/2z009# (Status: Merged)
-* http://www.sosconhistory.net/2017/pdf/day2_1150_3.pdf
-* https://groups.io/g/iotjs-dev
-* https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
-* https://wiki.tizen.org/images/8/85/02-IoTjs_Modules.pdf
-
+* <https://github.com/pando-project/iotjs/blob/master/docs/api/IoT.js-API-reference.md#>
+* <https://github.com/Samsung/TizenRT/pull/2z009#> (Status: Merged)
+* <http://www.sosconhistory.net/2017/pdf/day2_1150_3.pdf#>
+* <https://groups.io/g/iotjs-dev#>
+* <https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
+* <https://wiki.tizen.org/images/8/85/02-IoTjs_Modules.pdf#>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* <https://creativecommons.org/licenses/by-sa/4.0/>
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
