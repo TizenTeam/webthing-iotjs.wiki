@@ -626,7 +626,19 @@ wget -c https://github.com/TizenTeam/gateway/commit/c3c63aa3a313c975a51fae716f87
 git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 ```
 
+## SECURITY: ##
 
+From menu a resource token can be issued and used this way:
+
+```sh
+token='eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImNiMzk1YTVlLTVmMmUtNGIyOC1iYjliLTI1NDI0ZTllMWQ4OSJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTU5MjQ0NTc1LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.vYY2VtBw4psb56T6dXVYzuproOoAbGfV0N78DMDQ2O5TdsA0eCU0veupX9Rmp4dnk_3-qwrRSFSfhxrsJZuz7g'
+
+url='https://localhost:4443/things'
+
+curl -k -H 'Accept: application/json' -H "Authorization: Bearer $token" "$url"
+
+```
+ 
 ## TODO ##
 
 * https://github.com/mozilla-iot/thing-url-adapter
@@ -636,25 +648,25 @@ git am c3c63aa3a313c975a51fae716f87c083328c6c46.patch
 npm install @abandonware/bluetooth-hci-socket
 ```
 
-* https://github.com/mozilla-iot/thing-url-adapter/pull/64# (Status: Closed)
-* https://github.com/mozilla-iot/gateway/pull/1441# (Satus: Closed)
-* https://www.npmjs.com/package/@abandonware/bluetooth-hci-socket#
-* https://github.com/noble/node-bluetooth-hci-socket/issues/84# (Status: In progress)
-* https://github.com/noble/node-bluetooth-hci-socket/issues/85# (Status: In progress)
-* https://github.com/noble/noble/pull/851# (Status: under Review)
-* https://github.com/noble/noble/issues/805# (Status: Open)
-* https://github.com/abandonware/noble/pull/1#
-* https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26
+* <https://github.com/mozilla-iot/thing-url-adapter/pull/64#> (Status: Closed)
+* <https://github.com/mozilla-iot/gateway/pull/1441#> (Satus: Closed)
+* <https://www.npmjs.com/package/@abandonware/bluetooth-hci-socket#>
+* <https://github.com/noble/node-bluetooth-hci-socket/issues/84#> (Status: In progress)
+* <https://github.com/noble/node-bluetooth-hci-socket/issues/85#> (Status: In progress)
+* <https://github.com/noble/noble/pull/851#> (Status: under Review)
+* <https://github.com/noble/noble/issues/805#> (Status: Open)
+* <https://github.com/abandonware/noble/pull/1#> (Status: Merged)
+* <https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26#>
 
 
 ## RESOURCES: ##
 
-* https://github.com/mozilla-iot/thing-url-adapter
+* <https://github.com/mozilla-iot/thing-url-adapter#>
 
 
 ## LICENSE ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
 
 
 <!--  LocalWords:  interposer
