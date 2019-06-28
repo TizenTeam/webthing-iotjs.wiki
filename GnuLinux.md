@@ -266,19 +266,19 @@ More details on this experiment at https://github.com/rzr/webthings-webapp.
 
 IoT.JS: A JavaScript Platform for the Internet of Things from Samsung Open Source Group
 
-* https://www.slideshare.net/SamsungOSG/iotjs-a-javascript-platform-for-the-internet-of-things
+* <https://www.slideshare.net/SamsungOSG/iotjs-a-javascript-platform-for-the-internet-of-things#>
 
 
 SOSCON 2016 JerryScript from Samsung Open Source Group
 
-* https://www.slideshare.net/SamsungOSG/soscon-2016-jerryscript
+* <https://www.slideshare.net/SamsungOSG/soscon-2016-jerryscript#>
 
 
 ## Credits ##
 
-Source: https://s-opensource.org/2018/06/21/webthing-iotjs/
+Source: <https://s-opensource.org/2018/06/21/webthing-iotjs/#>
 
 
 ## LICENSE ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
