@@ -331,9 +331,9 @@ So for now consider this master branch stable.
 * Upstream the most I can to webthing-node
 * Support Tizen
   * Enable testing:
-  * https://github.com/mozilla-iot/webthing-tester
+  * <https://github.com/mozilla-iot/webthing-tester#>
 * Use module: https://www.npmjs.com/package/iotjs-express
-  * https://github.com/pando-project/iotjs-modules/pull/16
+  * <https://github.com/pando-project/iotjs-modules/pull/16#>
 
 
 ### TROUBLESHOTING: ###
@@ -347,21 +347,21 @@ Probably port is used by other process, change to something different (check usi
 
 ## RESOURCES: ##
 
-* https://s-opensource.org/2018/06/21/webthing-iotjs/
-* https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10
-* https://iot.mozilla.org/
-* https://iot.mozilla.org/wot/
-* https://wiki.tizen.org/User:Pcoval
-* https://s-opensource.org/author/philcovalsamsungcom/
-* https://s-opensource.org/tag/iotjs
-* https://s-opensource.org/tag/wot
-* https://s-opensource.org/tag/mozilla
-* https://s-opensource.org/category/internet-of-things/
-* https://www.npmjs.com/~rzr
-* https://github.com/MozillaFestival/mozfest-program-2018/issues/690
-* https://twitter.com/MozFestPrivSec/status/1035620604051955712
-* https://social.samsunginter.net/web/statuses/100969945665369600#
-* https://www.mozillapulse.org/entry/959
+* <https://s-opensource.org/2018/06/21/webthing-iotjs/#>
+* <https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10#>
+* <https://iot.mozilla.org/#>
+* <https://iot.mozilla.org/wot/#>
+* <https://wiki.tizen.org/User:Pcoval#>
+* <https://s-opensource.org/author/philcovalsamsungcom/#>
+* <https://s-opensource.org/tag/iotjs#>
+* <https://s-opensource.org/tag/wot#>
+* <https://s-opensource.org/tag/mozilla#>
+* <https://s-opensource.org/category/internet-of-things/#>
+* <https://www.npmjs.com/~rzr#>
+* <https://github.com/MozillaFestival/mozfest-program-2018/issues/690#>
+* <https://twitter.com/MozFestPrivSec/status/1035620604051955712#>
+* <https://social.samsunginter.net/web/statuses/100969945665369600#>
+* <https://www.mozillapulse.org/entry/959#>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
