@@ -380,6 +380,8 @@ sudo apt-get install i2c-tools
 ```
 
 
+![Ambient Light Sensor](https://cdn-images-1.medium.com/max/2048/1*xizpqPpoRKaQNhFAC3d8tg.png)*Ambient Light Sensor*
+
 ## RESOURCES: ##
 
 * <https://github.com/rzr/mozilla-iot-generic-sensors-adapter>
