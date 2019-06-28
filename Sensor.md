@@ -458,14 +458,14 @@ For the record following repos were used:
 
 ## RESOURCES: ##
 
-* https://developer.artik.io/documentation/artik-05x/tutorials/i2c.html# ARTIK I2C
-* https://developer.artik.io/documentation/artik/tutorials/sensor-tutorial.html# ARTIK Sensor Board
-* https://developer.artik.io/forums/t/artik-0530-and-i2c/5059# Support hints
-* https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/ARTIK-053_Dev_Brd_UG_V0.17_4-6-17.pdf# Pinout
-* https://github.com/kelly/node-i2c/issues/90# (TODO)
-* https://www.w3.org/das/roadmap
+* <https://developer.artik.io/documentation/artik-05x/tutorials/i2c.html#> ARTIK I2C
+* <https://developer.artik.io/documentation/artik/tutorials/sensor-tutorial.html#> ARTIK Sensor Board
+* <https://developer.artik.io/forums/t/artik-0530-and-i2c/5059#> Support hints
+* <https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/ARTIK-053_Dev_Brd_UG_V0.17_4-6-17.pdf#> Pinout
+* <https://github.com/kelly/node-i2c/issues/90#> (TODO)
+* <https://www.w3.org/das/roadmap#>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* <https://creativecommons.org/licenses/by-sa/4.0/>
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
