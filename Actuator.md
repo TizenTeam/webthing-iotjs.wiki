@@ -168,8 +168,12 @@ Pulse width modulation can be used to produce sounds using buzzers, or control s
 
 Intel edison is supporting PWM, A passive buzzer can be connected on PWM0 (aka GPIO12) pin and ground.
 
+* <https://github.com/mozilla-iot/webthing-node/pull/99#> (Merged)
+
 
 ### Experimental Robot: ###
+
+  * <https://github.com/rzr/twins#>
 
 ```sh
 
@@ -191,10 +195,10 @@ Notes to follow about XR View and CAD design (GLTF)...
 ### PWM RESOURCES: ###
 
 * <https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr/14#>
-* <https://github.com/djdeath/pwm/issues/2#>
-* <https://github.com/EnotionZ/gpio/issues/60#>
+* <https://github.com/djdeath/pwm/issues/2#> (Open)
+* <https://github.com/EnotionZ/gpio/issues/60#> (Open)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* <https://creativecommons.org/licenses/by-sa/4.0/>
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
