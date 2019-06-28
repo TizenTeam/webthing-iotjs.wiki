@@ -84,35 +84,30 @@ cd /tmp/ ; wget http://ifconfig.me/ip ; cat ip
 cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 ```
 
-[![STM32](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-15-1024.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr# "STM32")
-
-
 #### SUPPORT ####
+
 
 * ADC: ADC0 (=ADC1_3)
 * CAN: TODO
-* GPIO: In progress
+* GPIO: WIP (LED, TODO: button)
 * I2C: TODO
 * PWM: 4
 * SPI: TODO
 * UART: TODO
 
-Pinout:
+[![Nucleof767ZI](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/015/225/original/0d874cce3c8913dd.png)](https://social.samsunginter.net/@rzr/102350213105279661#Nucleof767ZI# "Nucleof767ZI")
 
-* https://os.mbed.com/platforms/ST-Nucleo-F767ZI/
-* PB1 @ CN12: 12th from top on right
-
-ADC:
+##### ADC: ####
 
 * http://www.nuttx.org/Documentation/NuttxPortingGuide.html#analogdrivers
 * https://youtu.be/oSowWYLDDRI# B20K
 
 
-PWM:
+#### PWM: #####
 
 * https://youtu.be/1DWK77Djg6Y#
 
-GPIO:
+#### GPIO: ####
 
 * https://bitbucket.org/nuttx/nuttx/pull-requests/913# (Merged)
 
@@ -135,6 +130,14 @@ Driver: /dev/gpout1
 nsh> 
 
 ```
+
+#### PINOUT: ####
+
+* https://os.mbed.com/platforms/ST-Nucleo-F767ZI/
+* PB1 @ CN12: 12th from top on right
+
+[![STM32](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-15-1024.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr# "STM32")
+
 
 #### STATUS ####
 
@@ -279,10 +282,10 @@ Possible open tasks:
 
 ## RESOURCES ##
 
-* https://bitbucket.org/nuttx/nuttx/pull-requests/818# (ESP)
-* https://github.com/opendata-stuttgart/sensors-software/issues/33 (Open)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/818#> (ESP)
+* <https://github.com/opendata-stuttgart/sensors-software/issues/33#> (Open)
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/#>
