@@ -46,18 +46,18 @@ and use potentiometer as "hardware threshold").
 
 Update: It's is working for me, I can explain more, ask me at:
 
-* https://github.com/rzr/webthing-iotjs/issues/3
+* <https://github.com/rzr/webthing-iotjs/issues/3>
 
 
 [[IotJs]] is also supporting [[NuttX]] kernel on STM32F7.
 
 Track status at:
 
-* https://github.com/rzr/webthing-iotjs/issues/3
+* <https://github.com/rzr/webthing-iotjs/issues/3> (Closed)
 
 More hints shared at:
 
-* https://mastodon.social/@rzr/101245261494651076
+* <https://mastodon.social/@rzr/101245261494651076>
 
 
 Hints and work in progress:
@@ -97,15 +97,16 @@ cd /tmp ; echo "console.log(process)" > p.js; iotjs p.js
 
 [![Nucleof767ZI](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/015/225/original/0d874cce3c8913dd.png)](https://social.samsunginter.net/@rzr/102350213105279661#Nucleof767ZI# "Nucleof767ZI")
 
+
 ##### ADC: ####
 
-* http://www.nuttx.org/Documentation/NuttxPortingGuide.html#analogdrivers
-* https://youtu.be/oSowWYLDDRI# B20K
+* <http://www.nuttx.org/Documentation/NuttxPortingGuide.html#analogdrivers>
+* <https://youtu.be/oSowWYLDDRI# B20K>
 
 
 #### PWM: #####
 
-* https://youtu.be/1DWK77Djg6Y#
+* <https://youtu.be/1DWK77Djg6Y#>
 
 #### GPIO: ####
 
@@ -133,7 +134,7 @@ nsh>
 
 #### PINOUT: ####
 
-* https://os.mbed.com/platforms/ST-Nucleo-F767ZI/
+* <https://os.mbed.com/platforms/ST-Nucleo-F767ZI/>
 * PB1 @ CN12: 12th from top on right
 
 [![STM32](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-15-1024.jpg)](https://www.slideshare.net/rzrfreefr/digitaltwinswebthingsiotjs20190512rzr# "STM32")
@@ -141,17 +142,17 @@ nsh>
 
 #### STATUS ####
 
-* https://bitbucket.org/nuttx/nuttx/pull-requests/816# (Merged) 
-* https://github.com/pando-project/libtuv/pull/136# (Merged)
-* https://github.com/pando-project/jerryscript/pull/2838# (Merged)
-* https://github.com/pando-project/iotjs/pull/1867# (Merged)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/859/nucleo-144-regenerate-f767-netnsh/diff# (Merged)
-* https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register# (Resolved)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/860# (Merged)
-* https://github.com/pando-project/iotjs/pull/1869# (Merged)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/862# (Merged)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/898# (Merged)
-* https://community.st.com/s/feed/0D50X0000ArV5ykSQC#
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/816#> (Merged) 
+* <https://github.com/pando-project/libtuv/pull/136#> (Merged)
+* <https://github.com/pando-project/jerryscript/pull/2838#> (Merged)
+* <https://github.com/pando-project/iotjs/pull/1867#> (Merged)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/859/nucleo-144-regenerate-f767-netnsh/diff#> (Merged)
+* <https://bitbucket.org/nuttx/nuttx/issues/153/crash-on-mm_takesemaphore-in-pwm_register#> (Resolved)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/860#> (Merged)
+* <https://github.com/pando-project/iotjs/pull/1869#> (Merged)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/862#> (Merged)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/898#> (Merged)
+* <https://community.st.com/s/feed/0D50X0000ArV5ykSQC#>
 
 
 ### ARDUINO ###
@@ -172,10 +173,10 @@ Alternatively arduino framework can be used with a couple of fixes:
 
 ### MISC ###
 
-* https://www.youtube.com/watch?v=VXsTLzI6idA
-* https://bitbucket.org/nuttx/nuttx/src/master/configs/nucleo-144/README.txt
-* http://nuttx.org/doku.php?id=wiki:howtos:port-drivers_stm32f7
-* https://bitbucket.org/nuttx/nuttx/commits/f06a2cabb578#chg-configs/nucleo-144/src/stm32_pwm.c
+* <https://www.youtube.com/watch?v=VXsTLzI6idA>
+* <https://bitbucket.org/nuttx/nuttx/src/master/configs/nucleo-144/README.txt>
+* <http://nuttx.org/doku.php?id=wiki:howtos:port-drivers_stm32f7>
+* <https://bitbucket.org/nuttx/nuttx/commits/f06a2cabb578#chg-configs/nucleo-144/src/stm32_pwm.c>
 
 
 ## ESP8266: RGB LAMP ##
@@ -212,7 +213,7 @@ Note: [[IotJs]] is not used here, only [[Arduino]] API.
 Since I shared a slightly more advanced example that handle ADC port,
 it was used to monitor the moisture of the ground of a plant, or any analogic sensor:
 
-* https://github.com/mozilla-iot/webthing-arduino/tree/master/examples/LevelSensor
+* <https://github.com/mozilla-iot/webthing-arduino/tree/master/examples/LevelSensor>
 
 
 To rebuild, just use GNU make: 
@@ -224,7 +225,7 @@ make
 
 for reference a docker file has been upstreamed:
 
-* https://github.com/mozilla-iot/webthing-arduino/blob/master/Dockerfile
+* <https://github.com/mozilla-iot/webthing-arduino/blob/master/Dockerfile>
 
 ```sh
 sudo=$sudo # In not configured for $USER
@@ -264,15 +265,15 @@ without any rebuild effort, which is is not the case of Arduino compabible devic
 
 Related Upstreamed contributions:
 
-* https://github.com/mozilla-iot/webthing-arduino/pull/8# (Released in v0.2.0)
-* https://github.com/mozilla-iot/webthing-arduino/pull/23# (Released in v0.4.1)
-* https://github.com/mozilla-iot/webthing-arduino/pull/24# (Merged)
-* https://github.com/mozilla-iot/webthing-arduino/pull/25# (Merged)
-* https://github.com/mozilla-iot/webthing-arduino/pull/26# (Merged)
+* <https://github.com/mozilla-iot/webthing-arduino/pull/8#> (Released in v0.2.0)
+* <https://github.com/mozilla-iot/webthing-arduino/pull/23#> (Released in v0.4.1)
+* <https://github.com/mozilla-iot/webthing-arduino/pull/24#> (Merged)
+* <https://github.com/mozilla-iot/webthing-arduino/pull/25#> (Merged)
+* <https://github.com/mozilla-iot/webthing-arduino/pull/26#> (Merged)
 
 For reference code was developed in this repo: (but most of it is upstreamed)
 
-* https://github.com/TizenTeam/webthing-esp8266
+* <https://github.com/TizenTeam/webthing-esp8266>
 
 Possible open tasks:
 
