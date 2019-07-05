@@ -2,8 +2,8 @@
 
 * Originally posted at:
 
-  * https://web.archive.org/web/20181010152506/https://s-opensource.org/2018/06/21/webthing-iotjs/
-  * https://web.archive.org/web/20181010152518im_/https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif
+  * <https://web.archive.org/web/20181010152506/https://s-opensource.org/2018/06/21/webthing-iotjs/>
+  * <https://web.archive.org/web/20181010152518im_/https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif>
 
 
 ## Connect webthings devices to gateway ##
@@ -14,13 +14,13 @@ Various languages can be used for implementation, today “Things Framework” p
 
 Today’s challenge is to try IoT.js (the Internet of Things framework using JavaScript), as alternate runtime to NodeJS (on v8) and thus gain performance.
 
-* https://vimeo.com/276279690
+* <https://vimeo.com/276279690>
 
 The consequence for application developers, is without adding complexity they can now also target more constrained devices using JavaScript high level language.
 
 The Complex IoT Equation (and FLOSS solutions) from Samsung Open Source Group
 
-* https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/
+* <https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/>
 
 
 ## Make Webthings powered by IoTjs ##
@@ -218,7 +218,7 @@ then press “Save” and “Done”, it should appear on Dashboard, you can cli
 
 Let’s verify is working by connecting a LED (Red) to Intel Edison’s minibreakout board (pinout) which is delivering 1.8V :
 
-    GPIO45: on J20 (bottom row), use the 4th pin (from right to left)
+    GPIO45: on J20 of breakout board (bottom row), use the 4th pin (from right to left)
     GND: on J19 (just above J20), use the 3th pin (from right to left) 
 
 Note, for later the reason why it was not scanned automagically is because I removed mDNS feature to ease the port, but a native or pure js module could be reintroduced later in, to behave like NodeJS webthing.
@@ -235,6 +235,9 @@ Note that If IoT.js should be downsized for ESP8266, maybe ESP32 could be consid
 Other devices supported by IoT.js can be considered too, such as ARTIK05x (on TizenRT)
 
 Tizen RT: A Lightweight RTOS Platform for Low-End IoT Devices from Samsung Open Source Group
+
+[![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
+
 
 
 ## Standalone Tizen WebApp ##
