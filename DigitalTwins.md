@@ -13,22 +13,39 @@
 
 ### SIMULATE: ###
 
-* http://twins.thing.cloudns.org/aframe/
-* https://twins.glitch.me/properties
-* https://glitch.com/edit/#!/twins
+The webthing is served and can be queried using http client
+
+```sh
+git clone https://github.com/rzr/twins ; cd twins
+make start
+
+url=http://localhost:8888
+
+curl ${url}/properties
+#| {"torso":0,"shoulder":0,"arm":0,"hand":0}
+
+curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
+#| {"arm":42}
+```
+
+Then twin can be visualized using:
+
+* http://rzr.github.io/twins/aframe/?url=http://localhost:8888
+
+
+Next the device can be connected to mozilla-iot [[Gateway]]
+
+
+### CLOUD: ###
 
 ```sh
 url=https://twins.glitch.me
 curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 ```
 
-
-```sh
-git clone https://github.com/rzr/twins ; cd twins
-make start
-url=http://localhost:8888
-curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
-```
+* http://twins.thing.cloudns.org/aframe/
+* https://twins.glitch.me/properties
+* https://glitch.com/edit/#!/twins
 
 
 ### PHYSICAL: ###
@@ -43,6 +60,17 @@ More details soon:
 * https://github.com/pando-project/iotjs/pull/1886# (Review)
 * https://bitbucket.org/nuttx/nuttx/pull-requests/494/generic-auto-romfs/diff
 
+
+
+For instance target
+
+* http://rzr.github.io/twins/aframe/?url=http://192.100.0.243:8888
+
+```sh
+url=http://192.100.0.243:8888
+curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
+curl -X PUT -d '{ "arm": -42 }' $url/properties/arm
+```
 
 ## MORE: ##
 
