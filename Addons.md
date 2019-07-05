@@ -379,8 +379,8 @@ sudo apt-get install i2c-tools
 #| 70: -- -- -- -- -- -- -- 77
 ```
 
-
 ![Ambient Light Sensor](https://cdn-images-1.medium.com/max/2048/1*xizpqPpoRKaQNhFAC3d8tg.png)*Ambient Light Sensor*
+
 
 ## RESOURCES: ##
 
