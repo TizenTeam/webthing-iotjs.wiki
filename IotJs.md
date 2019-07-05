@@ -152,7 +152,7 @@ Even if iotjs-1.0 landed in [[Raspbian]]:
 We will install IoT.js snapshot package like we did for [[GnuLinux]] Debian
 but using this repository as source:
 
-* https://dl.bintray.com/rzr/raspbian-9-armhf/
+* <https://dl.bintray.com/rzr/raspbian-9-armhf/>
 
 Precompiled package can be installed to system using those commands:
 
@@ -176,8 +176,8 @@ dpkg -s iotjs # Should print a 0.0* version (e.g: 0.0+1.0+515+g060bbdd6-0~rzr0+1
 Note: [[Raspbian]] 8 or earlier are not supported so you need to setup [[Raspbian]] 9 or later.
 Download raspbian 9 image ([[Raspbian]] Stretch Lite) at:
 
-* https://www.raspberrypi.org/downloads/raspbian/
-* http://director.downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-10-11/2018-10-09-raspbian-stretch-lite.zip
+* <https://www.raspberrypi.org/downloads/raspbian/>
+* <http://director.downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-10-11/2018-10-09-raspbian-stretch-lite.zip>
 
 
 ## HARDWARE SUPPORT ##
@@ -198,9 +198,9 @@ So for now we'll use Debian in a docker container mounted on external USB disk (
 You can also try IoT.js on Intel Edison (x86) using Jubilinux (a community Debian port)
 and install deb for x86 (32bits) as explained in privious debian package.
 
-More details are explained in this blog post:
+More details are explained in [[GnuLinux]] page inspired from this blog post:
 
-* https://s-opensource.org/2018/06/21/webthing-iotjs/
+* https://web.archive.org/web/*/https://s-opensource.org/2018/06/21/webthing-iotjs/
 
 
 ### USE IOTJS ON TIZENRT FOR ARTIK05x ###
