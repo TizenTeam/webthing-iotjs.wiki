@@ -27,9 +27,9 @@ Check [[XR]] page
 
 Compare performance to python and uPy
 
-* https://github.com/mozilla-iot/webthing-python
-* https://pypi.org/project/webthing/
-* https://github.com/mozilla-iot/webthing-upy
+* <https://github.com/mozilla-iot/webthing-python>
+* <https://pypi.org/project/webthing/>
+* <https://github.com/mozilla-iot/webthing-upy>
 
 
 ## DOCKER COMPOSE ##
@@ -64,14 +64,13 @@ Stopping webthingnode_web_1 ... done
 ## WINDOWS ##
 
 * Use docker on windows or try WSL:
-  * https://docs.microsoft.com/en-us/windows/wsl/install-win10
-
+  * <https://docs.microsoft.com/en-us/windows/wsl/install-win10>
 
 
 ## ADAPTER ##
 
-* https://github.com/xoseperez/espurna/issues/1506 (Open)
-* https://github.com/xoseperez/espurna/wiki/RESTAPI
+* <https://github.com/xoseperez/espurna/issues/1506> (Open)
+* <https://github.com/xoseperez/espurna/wiki/RESTAPI>
 
 
 ## SENSOR: ##
