@@ -319,7 +319,7 @@ Here are [[Extra]] hints for demos parts not specific to IoT.js:
 
 IoT.js port of webthing node is published at:
 
-* https://github.com/rzr/webthing-iotjs
+* <https://github.com/rzr/webthing-iotjs>
 
 Current base is webthing-node-0.8.01 and it will be continuously rebased until next release:
 So for now consider this master branch stable.
