@@ -239,7 +239,6 @@ Tizen RT: A Lightweight RTOS Platform for Low-End IoT Devices from Samsung Open 
 [![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
 
 
-
 ## Standalone Tizen WebApp ##
 
 Finally as a bonus chapter, while hacking on Tizen TM1, I made a standalone app that can login to Mozilla gateway and browse resources.
@@ -253,7 +252,6 @@ rm -rf tmp/chromium
 mkdir -p tmp/chromium
 chromium-browser --disable-web-security  --user-data-dir="tmp/chromium" https://rzr.github.io/webthings-webapp/
 ```
-
 
 Feel free to contribute, for debugging purposes this URL can also be used
 
