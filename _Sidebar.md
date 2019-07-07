@@ -20,4 +20,6 @@
   * [[WebApp]]: Alternate browser (Tizen and PWA)
   * [[GnuLinux]]: Article about Edison and other
   * [[Raspbian]]: Article about [[RaspberryPi]]
+  * [[Arduino]]: Alt For atmel or Esprissif boards
+  * [[DigitalTwins]] : WiP experiments
   * [[TODO]]: Work in progress
