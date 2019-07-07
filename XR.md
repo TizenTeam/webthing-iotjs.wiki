@@ -349,6 +349,15 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * https://www.eff.org/privacybadger/faq#What-is-a-third-party-tracker
 
 
+### GLTF: ###
+
+* <https://sourceforge.net/p/sweethome3d/feature-requests/871/>
+* <https://gltf-viewer.donmccurdy.com/#kiosk=1&model=https://storage.googleapis.com/blocks-town/tmp/busterDrone/busterDrone.gltf#>
+* <https://sketchfab.com/search?features=downloadable&q=tag%3Agltf&sort_by=-likeCount&type=models#>
+* <https://blog.mozvr.com/a-saturday-night-gltf-workflow/#> GLTF
+
+
+
 ### LINKS: ###
 
 * https://immersive-web.github.io/webxr/# Specs
@@ -370,7 +379,6 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * https://riptutorial.com/Download/aframe.pdf
 * https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Thursday
 * https://kigiri.github.io/fetch/
-* https://blog.mozvr.com/a-saturday-night-gltf-workflow/# GLTF
 * https://github.com/mimeindustries/MeArm/issues/5# OSHW
 * https://en.wikipedia.org/wiki/COLLADA#
 * https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Wednesday#
