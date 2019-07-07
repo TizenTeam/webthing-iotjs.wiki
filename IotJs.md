@@ -285,7 +285,7 @@ for (var arg in process.argv) {
 * <https://groups.io/g/iotjs-dev#>
 * <https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
 * <https://wiki.tizen.org/images/8/85/02-IoTjs_Modules.pdf#>
-
+* <http://events17.linuxfoundation.org/sites/events/files/slides/openiot-summit-2016-iotjs.pdf>
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
