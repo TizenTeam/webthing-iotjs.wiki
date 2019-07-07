@@ -341,12 +341,12 @@ oauthClients.register(
 
 #### CORS ####
 
-* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
-* http://twins.thing.cloudns.org/aframe/?url=https://rzr-twins.glitch.me
+* <http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me#>
+* <http://twins.thing.cloudns.org/aframe/?url=https://rzr-twins.glitch.me#>
 
 It appears that Glitch uses cookies, it would break CORS if rejected:
 
-* https://www.eff.org/privacybadger/faq#What-is-a-third-party-tracker
+* <https://www.eff.org/privacybadger/faq#What-is-a-third-party-tracker#>
 
 
 ### GLTF: ###
@@ -355,37 +355,36 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * <https://gltf-viewer.donmccurdy.com/#kiosk=1&model=https://storage.googleapis.com/blocks-town/tmp/busterDrone/busterDrone.gltf#>
 * <https://sketchfab.com/search?features=downloadable&q=tag%3Agltf&sort_by=-likeCount&type=models#>
 * <https://blog.mozvr.com/a-saturday-night-gltf-workflow/#> GLTF
-
+* <https://github.com/KhronosGroup/glTF-Blender-IO/issues/403#>
+* <https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Wednesday#>
 
 
 ### LINKS: ###
 
-* https://immersive-web.github.io/webxr/# Specs
-* https://github.com/dmarcos/document-register-element
-* https://proxy-controls.donmccurdy.com/#/
-* https://github.com/ianpetrarca/webvr_boilerplate
-* https://www.laval-virtual.com/schedule-2019/#
-* https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D
-* http://www.vorlonjs.io/
-* https://codepen.io/utopiah/full/wOJgMW
-* https://github.com/webmixedreality/exokit#readme
-* https://github.com/aframevr/aframe/blob/master/docs/introduction/interactions-and-controllers.md
-* https://github.com/Samsung/TAU#
-* http://ngokevin.com/blog/aframe-component/
-* https://aframe.io/examples/showcase/supercraft/
-* https://deadpan-tuba.glitch.me/aframe.html
-* https://glitch.com/edit/#!/airy-language?path=index.html:51:0
-* http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html
-* https://riptutorial.com/Download/aframe.pdf
-* https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Thursday
-* https://kigiri.github.io/fetch/
-* https://github.com/mimeindustries/MeArm/issues/5# OSHW
-* https://en.wikipedia.org/wiki/COLLADA#
-* https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Wednesday#
-* https://github.com/KhronosGroup/glTF-Blender-IO/issues/403#
+* <https://immersive-web.github.io/webxr/#> Specs
+* <https://github.com/dmarcos/document-register-element#>
+* <https://proxy-controls.donmccurdy.com/#/>
+* <https://github.com/ianpetrarca/webvr_boilerplate#>
+* <https://www.laval-virtual.com/schedule-2019/#>
+* <https://app.swapcard.com/widget/event/laval-virtual/planning/UGxhbm5pbmdfNTI0ODM%3D#>
+* <http://www.vorlonjs.io/#>
+* <https://codepen.io/utopiah/full/wOJgMW#>
+* <https://github.com/webmixedreality/exokit#readme>
+* <https://github.com/aframevr/aframe/blob/master/docs/introduction/interactions-and-controllers.md#>
+* <https://github.com/Samsung/TAU#>
+* <http://ngokevin.com/blog/aframe-component/#>
+* <https://aframe.io/examples/showcase/supercraft/#>
+* <https://deadpan-tuba.glitch.me/aframe.html#>
+* <https://glitch.com/edit/#!/airy-language?path=index.html:51:0#>
+* <http://192.168.1.12/~philippe/tmp/local/home/philippe/var/cache/url/git/ssh/github.com/rzr/webthings-webapp/src/webthings-webapp/sandbox/rzr/aframe/master/00index.html#>
+* <https://riptutorial.com/Download/aframe.pdf#>
+* <https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Thursday#>
+* <https://kigiri.github.io/fetch/#>
+* <https://github.com/mimeindustries/MeArm/issues/5#> OSHW
+* <https://en.wikipedia.org/wiki/COLLADA#>
 
 
 ## LICENSE: ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
-* URL: https://github.com/rzr/webthing-iotjs/wiki/XR
+* <https://creativecommons.org/licenses/by-sa/4.0/>
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/XR>
