@@ -42,7 +42,7 @@ PORT=8088 npm start
 
 Some params can be added to configure app:
 
-* <http://localhost:8088/?useWs=true&verbose=1>
+* <http://localhost:8088/?useWs=yes&verbose=yes>
 
 
 Next the device can be connected to mozilla-iot [[Gateway]]
@@ -133,6 +133,7 @@ Then twin can be visualized using:
 * <https://community.st.com/s/feed/0D50X0000ArV5ykSQC>
 * <https://github.com/rzr/webthing-iotjs/issues/3> (Released)
 * <https://social.samsunginter.net/@rzr/102139995659879619>
+* <https://sketchfab.com/3d-models/ux3d-industrial-robot-d8e8948191684a66a2f31c2e17e3481f#>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
