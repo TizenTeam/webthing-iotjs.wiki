@@ -256,7 +256,8 @@ chromium-browser --disable-web-security  --user-data-dir="tmp/chromium" https://
 
 
 Feel free to contribute, for debugging purposes this URL can also be used
-https://tizenteam.github.io/webthings-webapp/
+
+* <https://tizenteam.github.io/webthings-webapp/>
 
 More details on this experiment at https://github.com/rzr/webthings-webapp.
 
