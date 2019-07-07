@@ -114,24 +114,26 @@ Setup is done using the web UI:
 * <http://gateway.local:8080/settings/addons#> Configure
 * <http://gateway.local:8080/settings/addons/config/gpio-adapter#>
 
-Then add each resources:
+Configure adapter as:
 
-* RelayActuator is GPIO "05" (aka Pin but in reality pin29) in output
-* RedLed : 26 as ouput
-* GreenLed : 19 as output
-* BlueLed : 13 as output
-* ButtonSensor is GPIO "11" in input (active low)
+* FlexRelay is GPIO "05" (aka Pin but in reality pin29) as "output/out"
+* FlexRedLed : 26 as ouput
+* FlexGreenLed : 19 as output
+* FlexBlueLed : 13 as output
+* FlexButton is GPIO "11" in input (active low)
 
 Input GPIO need an extra configuration using BCM tool:
 
 ```sh
 sudo cat /sys/kernel/debug/gpio
 #|  gpio-11  (                    |sysfs               ) in  lo IRQ
-sudo apt-get install wiringpi
-gpio -g mode 11 up 
+which gpio || sudo apt-get install wiringpi ; gpio -g mode 11 up 
 sudo grep 'gpio-11' /sys/kernel/debug/gpio
 #| gpio-11  (                    |sysfs               ) in  hi IRQ
 ```
+
+Then add each resources:
+
 
 Watch previously explanations for ARTIK10 (to prototype an IoTivity thing but it's same problem):
 
