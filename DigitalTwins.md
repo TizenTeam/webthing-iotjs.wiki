@@ -28,24 +28,25 @@ curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 #| {"arm":42}
 ```
 
-Then twin can be visualized using:
 
-* http://rzr.github.io/twins/aframe/?url=http://localhost:8888
+VR view can be used alternatively:
+
+```sh
+cd twins/aframe
+npm install
+PORT=8088 npm start
+```
+
+* http://localhost:8088/
+
+
+Some params can be added to configure app:
+
+* http://localhost:8088/?useWs=true&verbose=1
 
 
 Next the device can be connected to mozilla-iot [[Gateway]]
 
-
-### CLOUD: ###
-
-```sh
-url=https://twins.glitch.me
-curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
-```
-
-* http://twins.thing.cloudns.org/aframe/
-* https://twins.glitch.me/properties
-* https://glitch.com/edit/#!/twins
 
 
 ### PHYSICAL: ###
@@ -72,9 +73,64 @@ curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 curl -X PUT -d '{ "arm": -42 }' $url/properties/arm
 ```
 
+### GATEWAY / Remote Access: ###
+
+
+Once connected to mozilla gateway it can be controlled from the Web UI,
+or curl commands using JWT issued from security menu.
+
+```sh
+curl_args="-H \"Authorization: Bearer eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig\""
+
+url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-
+
+make demo curl_args="$curl_args" target_url="$url"
+```
+
+VR view can be used alternatively:
+
+```sh
+cd twins/aframe
+npm install
+PORT=8088 npm start
+```
+
+* http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1
+
+Websockets can be also used:
+
+* http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1&useWs=true&wsUrl=wss://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-
+
+
+
+### CLOUD: ###
+
+For development purposes app can run in cloud.
+
+```sh
+url=https://twins.glitch.me
+curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
+```
+
+* <http://twins.thing.cloudns.org/aframe/>
+* <https://twins.glitch.me/properties>
+* <https://glitch.com/edit/#!/twins>
+
+Then twin can be visualized using:
+
+* http://rzr.github.io/twins/aframe/?url=http://localhost:8888
+
+
+
+
 ## MORE: ##
 
 * [[XR]] Notes
-* https://community.st.com/s/feed/0D50X0000ArV5ykSQC
-* https://github.com/rzr/webthing-iotjs/issues/3
-* https://social.samsunginter.net/@rzr/102139995659879619
+* <https://community.st.com/s/feed/0D50X0000ArV5ykSQC>
+* <https://github.com/rzr/webthing-iotjs/issues/3> (Released)
+* <https://social.samsunginter.net/@rzr/102139995659879619>
+
+
+## LICENSE: CC-BY-SA-4.0  ##
+
+* <https://creativecommons.org/licenses/by-sa/4.0/>
