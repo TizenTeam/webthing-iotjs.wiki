@@ -79,7 +79,6 @@ Stopping webthingnode_web_1 ... done
 * <http://qqtrading.com.my/voltage-sensor-module#>
 * <http://www.instructables.com/id/Arduino-Voltage-Sensor-0-25V/#>
 
-
 ## PWM: ##
 
 * <https://www.npmjs.com/package/pwm#>
@@ -87,6 +86,13 @@ Stopping webthingnode_web_1 ... done
 * <https://www.npmjs.com/package/raspi-pwm#>
 * <https://www.npmjs.com/package/raspi-soft-pwm#>
 * <https://www.npmjs.com/package/rpio-pwm#>
+
+
+## OPENDATA: ##
+
+* <https://www.thingful.net/?lat=48.1326&lng=-1.6554&z=20>
+* <https://maps.luftdaten.info/#14/48.1326/-1.6554#>
+* <https://maps.luftdaten.info/grafana/d-solo/000000004/single-sensor-view?orgId=1&panelId=2&var-node=27752#>
 
 
 ## MISC ##
