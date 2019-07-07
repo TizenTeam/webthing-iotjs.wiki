@@ -37,12 +37,12 @@ npm install
 PORT=8088 npm start
 ```
 
-* http://localhost:8088/
+* <http://localhost:8088/>
 
 
 Some params can be added to configure app:
 
-* http://localhost:8088/?useWs=true&verbose=1
+* <http://localhost:8088/?useWs=true&verbose=1>
 
 
 Next the device can be connected to mozilla-iot [[Gateway]]
@@ -95,13 +95,12 @@ npm install
 PORT=8088 npm start
 ```
 
-* http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1
+* <http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1>
 
 Websockets can be also used:
 
-* http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1&useWs=true&wsUrl=wss://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-
-
-
+* <http://localhost:8088/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1&useWs=true&wsUrl=wss://sosg.mozilla-iot.org/things/http---192.100.0.13-8888->
+* <http://rzr.github.io/twins/aframe/?url=https://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-&bearer=eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig&verbose=1&useWs=true&wsUrl=wss://sosg.mozilla-iot.org/things/http---192.100.0.13-8888->
 
 ### CLOUD: ###
 
@@ -118,9 +117,7 @@ curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 
 Then twin can be visualized using:
 
-* http://rzr.github.io/twins/aframe/?url=http://localhost:8888
-
-
+* <http://rzr.github.io/twins/aframe/?url=http://localhost:8888>
 
 
 ## MORE: ##
