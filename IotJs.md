@@ -44,7 +44,7 @@ if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 
 Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
 
-* https://packages.qa.debian.org/i/iotjs.html
+* <https://packages.qa.debian.org/i/iotjs.html>
 
 
 We'll use a snapshot version 
@@ -56,9 +56,9 @@ to enable all features in full profile
 
 The snapshot package can be installed from community repo:
 
-* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
-* https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
-* http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/
+* <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs>
+* <https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs>
+* <http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/>
 
 To avoid rebuilding let's add a third party source and install snapshot package
 (that would eventually "downgrade" iotjs to unreleased version):
@@ -90,20 +90,18 @@ if previously installed.
 
 Alternatively snapshot package that can be installed from community repo:
 
-* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs-snapshot
-* https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs
-* https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs
+* <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs-snapshot>
+* <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs>
+* <https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs>
 
 
 ### INSTALL IOTJS ON UBUNTU: ###
 
 Even if iotjs-1.0 landed in Ubuntu:
 
-* https://launchpad.net/ubuntu/+source/iotjs
-
+* <https://launchpad.net/ubuntu/+source/iotjs>
 
 To do this, just paste those lines into terminal (one per one to make sure):
-
 
 ```sh
 sudo sync 
@@ -236,6 +234,7 @@ It will just log some environment info:
 }
 ```
 
+
 ## NEXT: ##
 
 Once you have verified IoT.js, then you can try to run WebThings as explained in the [[Home]] page.
@@ -261,7 +260,6 @@ void iotjs_debuglog_init(void) {
 
 * <https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#>
 
-
 Porting tips:
 
 ```js
@@ -286,6 +284,7 @@ for (var arg in process.argv) {
 * <https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
 * <https://wiki.tizen.org/images/8/85/02-IoTjs_Modules.pdf#>
 * <http://events17.linuxfoundation.org/sites/events/files/slides/openiot-summit-2016-iotjs.pdf>
+
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
