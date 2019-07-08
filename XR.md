@@ -7,16 +7,16 @@
 
 As a proof of concept, webthing-webapp can be also declined to use 3D widgets and provide immersive web experience:
 
-* https://hacks.mozilla.org/2019/03/connecting-real-things-to-virtual-worlds-using-web/
-* https://social.samsunginter.net/@rzr/101564201618024415
+* <https://hacks.mozilla.org/2019/03/connecting-real-things-to-virtual-worlds-using-web/>
+* <https://social.samsunginter.net/@rzr/101564201618024415>
 
-Special thanks to Fabien, for A-Frame PoC:
+Special thanks to Fabien, for introducing to A-Frame:
 
-* https://fabien.benetou.fr/Events/WoTWebXRGulliverFebruary2019
+* <https://fabien.benetou.fr/Events/WoTWebXRGulliverFebruary2019>
 
 Work is still in progress at:
 
-* https://github.com/SamsungInternet/webthings-webapp/
+* <https://github.com/SamsungInternet/webthings-webapp/>
 
 [![#wotxr-20190320rzr](https://i.vimeocdn.com/video/776695905.jpg#)](https://player.vimeo.com/video/331347754#wotxr-20190320rzr# "#wotxr-20190320rzr")
 
@@ -25,32 +25,32 @@ Work is still in progress at:
 
 Usage:
 
-* https://is.gd/wotxr ([[WebApp]])
-* https://is.gd/webxr (doc page)
-* https://glitch.com/@rzr
+* <https://is.gd/wotxr> ([[WebApp]])
+* <https://is.gd/webxr> (doc page)
+* <http://purl.org/aframe-twins>
+* <https://glitch.com/@rzr>
 
 
 Misc:
 
-* https://webthings-webapp.samsunginter.net/
-* https://webthings-webapp.samsunginter.net/00index.html
-* https://webthings-webapp.samsunginter.net/devel.html
-* https://webthings-webapp.samsunginter.net/devel.html?&viewUrl=getusermedia.html
-* https://is.gd/webxr
-* http://samsunginter.net/color-sensor-js/
-* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html
-* https://glitch.com/~color-sensor-webthing
-  * https://color-sensor-webthing.glitch.me/
-* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me
-* http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=http://192.100.0.63:8888
+* <https://webthings-webapp.samsunginter.net/>
+* <https://webthings-webapp.samsunginter.net/00index.html>
+* <https://webthings-webapp.samsunginter.net/devel.html>
+* <https://webthings-webapp.samsunginter.net/devel.html?&viewUrl=getusermedia.html>
+* <http://samsunginter.net/color-sensor-js/>
+* <http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html>
+* <https://glitch.com/~color-sensor-webthing>
+  * <https://color-sensor-webthing.glitch.me/>
+* <http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=https://color-sensor-webthing.glitch.me>
+* <http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/aframe.html?&url=http://192.100.0.63:8888>
 
 
 ### TWINS ###
 
-* http://twins.thing.cloudns.org/
-* http://twins.thing.cloudns.org/?url=https://rzr-twins.glitch.me
-* http://twins.thing.cloudns.org/?url=http://192.168.1.13:8888
-* https://rzr-twins.glitch.me/properties
+* <http://twins.thing.cloudns.org/>
+* <http://twins.thing.cloudns.org/?url=https://rzr-twins.glitch.me>
+* <http://twins.thing.cloudns.org/?url=http://192.168.1.13:8888>
+* <https://rzr-twins.glitch.me/properties>
 
 
 ### COMPONENTS: ###
@@ -106,7 +106,7 @@ Is there any X/Y track pad events ?
 com.sec.android.app.svrbrowser.apk
 ```
 
-* https://github.com/mozilla/hubs/wiki/Hubs-Controls#touchscreen-controls
+* <https://github.com/mozilla/hubs/wiki/Hubs-Controls#touchscreen-controls>
 
 
 ## WEBAPP: ##
@@ -120,28 +120,28 @@ More details on [[WebApp]] page
 
 How to clean cache of sVRbrowser ?
 
-* Settings app/ Force stop ...
-* https://refreshyourcache.com/en/cache-test/
-* https://videos.support.samsung.com/detail/video/5689392646001
+* Settings app/ Force stop...
+* <https://refreshyourcache.com/en/cache-test/>
+* <https://videos.support.samsung.com/detail/video/5689392646001>
 
 ## XR ##
 
 More hints to come at:
 
-* https://github.com/rzr/webthing-iotjs/wiki/WebApp
-* https://aframe.io/docs/0.2.0/components/cursor.html
-* https://github.com/mayognaise/aframe-mouse-cursor-component# Released in v0.6.1
-* https://github.com/wmurphyrd/aframe-super-hands-component
-* https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/# Laser
-  
+* <https://github.com/rzr/webthing-iotjs/wiki/WebApp>
+* <https://aframe.io/docs/0.2.0/components/cursor.html>
+* <https://github.com/mayognaise/aframe-mouse-cursor-component#> Released in v0.6.1
+* <https://github.com/wmurphyrd/aframe-super-hands-component>
+* <https://wmurphyrd.github.io/aframe-super-hands-component/examples/mouse/#> Laser
+
 
 ## MISC ##
 
 Demos:
 
-* https://social.samsunginter.net/@rzr/101564201618024415
-* https://glitch.com/~gulliver-webxr-iot
-* http://gulliver.eu.org/calendrier:2019:02:09
+* <https://social.samsunginter.net/@rzr/101564201618024415>
+* <https://glitch.com/~gulliver-webxr-iot>
+* <http://gulliver.eu.org/calendrier:2019:02:09>
 
 Ideas:
 
@@ -151,12 +151,12 @@ Ideas:
 
 Log:
 
-* https://github.com/supermedium/superframe/tree/master/components/log/
+* <https://github.com/supermedium/superframe/tree/master/components/log/>
 
 
 ### A-FRAME: ###
 
-* https://venturebeat.com/2019/02/12/glitch-and-mozilla-launch-webvr-starter-kit-for-building-vr-websites/
+* <https://venturebeat.com/2019/02/12/glitch-and-mozilla-launch-webvr-starter-kit-for-building-vr-websites/>
 
 
 ### ANDROID: ###
@@ -200,7 +200,7 @@ adb connect 192.168.1.58 # Or adapt
 
 ```
 
-* https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-adb
+* <https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-adb>
 
 
 ### SVRBROWER ###
@@ -246,9 +246,9 @@ adb shell input keyevent 67 && adb shell input text "$text" && adb shell input k
 
 ```
 
-* https://social.samsunginter.net/@rzr/101736969065590976
-* https://github.com/SamsungInternet/blog/blob/master/content/pages/docs/remote-debugging.md
-* https://stackoverflow.com/questions/45041320/adb-shell-input-text-with-space
+* <https://social.samsunginter.net/@rzr/101736969065590976>
+* <https://github.com/SamsungInternet/blog/blob/master/content/pages/docs/remote-debugging.md>
+* <https://stackoverflow.com/questions/45041320/adb-shell-input-text-with-space>
 
 
 ### LOGIN: ###
@@ -293,7 +293,7 @@ url=http://samsunginter.net/color-sensor-js/example/color-sensor-webthing/extra/
 mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 ```
 
-* https://trac.videolan.org/vlc/ticket/22052# Video
+* <https://trac.videolan.org/vlc/ticket/22052#> Video
 
 [![wotxr-aframe-20190320rzr](https://pbs.twimg.com/media/D464z5qW4AAE3co.jpg)](https://twitter.com/RzrFreeFr/status/1121037729247236096#wotxr-aframe-20190320rzr "wotxr-aframe-20190320rzr")
 
@@ -329,12 +329,12 @@ oauthClients.register(
 
 [![BabylonJs](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/009/060/small/a10838b8e2b9d5eb.png#)](https://social.samsunginter.net/@rzr/101863145113328753# "BabylonJs")
 
-* https://doc.babylonjs.com/api/
+* <https://doc.babylonjs.com/api/>
 
 
 ### ACTUATOR ###
 
-* http://things.rzr.cloudns.org/motor.html
+* <http://things.rzr.cloudns.org/motor.html>
 
 
 ### NOTES ###
