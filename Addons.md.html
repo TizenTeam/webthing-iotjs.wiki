@@ -1,0 +1,211 @@
+<h1 id="addons">ADDONS</h1>
+<h2 id="connecting-sensors-to-mozillas-iot-gateway">CONNECTING SENSORS TO MOZILLA’S IOT GATEWAY:</h2>
+<h3 id="context">CONTEXT:</h3>
+<p>Since Internet was widely deployed and massively adopted, the world changed so much so regulations are also evolving.</p>
+<p>In 2018 <a href="https://en.wikipedia.org/wiki/General_Data_Protection_Regulation">GDPR from EU</a>, was established. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679&amp;from=EN#d1e3063-1-1">Articles 25 and 32</a> are encouraging services operators to invest into &quot;<a href="https://en.wikipedia.org/wiki/Privacy_by_design">PrivacyByDesign</a>&quot; systems, <a href="https://medium.com/samsung-internet-dev/web-internet-of-things-and-gdpr-1182bbc3162f">IoT is obviously part of this</a>.</p>
+<h3 id="things-project">THINGS PROJECT:</h3>
+<p>The paradigm shift from &quot;cloud centric IoT&quot; to the Edge is a good opportunity for FLOSS projects.</p>
+<p>Mozilla's Things project is one of them, this is no need to introduce Mozilla's organization, it is mostly known for Firefox web-browser or MDN website. But do you know about their <a href="https://blog.mozilla.org/opendesign/">commitment to keep the web open by developing opensource focussing on user privacy and promote decentralized architectures</a>?</p>
+<p>Things framework is inspired by <a href="https://en.wikipedia.org/wiki/Web_of_Things">&quot;Web Of Things&quot;</a> concepts and is somehow decentralized because user data stays in user's network unless explicitly shared to a peer, this a good base to experiment with.</p>
+<p>My first &quot;Mozilla-IoT&quot; contribution was the &quot;generic sensors adapter&quot; for the Things gateway.</p>
+<p>Today we will focus on Mozilla's gateway, as it is the core component of the whole &quot;Things&quot; framework. <a href="https://github.com/mozilla-iot/gateway/releases">&quot;Version 0.8.0 was released&quot;</a> on this 2019's spring, so you can try it your own on Raspberry Pi.</p>
+<p>The Raspberry Pi 3 is the reference platform, RPi 2 is working fine too but it should be possible to port to other single board computers (supporting [[GnuLinux]] like <a href="https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr">ARTIK</a> , etc).</p>
+<p>The post will explain how to get started and how to establish basic automation using <a href="https://discourse.mozilla.org/t/creating-i2c-add-on/26696/4">I2C sensors on gateway’s device</a> along actuators (all with <a href="https://en.wikipedia.org/wiki/Privacy_by_design">&quot;PrivacyByDesign&quot;</a> ) or without any cloud connection).</p>
+<p>To get started, first install the gateway according to <a href="https://iot.mozilla.org/gateway/">project's straightforward instructions</a>.</p>
+<p><a href="https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21#mozilla-iot-gateway-sensors#" title="mozilla-iot-gateway-sensors-20180406rzr"><img src="https://web.archive.org/web/20181129131920/https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png" alt="mozilla-iot-gateway-sensors-20180406rzr" /></a></p>
+<h3 id="prepare-sd-card">PREPARE SD CARD:</h3>
+<p>To use adapter version 0.4.0 or later of gateway is needed, but I encourage to install a fresh latest release.</p>
+<p>Let's download the Raspbian based image <a href="https://github.com/mozilla-iot/gateway/releases/download/0.8.0/gateway-0.8.0.img.zip">&quot;gateway-0.8.0.img.zip&quot;</a> and dump contents of the 1.2 GB archive to SD card (4GB should be enough as 3.2 GB will be used).</p>
+<div class="sourceCode"><pre class="sourceCode sh"><code class="sourceCode bash"><span class="fu">sudo</span> apt-get install sudo wget unzip file <span class="co"># Adapt if not on Debian or derived</span>
+
+<span class="va">version=</span><span class="st">&quot;0.8.0&quot;</span> <span class="co"># Or later</span>
+<span class="va">url=</span><span class="st">&quot;https://github.com/mozilla-iot/gateway/releases/download/</span><span class="va">${version}</span><span class="st">/gateway-</span><span class="va">${version}</span><span class="st">.img.zip&quot;</span>
+
+<span class="ex">lsblk</span> <span class="co"># Identify your sdcard adapter ie:</span>
+<span class="va">dev=</span>/dev/disk/by-id/usb-Generic-TODO
+
+<span class="fu">sudo</span> sync <span class="kw">&amp;&amp;</span> <span class="fu">file</span> <span class="st">&quot;</span><span class="va">$dev</span><span class="st">&quot;</span> 
+<span class="fu">wget</span> -O- <span class="st">&quot;</span><span class="va">$url</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">funzip</span> <span class="kw">|</span> <span class="fu">sudo</span> dd of=<span class="st">&quot;</span><span class="va">$dev</span><span class="st">&quot;</span> bs=8M oflag=dsync 
+<span class="fu">sync</span></code></pre></div>
+<h3 id="first-boot">FIRST BOOT:</h3>
+<p>Next, install the SD card in your Raspberry Pi, (Older RPis could work too, even if you no wifi adapter).</p>
+<p>When it has completed the first boot, you can check on your router that the <a href="https://en.wikipedia.org/wiki/Avahi_(software)">Avahi</a> daemon is registering &quot;gateway.local&quot; using <a href="https://en.wikipedia.org/wiki/Multicast_DNS">mDNS (multicast DNS)</a></p>
+<p>It should takes a couple of minutes to get up, if unsure you can ping 'gateway.local'.</p>
+<h3 id="logging-in">LOGGING IN:</h3>
+<p>Either you connect to the gateway by WiFi or Wired (running in your LAN), for later case you should be able to access the web server by a fixed address.</p>
+<p>If WiFi adapter is present on your RPI then first page will be redirected to WiFi configuration page:</p>
+<pre><code>URL: http://gateway.local/wifi-setup
+Connect to a Wi-Fi network?
+
+...
+@TizenHelper
+FreeWifi_secure
+public
+...
+
+[Skip]</code></pre>
+<p>We can skip it for now, by pressing the bottom &quot;Skip&quot; button.</p>
+<pre><code>URL: http://gateway.local/connecting
+
+Wi-Fi setup skipped
+
+The gateway is now being started.
+Navigate to gateway.local in your web browser
+while connected to same network as the gateway to continue setup.
+
+Note: If you are unable to load gateway.local, 
+look up the gateway&#39;s IP address on your router.</code></pre>
+<p>After a short delay, the user should be able to reconnect to the entry page:</p>
+<pre><code>URL: http://gateway.local/
+
+Welcome
+Choose a secure web address for your gateway:
+.mozilla-iot.org
+
+[X] Please keep me updated about new features and contribution opportunities. Privacy Policy
+
+[Skip]</code></pre>
+<p>The gateway can be registered on mozilla.org for remote management, but we can skip this for now.</p>
+<p>Then administrator is now welcome to register new users:</p>
+<pre><code>URL: http://gateway.local/signup/
+
+Welcome
+
+Create your first user account:
+
+Name: [user]
+Email: [user@localhost]
+Password: [password]
+Confirm Password: [password]
+
+[Next]</code></pre>
+<p>Now we’re ready to use it:</p>
+<pre><code>URL: http://gateway.local/things
+
+No devices yet. Click + to scan for available devices.
+
+[+]
+
+[Menu:]
+
+[Things]
+[Rules]
+[Floorplan]
+[Settings]
+[Log out]</code></pre>
+<h3 id="filling-dashboard">FILLING DASHBOARD:</h3>
+<p>You can start filling your dashboard with Virtual Resources,</p>
+<p>First hit the &quot;burger menu&quot; icon on top left, go to &quot;settings&quot; page, and then go to the &quot;addons&quot; page, press on button left &quot;+&quot; button.</p>
+<pre><code>URL: http://gateway.local/settings/addons/discovered
+
+virtual-things-adapter 0.1.4
+Mozilla IoT Virtual Things Adapter
+by Mozilla IoT</code></pre>
+<p>Here you can &quot;Add&quot; a &quot;Virtual Things&quot; adapter, it will be then download from community repository, and status will change from &quot;Installing...&quot; to &quot;Added&quot;</p>
+<p>Then get back to previous page using top left &quot;back&quot; arrow.</p>
+<p>It should be listed along ThingURLAdapter on the adapters page:</p>
+<pre><code>URL: http://gateway.local/settings/adapters
+
+ThingURLAdapter (thing-url-adapter)
+VirtualThingsAdapter (virtual-things)</code></pre>
+<p>You can then go back to the &quot;Things&quot; page (it’s the first entry in the menu); we can start adding &quot;things&quot; by pressing the bottom &quot;+&quot; icon.</p>
+<pre><code>URL: http://gateway.local/things
+
+Virtual On/Off Color Light
+Color Light
+
+[Save]</code></pre>
+<p>Then press &quot;Save&quot; and &quot;Done&quot; at bottom of list.</p>
+<p>From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.</p>
+<p><a href="https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/19#" title="virtual-things"><img src="https://web.archive.org/web/20181129204959/https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png" alt="virtual-things" /></a></p>
+<h3 id="sensing-reality">SENSING REALITY:</h3>
+<p>Because IoT is not about virtual worlds (<a href="https://social.samsunginter.net/@rzr/101867385704982854">is it?</a>), let’s see how to deal with the physical world using sensors and actuators.</p>
+<p>For sensors, there are many way to connect them to computers using analog or digital inputs on different buses.</p>
+<p>To make it easier for applications developers, this can be abstracted by following <a href="https://w3c.github.io/sensors/">W3C’s generic sensors API</a>.</p>
+<p>While working on IoT.js‘s modules, I made a <a href="https://www.npmjs.com/package/generic-sensors-lite">&quot;generic-sensors-lite&quot;</a> module that abstracted a couple of I2C drivers from the NPM repository.</p>
+<p>To verify the concept, I have made an <a href="%5Bhttps://github.com/rzr/mozilla-iot-generic-sensors-adapter">adapter for Mozilla’s IoT Gateway (which is running Node.js)</a> , so I published the generic-sensors-lite NPM module first for NodeJs (it's supporting both runtimes).</p>
+<p>Of course you’ll need at least one real sensor attached to the I2C pins of the board.</p>
+<p>Today only 3 modules are supported, and they are easy to find:</p>
+<ul>
+<li><a href="https://www.amazon.com/HiLetgo-BH1750FVI-Digital-Intensity-Arduino/dp/B01DLG4NZC/ref=rzr-21#">BH1750</a>: for <a href="https://www.slideshare.net/SamsungOSG/iotivity-from-devices-to-the-cloud-71867171/14#">measuring illuminance</a> (module is about 1 or 2 USD)</li>
+<li><a href="https://www.amazon.com/JBtek-Barometric-Pressure-Temperature-Altitude/dp/B00UUS12PO/ref=rzr-21#">BMP085</a>: for measuring temperature, or any compatible sensor (ie: BMPX8X)</li>
+<li><a href="https://www.amazon.com/Adafruit-Color-Sensor-Filter-White/dp/B00OKCRU5M/ref=rzr-21#">TCS34725</a>: <a href="https://github.com/samsunginternet/color-sensor-js">color sensor</a></li>
+</ul>
+<p>For actuators, either you use virtual things, or use GPIO adapter and make some wiring on PI header.</p>
+<h3 id="install-mozilla-iot-generic-sensors-adapter">INSTALL MOZILLA-IOT-GENERIC-SENSORS-ADAPTER:</h3>
+<p>Since addon landed in repository so the procedure is same:</p>
+<p>Go to addon menu, select, add, it's trivial</p>
+<pre><code>URL: http://gateway.local/settings/addons
+
+Generic Sensors 0.0.8 Generic Sensors devices support....</code></pre>
+<p>Then add our sensors things:</p>
+<pre><code>URL: http://gateway.local/things
+
+Ambient Light Sensor
+(Multi Level Sensor)
+[Save]
+
+Color Sensor
+(Custom thing)
+[Save]
+
+Temperature Sensor
+(Multi Level Sensor)
+[Save]</code></pre>
+<p>Then &quot;Done&quot; button at bottom of page.</p>
+<p>Then they will appear on page and they should be turned on individually on respective page:</p>
+<ul>
+<li>http://gateway.local/things/generic-sensors-0# (Ambient)</li>
+<li>http://gateway.local/things/generic-sensors-1# (Color)</li>
+<li>http://gateway.local/things/generic-sensors-2# (Temperature)</li>
+</ul>
+<p>To get value updated in the UI, they need to be turned on first</p>
+<p><a href="https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/25#webthing-iotjs-opendata#"><img src="https://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-24-638.jpg" alt="webthing-iotjs-opendata-20190202rzr" /></a></p>
+<h2 id="simulate">SIMULATE:</h2>
+<p>If you don't have any sensors devices, they can be mocked using &quot;simulator&quot; controllers,</p>
+<p>For example the Color Sensor is removed, it can be edited from adaptor's schemas:</p>
+<p>From Menu / Settings / Addons / Generic Sensors / Configure</p>
+<pre><code>URL: http://gateway.local/settings/addons/config/generic-sensors-adapter
+
+generic-sensors
+(...)
+type: customSensor
+sensorType: colorSensor
+sensorController: tcs34725
+(...)</code></pre>
+<p>Replace &quot;sensorController&quot; value to &quot;simulator&quot;, and press Apply. Then back to &quot;things&quot; page, add the &quot;Color Sensor&quot; , turn it on and you'll see the color updated randomly each seconds.</p>
+<p>Note that color sensor is <a href="https://github.com/w3c/ambient-light/issues/9#">not yet an approved &quot;W3C generic sensor&quot;</a> but it can be a good example to learn IoT.js, WebThings or even do some <a href="https://github.com/samsunginternet/color-sensor-js#">UI/XR experiments</a>.</p>
+<h2 id="more">MORE:</h2>
+<p>If you have or want other sensors to be supported, <a href="https://github.com/rzr/generic-sensors-lite/issues">just file a ticket in &quot;generic-sensors-lite&quot;</a> .</p>
+<p>Developing on device is also possible. Just enable SSH and clone the adapter:</p>
+<div class="sourceCode"><pre class="sourceCode sh"><code class="sourceCode bash"><span class="va">url=</span>https://github.com/rzr/mozilla-iot-generic-sensors-adapter
+<span class="va">dir=${HOME}</span>/.mozilla-iot/addons/generic-sensors-adapter
+<span class="fu">git</span> clone --depth 1 <span class="va">$url</span> <span class="va">$dir</span>
+<span class="bu">cd</span> <span class="va">$dir</span>
+<span class="ex">npm</span> install</code></pre></div>
+<p><a href="https://github.com/mozilla-iot/gateway/pull/886">I2C bus is enabled by default</a>, on issues you can double check if sensors' addresses are present on I2C the bus:</p>
+<div class="sourceCode"><pre class="sourceCode sh"><code class="sourceCode bash"><span class="fu">sudo</span> apt-get install i2c-tools
+<span class="ex">/usr/sbin/i2cdetect</span> -y 1
+<span class="co">#|      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f</span>
+<span class="co">#| 00: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 20: -- -- -- 23 -- -- -- -- -- 29 -- -- -- -- -- --</span>
+<span class="co">#| 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --</span>
+<span class="co">#| 70: -- -- -- -- -- -- -- 77</span></code></pre></div>
+<h2 id="resources">RESOURCES:</h2>
+<ul>
+<li><a href="https://github.com/rzr/mozilla-iot-generic-sensors-adapter" class="uri">https://github.com/rzr/mozilla-iot-generic-sensors-adapter</a></li>
+<li><a href="https://www.npmjs.com/package/generic-sensors-lite" class="uri">https://www.npmjs.com/package/generic-sensors-lite</a></li>
+<li><a href="https://github.com/rzr/webthing-iotjs/wiki/Gateway" class="uri">https://github.com/rzr/webthing-iotjs/wiki/Gateway</a></li>
+<li><a href="https://github.com/rzr/webthing-iotjs/wiki/Sensor" class="uri">https://github.com/rzr/webthing-iotjs/wiki/Sensor</a></li>
+<li><a href="https://fosdem.org/2019/schedule/event/project_things/" class="uri">https://fosdem.org/2019/schedule/event/project_things/</a></li>
+</ul>
+<h2 id="license">LICENSE:</h2>
+<ul>
+<li><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="uri">https://creativecommons.org/licenses/by-sa/4.0/</a></li>
+</ul>
+<!--  LocalWords: 
+ -->
