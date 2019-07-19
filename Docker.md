@@ -251,6 +251,37 @@ More info about this device:
 * https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/ (TODO)
 
 
+### KUBERNETES ###
+
+[![kubernetes](https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsunginternet/media_attachments/files/000/016/362/small/f9cdea71d2a9b073.png)](https://social.samsunginter.net/@rzr/102468318322846331# #kubernetes)
+
+#### MICROK8S ####
+
+Some notes for runing in single node cluster:
+
+```sh
+project="webthing-iotjs"
+org="rzrfreefr"
+image=${org}/${project}:latest
+kubectl=microk8s.kubectl
+
+sudo apt-get install snapd curl
+sudo snap install microk8s --classic --channel=1.14/stable
+
+$kubectl cluster-info
+$kubectl get services
+microk8s.enable dns
+
+$kubectl run "${project}" --image="${image}"
+pod=$(microk8s.kubectl get all --all-namespaces  | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' || echo failure)
+
+# Wait until ready
+$kubectl describe pod "$pod"  | grep 'Status:             Running' 
+ip=$(microk8s.kubectl describe pod "$pod" | grep 'IP:' | awk '{ print $2 }')
+curl http://$ip:8888
+#| [{"name":"My Lamp"," ...
+```
+
 ### MISC ###
 
 #### ARM64 ####
