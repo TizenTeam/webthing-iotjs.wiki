@@ -162,45 +162,47 @@ Log:
 ### ANDROID: ###
 
 ```sh
+adb="sudo adb" # TODO: setup udev
+
 package=com.sec.android.app.sbrowser
 url='http://is.gd/webxr'
 activity='com.sec.android.app.sbrowser/.SBrowserMainActivity'
 
-adb kill-server
-adb devices -l # Plug USB before
+${adb} kill-server
+${adb} devices -l # Plug USB before
 #| List of devices attached
 #| ad0ffffffffffffff      device
 
 # Stop package
-adb shell am force-stop $package
+${adb} shell am force-stop $package
 
 # Clean cache
-adb shell pm clear $package
+${adb} shell pm clear $package
 
 # Start package
-adb shell monkey -p $package -c android.intent.category.LAUNCHER 1
+${adb} shell monkey -p $package -c android.intent.category.LAUNCHER 1
 
 # Start activity and open URL
-adb shell am start \
+${adb} shell am start \
 -n $activity \
 -a android.intent.action.VIEW \
 -d "$url"
 
 # Open URL (for default browsers)
-adb shell am start -a android.intent.action.VIEW -d "$url"
+${adb} shell am start -a android.intent.action.VIEW -d "$url"
 
-adb shell dumpsys package $package
+${adb} shell dumpsys package $package
 
-adb shell ip address show dev wlan0 # note ip
+${adb} shell ip address show dev wlan0 # note ip
 
-adb tcpip 5555 # then disconnect usb
+${adb} tcpip 5555 # then disconnect usb
 
-adb connect 192.168.1.58 # Or adapt
+${adb} connect 192.168.1.58 # Or adapt
 #| connected to 192.168.1.58:5555
 
 ```
 
-* <https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-adb>
+* <https://stackoverflow.com/questions/18589471/android-how-to-clear-app-cache-and-keep-user-data-via-${adb}>
 
 
 ### SVRBROWER ###
@@ -216,21 +218,23 @@ adb connect 192.168.1.58 # Or adapt
 
 
 ```sh
+adb="sudo adb" # or setup udev
+
 package=com.sec.android.app.svrbrowser
 activity=com.sec.android.app.svrbrowser/.UnityPlayerNativeActivity
 application=com.sec.android.app.svrbrowser.VrBrowserApplication
 url='https://is.gd/webxr'
 
-adb shell pm list package | grep ${package}
-adb shell dumpsys package $package | grep ${activity}
-adb shell am force-stop $package
-adb shell pm clear $package 
+${adb} shell pm list package | grep ${package}
+${adb} shell dumpsys package $package | grep ${activity}
+${adb} shell am force-stop $package
+${adb} shell pm clear $package 
 
 # Plug in GearVR headset, it will switch to VR dashboard
-adb shell am start -n "$activity"
+${adb} shell am start -n "$activity"
 
 # TODO: pass url
-adb shell am start \
+${adb} shell am start \
  -n $activity \
  -a android.intent.action.VIEW \
  -d "$url"
@@ -241,8 +245,8 @@ adb shell am start \
 text="is.gd/webxr"
 # text="http%3A%2F%2F$text"
 
-# 1st Focus on URL bar (TODO : use adb shell input tap 300 700 ?)
-adb shell input keyevent 67 && adb shell input text "$text" && adb shell input keyevent 66
+# 1st Focus on URL bar (TODO : use ${adb} shell input tap 300 700 ?)
+${adb} shell input keyevent 67 && ${adb} shell input text "$text" && ${adb} shell input keyevent 66
 
 ```
 
