@@ -638,7 +638,10 @@ url='https://localhost:4443/things'
 curl -k -H 'Accept: application/json' -H "Authorization: Bearer $token" "$url"
 
 ```
- 
+
+[![RESTful](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/11)](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg "RESTful")
+
+
 ## TODO ##
 
 * https://github.com/mozilla-iot/thing-url-adapter
