@@ -309,7 +309,6 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 See [[WebApp]] page
 
-
 ```sh
 
 oauthClients.register(
@@ -329,8 +328,8 @@ oauthClients.register(
                      '/things:readwrite')
 );
 
-
 ```
+
 
 ### BABYLONJS: (WIP) ###
 
@@ -393,4 +392,6 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 ## LICENSE: ##
 
 * <https://creativecommons.org/licenses/by-sa/4.0/>
+
 * URL: <https://github.com/rzr/webthing-iotjs/wiki/XR>
+
