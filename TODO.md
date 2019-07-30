@@ -100,7 +100,7 @@ Stopping webthingnode_web_1 ... done
 [![
 stats
 ](
-https://pbs.twimg.com/media/EAtf7U7XUAAtAgp?format=jpg&name=medium
+https://pbs.twimg.com/media/EAtpMUwWsAEdxK6?format=jpg&name=small
 )](
 https://social.samsunginter.net/@rzr/102529476332523798# 
 "stats"
