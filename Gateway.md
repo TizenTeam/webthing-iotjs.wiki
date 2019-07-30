@@ -40,8 +40,8 @@ then skip parts mentionning about RPi, login and setup parts are generic.
 Use Mozilla Gateway 0.6 or later,
 here are the step to install it on RaspberryPi 3 (or 2):
 
-* https://iot.mozilla.org/gateway/
-* https://www.raspberrypi.org/documentation/installation/installing-images/
+* <https://iot.mozilla.org/gateway/>
+* <https://www.raspberrypi.org/documentation/installation/installing-images/>
 
 To sum up above instructions:
 first download Raspbian based archive gateway-0.6.0.img.zip
@@ -218,7 +218,8 @@ To interact with the physical world, extra adapters can be installed and configu
 
 More details explained in this blog post:
 
-* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+* <https://hub.samsunginter.net/adding-sensors-to-the-web-of-things/>
+* <https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/>
 
 [![mozilla-iot-gateway-sensors-20180406rzr](https://s-opensource.org/wp-content/uploads/2018/04/mozilla-iot-gateway-sensors-20180406rzr-1024x576.png)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/21 "mozilla-iot-gateway-sensors-20180406rzr Video Demo")
 
@@ -318,16 +319,16 @@ This could be good also for tracking regressions (using git-bisect ?).
 ### USE DOCKER IMAGE: ###
 
 For deeper integration, maybe you should try out 
-upstream's docker images:
+upstream's [[Docker]] images:
 
-* https://hub.docker.com/r/mozillaiot/gateway/
-* https://github.com/mozilla-iot/gateway-docker
+* <https://hub.docker.com/r/mozillaiot/gateway/>
+* <https://github.com/mozilla-iot/gateway-docker>
 
 
 ### USING DOCKERHUB IMAGE: TODO ####
 
 * TODO: image is currently broken, I am upstreaming fixes
-  * https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: Merged)
+  * <https://github.com/mozilla-iot/gateway-docker/pull/9#> (Status: Merged)
 
 
 ```shell
@@ -364,7 +365,7 @@ Expected log:
 
 Related:
 
-* https://github.com/mozilla-iot/gateway-docker/pull/9# (Status: Merged)
+* <https://github.com/mozilla-iot/gateway-docker/pull/9#> (Status: Merged)
 
 
 ### MOZILLA IOT GATEWAY ON ARTIK710 (TODO) ###
@@ -387,7 +388,8 @@ bash ./install.sh
 ARTIK 5,7 or even 10 should be able to support Mozilla-IoT's gateway
 which was originally targeting RaspberryPi as reference platform and thus Raspbian OS.
 
-My <a href='https://www.artik.io/modules/artik-710/'>ARTIK710</a> was shipped on Fedora-24 
+My <a href='https://www.artik.io/modules/artik-710/'>ARTIK710</a> 
+was shipped on Fedora-24 
 (
 <a href='https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/'>
 the same OS I build IoTivity 1.3.1 package for
@@ -397,7 +399,9 @@ the same OS I build IoTivity 1.3.1 package for
 I have myself managed to make the gateway running ARTIK7 on fedora 24, with nvm node10
 because node LTS failed to run, so I upgraded it and rebuild some adapters.
 
-A couple of fixes were needed and are already upstreamed <a href='https://github.com/mozilla-iot/gateway/pull/1206'>hardcoded path or environment issues</a>, but didn't land in latest release 0.5.0.
+A couple of fixes were needed and are already upstreamed 
+<a href='https://github.com/mozilla-iot/gateway/pull/1206'>
+hardcoded path or environment issues</a>, but didn't land in latest release 0.5.0.
 
 Build step can be a bit intensive,
 because some packages like sqlite3 
@@ -406,15 +410,15 @@ are only distributed as source
 
 * TODO: package sqlite for node 10 on various arch:
 
-  * https://github.com/mapbox/node-sqlite3/commits?author=rzr
-  * https://github.com/mapbox/node-sqlite3/issues/994# (Status: Closed)
-  * https://github.com/TizenTeam/node-sqlite3#
-  * https://github.com/mapbox/node-sqlite3/issues/418# (Status: Open, [[Docker]])
-  * https://github.com/mapbox/node-sqlite3/pull/1076# (Status: Released)
-  * https://github.com/mapbox/node-sqlite3/pull/1028# (Status: Open)
-  * https://github.com/mapbox/node-sqlite3/blob/master/CHANGELOG.md#401
-  * https://github.com/mapbox/node-sqlite3/pull/1147# (Status: Open)
-  * https://dl.bintray.com/rzr/devel/
+  * <https://github.com/mapbox/node-sqlite3/commits?author=rzr>
+  * <https://github.com/mapbox/node-sqlite3/issues/994#> (Status: Closed)
+  * <https://github.com/TizenTeam/node-sqlite3#>
+  * <https://github.com/mapbox/node-sqlite3/issues/418#> (Status: Open, [[Docker]])
+  * <https://github.com/mapbox/node-sqlite3/pull/1076#> (Status: Released)
+  * <https://github.com/mapbox/node-sqlite3/pull/1028#> (Status: Open)
+  * <https://github.com/mapbox/node-sqlite3/blob/master/CHANGELOG.md#401>
+  * <https://github.com/mapbox/node-sqlite3/pull/1147#> (Status: Open)
+  * <https://dl.bintray.com/rzr/devel/>
 
 
 #### DOCKER on ARTIK710 ####
@@ -481,7 +485,7 @@ time $sudo docker build https://github.com/tizenteam/gateway-docker.git#master
 + npm install yarn
 Illegal instruction (core dumped)
 ```
-* https://github.com/nodejs/docker-node/issues/862# (Status: Open)
+* <https://github.com/nodejs/docker-node/issues/862#> (Status: Open)
 
 Alternatively in source's Dockerfile can be used too:
 
@@ -508,13 +512,13 @@ If you use upstream, the gateway will start but some addons wont be loaded becau
 
 So there we rebuilt them on device
 
-* https://github.com/mozilla-iot/thing-url-adapter
+* <https://github.com/mozilla-iot/thing-url-adapter>
 
 
 Related:
 
-* https://github.com/mozilla-iot/gateway/pull/1402# (Status: Merged)
-* https://github.com/docker/compose/issues/4874# (Status: Closed)
+* <https://github.com/mozilla-iot/gateway/pull/1402#> (Status: Merged)
+* <https://github.com/docker/compose/issues/4874#> (Status: Closed)
 
 
 #### DOCKER: UBUNTU BASE ####
@@ -547,12 +551,12 @@ Expected:
 Optionally, If you have the interposer board you can also try out 
 the generic sensor adapter ARM binaries should work too:
 
-* https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/
+* <https://s-opensource.org/2018/04/25/mozilla-iot-generic-sensors/>
 
 
 More info about this device:
 
-* https://www.artik.io/
+* <https://www.artik.io/>
 
 
 ### MOZILLA IOT ON OTHERS: ###
@@ -584,11 +588,11 @@ It would be nice to have it packaged in debian to support various arch
 Unfortunalely node/npm was not shipped it Debian 9 aka scretch.
 So we advise you to install nvm instead.
 
-* http://nvm.sh
+* <http://nvm.sh>
 
 Alternatively node can be installed too, but nvm is more flexible, anyway here are some hints if you don't want to setup NVM:
 
-* https://linuxize.com/post/how-to-install-node-js-on-debian-9
+* <https://linuxize.com/post/how-to-install-node-js-on-debian-9>
 
 Once installed you can check using:
 
@@ -607,9 +611,9 @@ if a thing contain several properties of same type,
 this issue is not visible for all supported examples.
 
 
-* https://github.com/mozilla-iot/gateway/issues/1148 (Status: Released in 0.6.0)
-  * https://github.com/mozilla-iot/gateway/pull/1249# (Status: Merged)
-  * https://github.com/mozilla-iot/gateway/pull/1370# (Status: Merged)
+* <https://github.com/mozilla-iot/gateway/issues/1148#> (Status: Released in 0.6.0)
+  * <https://github.com/mozilla-iot/gateway/pull/1249#> (Status: Released in 0.9.0-)
+  * <https://github.com/mozilla-iot/gateway/pull/1370#> (Status: Released in 0.9.0-)
 
 
 Earlier version of patches can be applied on release 0.5.0
@@ -644,7 +648,7 @@ curl -k -H 'Accept: application/json' -H "Authorization: Bearer $token" "$url"
 
 ## TODO ##
 
-* https://github.com/mozilla-iot/thing-url-adapter
+* <https://github.com/mozilla-iot/thing-url-adapter>
   * Issues with Node10
 
 ```sh
