@@ -140,10 +140,10 @@ You can then use this to do things such as update a map or raise an alert on any
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
 
 
 Article originally published at:
 
-* https://s-opensource.org/
+* <https://s-opensource.org/#>
 
