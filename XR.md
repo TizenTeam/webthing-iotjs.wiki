@@ -301,6 +301,9 @@ mldb launch com.webmr.exokit -v "ARGS=node --experimental-worker . ${url}"
 
 [![wotxr-aframe-20190320rzr](https://pbs.twimg.com/media/D464z5qW4AAE3co.jpg)](https://twitter.com/RzrFreeFr/status/1121037729247236096#wotxr-aframe-20190320rzr "wotxr-aframe-20190320rzr")
 
+* <https://creator.magicleap.com/learn/guides/prismatic-getting-started>
+* <https://glitch.com/edit/#!/ml1?path=index.html:20:1>
+
 
 ### SETUP ###
 
@@ -386,7 +389,6 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * <https://kigiri.github.io/fetch/#>
 * <https://github.com/mimeindustries/MeArm/issues/5#> OSHW
 * <https://en.wikipedia.org/wiki/COLLADA#>
-
 
 ## LICENSE: ##
 
