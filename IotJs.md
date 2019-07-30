@@ -104,10 +104,10 @@ Even if iotjs-1.0 landed in Ubuntu:
 To do this, just paste those lines into terminal (one per one to make sure):
 
 ```sh
-sudo sync 
+sudo sync
 sudo apt-get update -y
 
-sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt
+sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt etckeeper
 
 cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
@@ -141,6 +141,9 @@ TODO: solve this issue:
 
 ### INSTALL IOTJS ON RASPBERRY PI: ###
 
+
+#### INSTALL IOTJS ON RASPBIAN 10: ####
+
 Raspbian is a fork of Debian [[GnuLunix]] OS recompiled for [[RaspberryPi]]
 
 Even if iotjs-1.0 landed in [[Raspbian]]:
@@ -151,6 +154,41 @@ We will install IoT.js snapshot package like we did for [[GnuLinux]] Debian
 but using this repository as source:
 
 * <https://dl.bintray.com/rzr/raspbian-9-armhf/>
+
+Precompiled package can be installed to system using those commands:
+
+
+```sh
+sudo sync
+sudo apt-get update -y
+
+sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt etckeeper
+
+cat /etc/os-release && . /etc/os-release
+distro="${ID}_${VERSION_ID}"
+[ "debian" != "${ID}" ] || distro="${distro}.0"
+distro=$(echo "${distro}" | sed 's/.*/\u&/')
+[ "ubuntu" != "${ID}" ] || distro="x${distro}"
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/${distro}"
+file="/etc/apt/sources.list.d/home:rzrfreefr:snapshot.list"
+curl -s ${url}/Release.key | gpg --with-fingerprint
+curl ${url}/Release.key | sudo apt-key add -v -
+echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
+sudo apt-get clean ; sudo apt-get update -y
+
+apt-cache search --full iotjs
+version=$(apt-cache show "iotjs-snapshot" \
+ | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
+
+sudo apt-get install -y --allow-unauthenticated \
+ iotjs-snapshot="${version}" iotjs="${version}"
+
+dpkg -s iotjs # Should print a 0.0* version
+which iotjs
+iotjs -h
+```
+
+#### INSTALL IOTJS ON RASPBIAN 9: ####
 
 Precompiled package can be installed to system using those commands:
 
