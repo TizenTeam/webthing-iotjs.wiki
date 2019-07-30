@@ -1,10 +1,5 @@
 # IoT.js landed in Raspbian #
 
-Article originaly published at:
-
-* https://s-opensource.org/
-
-
 Following previous efforts to deploy iotjs on [[RaspberryPi]] 0,
 I am happy to announce that [[IoTjs]] 1.0 landed in Debian,
 and was sync’d to Raspbian for ArmHF and Ubuntu as well.
@@ -146,3 +141,9 @@ You can then use this to do things such as update a map or raise an alert on any
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * https://creativecommons.org/licenses/by-sa/4.0/
+
+
+Article originally published at:
+
+* https://s-opensource.org/
+
