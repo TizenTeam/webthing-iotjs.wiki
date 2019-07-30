@@ -107,7 +107,8 @@ To do this, just paste those lines into terminal (one per one to make sure):
 sudo sync
 sudo apt-get update -y
 
-sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt etckeeper
+sudo apt-get install -y \
+  gnupg base-files sed sudo dpkg debianutils coreutils apt etckeeper
 
 cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
@@ -236,7 +237,7 @@ and install deb for x86 (32bits) as explained in privious debian package.
 
 More details are explained in [[GnuLinux]] page inspired from this blog post:
 
-* https://web.archive.org/web/*/https://s-opensource.org/2018/06/21/webthing-iotjs/
+* <https://web.archive.org/web/*/https://s-opensource.org/2018/06/21/webthing-iotjs/>
 
 
 ### USE IOTJS ON TIZENRT FOR ARTIK05x ###
@@ -279,8 +280,8 @@ Once you have verified IoT.js, then you can try to run WebThings as explained in
 
 If looking for a simpler module check: 
 
-* https://www.npmjs.com/package/iotjs-express
-* https://github.com/rzr/iotjs-express
+* <https://www.npmjs.com/package/iotjs-express>
+* <https://github.com/SamsungInternet/iotjs-express>
 
 
 ## EXTRA TIPS: ##
