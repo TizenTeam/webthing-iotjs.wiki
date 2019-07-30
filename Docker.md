@@ -22,7 +22,7 @@ also make sure that port is not used, you can check before:
 sudo lsof | grep :8888
 ```
 
-* https://hub.docker.com/r/rzrfreefr/webthing-iotjs/
+* <https://hub.docker.com/r/rzrfreefr/webthing-iotjs/>
 
 Or rebuild from git:
 
@@ -68,9 +68,9 @@ It is working the same as webthing-node's project.
 
 For reference check docker file source:
 
-* https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/master/Dockerfile
-* https://github.com/mozilla-iot/webthing-node/commits/master/Dockerfile
-* https://hub.docker.com/_/debian/
+* <https://github.com/rzr/webthing-iotjs/blob/sandbox/rzr/iotjs/master/Dockerfile>
+* <https://github.com/mozilla-iot/webthing-node/commits/master/Dockerfile>
+* <https://hub.docker.com/_/debian/>
 
 
 ## IOTJS ON ARTIK530 OR 710: ##
@@ -238,17 +238,17 @@ Debian:9 armv7l is supported and for Ubuntu you could build iotjs in container.
 
 TODO: Check current schemas (buttons, ...):
 
-* https://iot.mozilla.org/schemas/
+* <https://iot.mozilla.org/schemas/>
 
 Related links:
 
-* https://github.com/nodejs/docker-node/issues/862
+* <https://github.com/nodejs/docker-node/issues/862>
 
 More info about this device:
 
-* https://www.artik.io/
-* https://www.artik.io/modules/artik-710/
-* https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/ (TODO)
+* <https://www.artik.io/>
+* <https://www.artik.io/modules/artik-710/>
+* <https://s-opensource.org/2017/11/29/building-iotivity-arm-artik-devices/#> (TODO)
 
 
 ### KUBERNETES ###
@@ -273,7 +273,9 @@ $kubectl get services
 microk8s.enable dns
 
 $kubectl run "${project}" --image="${image}"
-pod=$($kubectl get all --all-namespaces  | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' || echo failure)
+pod=$($kubectl get all --all-namespaces \
+  | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' \
+  || echo failure)
 
 # Wait until ready
 $kubectl describe pod "$pod"  | grep 'Status:             Running' 
@@ -329,10 +331,10 @@ curl -k -i https://localhost:6443
 
 Check arm64v8/node:carbon support:
 
-  * https://stackoverflow.com/questions/52988216/why-npm-install-fails-in-armv7-docker-image-when-installing-package-globally
-  * https://stackoverflow.com/questions/52196518/could-not-get-uid-gid-when-building-node-docker
+  * <https://stackoverflow.com/questions/52988216/why-npm-install-fails-in-armv7-docker-image-when-installing-package-globally>
+  * <https://stackoverflow.com/questions/52196518/could-not-get-uid-gid-when-building-node-docker>
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
 
-* https://creativecommons.org/licenses/by-sa/4.0/
+* <https://creativecommons.org/licenses/by-sa/4.0/>
