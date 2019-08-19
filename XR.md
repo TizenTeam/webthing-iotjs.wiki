@@ -363,7 +363,15 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * <https://blog.mozvr.com/a-saturday-night-gltf-workflow/#> GLTF
 * <https://github.com/KhronosGroup/glTF-Blender-IO/issues/403#>
 * <https://fabien.benetou.fr/Events/BlenderWorkshopIMALAugust2017#Wednesday#>
+* <https://blog.mozvr.com/gltf-exporter-in-three-js-and-a-frame/#>
 
+
+```sh
+sudo snap install --classic  blender # 2.80
+/snap/blender/current/blender assets/house/house.blend 
+```
+
+* https://www.youtube.com/watch?v=ITfkvQdWaRA
 
 ### LINKS: ###
 
@@ -388,6 +396,7 @@ It appears that Glitch uses cookies, it would break CORS if rejected:
 * <https://kigiri.github.io/fetch/#>
 * <https://github.com/mimeindustries/MeArm/issues/5#> OSHW
 * <https://en.wikipedia.org/wiki/COLLADA#>
+
 
 ## LICENSE: ##
 
