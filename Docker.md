@@ -305,7 +305,9 @@ $kubectl get nodes
 
 $kubectl run "${project}" --image="${image}"
 
-pod=$($kubectl get all --all-namespaces  | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' || echo failure) && echo pod="$pod"
+pod=$($kubectl get all --all-namespaces \
+  | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' \
+  || echo failure) && echo pod="$pod"
 $kubectl describe pod "$pod"  | grep 'Status:             Running' 
 ip=$($kubectl describe pod "$pod" | grep 'IP:' | awk '{ print $2 }') && echo "ip=${ip}"
 
