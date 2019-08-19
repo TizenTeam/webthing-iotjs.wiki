@@ -69,7 +69,18 @@ sudo sync
 sudo apt-get update -y
 sudo apt-get install -y gnupg
 cat /etc/os-release
-distro="Debian_9.0" # TODO: or adapt to supported OS (check using: lsb_release)
+distro="${ID}_${VERSION_ID}"
+[ "debian" != "${ID}" ] || distro="${distro}.0"
+[ "debian_10.0" != "$distro" ] || distro="${ID}_${VERSION_ID}"
+distro=$(echo "${distro}" | sed 's/.*/\u&/')
+[ "ubuntu" != "${ID}" ] || distro="x${distro}"
+url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/${distro}"
+file="/etc/apt/sources.list.d/home:rzrfreefr:snapshot.list"
+curl -s ${url}/Release.key | gpg --with-fingerprint
+curl ${url}/Release.key | sudo apt-key add -v -
+echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
+sudo apt-get clean ; sudo apt-get update -y
+
 url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
 file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
 echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
@@ -168,6 +179,7 @@ sudo apt-get install -y gnupg base-files sed sudo dpkg debianutils coreutils apt
 cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
 [ "debian" != "${ID}" ] || distro="${distro}.0"
+[ "debian_10.0" != "$distro" ] || distro="${ID}_${VERSION_ID}"
 distro=$(echo "${distro}" | sed 's/.*/\u&/')
 [ "ubuntu" != "${ID}" ] || distro="x${distro}"
 url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/${distro}"
@@ -312,12 +324,13 @@ for (var arg in process.argv) {
 
 * Update IoT.js in [[TizenRT]]
   * <https://github.com/Samsung/iotjs/pull/1780#> (Status: Closed)
-
+* <https://github.com/jerryscript-project/iotjs-modules/pull/3#> (Status: Open)
+* <https://github.com/Samsung/TizenRT/pull/2z009#> (Status: Merged)
+* <https://github.com/the-benchmarker/web-frameworks/issues/1643> (Status: Open)
 
 ## RESOURCES: ##
 
 * <https://github.com/pando-project/iotjs/blob/master/docs/api/IoT.js-API-reference.md#>
-* <https://github.com/Samsung/TizenRT/pull/2z009#> (Status: Merged)
 * <http://www.sosconhistory.net/2017/pdf/day2_1150_3.pdf#>
 * <https://groups.io/g/iotjs-dev#>
 * <https://github.com/pando-project/iotjs/wiki/Logging-IoT.js-execution#
