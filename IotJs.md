@@ -14,7 +14,11 @@ For up to date information check upstream links:
 
 This page will explain how to install iotjs runtime to run  webthing-iotjs project  on contrainted devices.
 
-[![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
+[![Javascript4IoT](
+https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#
+)](
+https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13
+"Javascript for IoT")
 
 As IoT.js tries to mimic Node.js,
 this Webthing library wants to stay aligned to webthing-node (designed for Node.js) too,
@@ -31,7 +35,11 @@ and is targeting lower class architectures.
 One key feature of [[TizenRT]] is "native javascript" support,
 using JerryScript in IoT.js runtime.
 
-[![JerryscriptIoTjs](https://image.slidesharecdn.com/webthing-iotjs-tizenrt-cdl2018-20181117rzr-181118110813/95/webthingiotjstizenrtcdl201820181117rzr-16-638.jpg#)](https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr/16 "JerryscriptIoTjs")
+[![JerryscriptIoTjs](
+https://image.slidesharecdn.com/webthing-iotjs-tizenrt-cdl2018-20181117rzr-181118110813/95/webthingiotjstizenrtcdl201820181117rzr-16-638.jpg#
+)](
+https://www.slideshare.net/rzrfreefr/webthingiotjstizenrtcdl201820181117rzr/16
+"JerryscriptIoTjs")
 
 
 ## INSTALL IOTJS FOR WEBTHING-IOTJS ##
@@ -40,7 +48,7 @@ Only snapshot version is currently supported,
 if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 
 
-### INSTALL IOTJS ON DEBIAN: ###
+### INSTALL IOTJS ON DEBIAN AND DERIVED: ###
 
 Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
 
@@ -63,12 +71,11 @@ The snapshot package can be installed from community repo:
 To avoid rebuilding let's add a third party source and install snapshot package
 (that would eventually "downgrade" iotjs to unreleased version):
 
-
 ```sh
 sudo sync
 sudo apt-get update -y
-sudo apt-get install -y gnupg
-cat /etc/os-release
+sudo apt-get install -y base-files gnupg
+cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
 [ "debian" != "${ID}" ] || distro="${distro}.0"
 [ "debian_10.0" != "$distro" ] || distro="${ID}_${VERSION_ID}"
@@ -79,11 +86,6 @@ file="/etc/apt/sources.list.d/home:rzrfreefr:snapshot.list"
 curl -s ${url}/Release.key | gpg --with-fingerprint
 curl ${url}/Release.key | sudo apt-key add -v -
 echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
-sudo apt-get clean ; sudo apt-get update -y
-
-url="http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/$distro"
-file="/etc/apt/sources.list.d/org_opensuse_home_rzrfreefr_snapshot.list"
-echo "deb [allow-insecure=yes] $url /" | sudo tee "$file"
 curl "$url/Release.key" | apt-key add -
 sudo apt-get update -y
 apt-cache show iotjs
@@ -94,6 +96,11 @@ sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
 dpkg -s iotjs' # Should print a 0.0* version
 ```
+
+This above snipped was tested on:
+
+* ubuntu-19.0
+
 Note that snapshots packages' versions are in 0.0.* form,
 because we don't want to upgrade automatically released versions of iotjs 
 if previously installed.
@@ -104,6 +111,7 @@ Alternatively snapshot package that can be installed from community repo:
 * <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs-snapshot>
 * <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs>
 * <https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs>
+
 
 
 ### INSTALL IOTJS ON UBUNTU: ###
@@ -328,6 +336,7 @@ for (var arg in process.argv) {
 * <https://github.com/Samsung/TizenRT/pull/2z009#> (Status: Merged)
 * <https://github.com/the-benchmarker/web-frameworks/issues/1643> (Status: Open)
 
+
 ## RESOURCES: ##
 
 * <https://github.com/pando-project/iotjs/blob/master/docs/api/IoT.js-API-reference.md#>
@@ -341,3 +350,5 @@ for (var arg in process.argv) {
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * <https://creativecommons.org/licenses/by-sa/4.0/#>
+
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/IotJs>
