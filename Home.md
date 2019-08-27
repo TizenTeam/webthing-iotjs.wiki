@@ -286,7 +286,11 @@ by following instructions on this blog post:
 
 For reference the simplest thing was used as base to manage GPIO (as output):
 
-[![webthing-iotjs-20180621rzr](https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif)](https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr "webthing-iotjs-20180621rzr")
+[![webthing-iotjs-20180621rzr](
+https://s-opensource.org/wp-content/uploads/2018/06/webthing-iotjs-20180621rzr.gif
+)](
+https://player.vimeo.com/video/276279690#webthing-iotjs-20180621rzr
+"webthing-iotjs-20180621rzr")
 
 
 #### WEBTHING-IOTJS ON DOCKER: ###
@@ -350,7 +354,7 @@ So for now consider this master branch stable.
 
 Hints for various issues:
 
-  error: Fail to listen (check HTTP port "8888")
+    error: Fail to listen (check HTTP port "8888")
 
 Probably port is used by other process, change to something different (check using nmap).
 
