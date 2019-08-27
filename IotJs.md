@@ -111,7 +111,6 @@ Alternatively snapshot package that can be installed from community repo:
 * <https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs>
 
 
-
 ### INSTALL IOTJS ON UBUNTU: ###
 
 Even if iotjs-1.0 landed in Ubuntu:
