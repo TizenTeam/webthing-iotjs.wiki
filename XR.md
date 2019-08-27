@@ -1,6 +1,10 @@
 # WoTxR : WoT to XR(VR/AR) #
 
-[![Presentation](https://camo.githubusercontent.com/a31c09f76b5309cc7fbf0122a271913a5c9d91a3/68747470733a2f2f696d6167652e736c696465736861726563646e2e636f6d2f776f7478722d3230313930333230727a722d3139303332313133333434362f39352f776f7478723230313930333230727a722d312d3633382e6a7067#wotxr-20190320rzr#)](http://www.slideshare.net/slideshow/embed_code/key/cPtJI8DNhzpE4#wotxr-20190320rzr# "WoTxR")
+[![Presentation](
+https://camo.githubusercontent.com/a31c09f76b5309cc7fbf0122a271913a5c9d91a3/68747470733a2f2f696d6167652e736c696465736861726563646e2e636f6d2f776f7478722d3230313930333230727a722d3139303332313133333434362f39352f776f7478723230313930333230727a722d312d3633382e6a7067#wotxr-20190320rzr#
+)](
+http://www.slideshare.net/slideshow/embed_code/key/cPtJI8DNhzpE4#wotxr-20190320rzr#
+"WoTxR")
 
 
 ## WORK IN PROGRESS ##
@@ -18,7 +22,11 @@ Work is still in progress at:
 
 * <https://github.com/SamsungInternet/webthings-webapp/>
 
-[![#wotxr-20190320rzr](https://i.vimeocdn.com/video/776695905.jpg#)](https://player.vimeo.com/video/331347754#wotxr-20190320rzr# "#wotxr-20190320rzr")
+[![#wotxr-20190320rzr](
+https://i.vimeocdn.com/video/776695905.jpg#
+)](
+https://player.vimeo.com/video/331347754#wotxr-20190320rzr#
+"#wotxr-20190320rzr")
 
 
 ### DEMO ###
@@ -55,20 +63,20 @@ Misc:
 
 ### COMPONENTS: ###
 
-* https://github.com/caseyyee/aframe-ui-widgets# 3D Widgets
-    * https://github.com/caseyyee/aframe-ui-widgets/pull/17# (Merged)
-  * https://glitch.com/edit/#!/caseyyee-aframe-ui-widgets
-  * https://caseyyee-aframe-ui-widgets.glitch.me/
-* https://github.com/etiennepinchon/aframe-material# 2D Widgets
-  * https://etiennepinchon.github.io/aframe-material/
-  * https://github.com/etiennepinchon/aframe-material/issues/38#
-* https://github.com/mokargas/aframe-colorwheel-component# Color
-  * https://glitch.com/edit/#!/mokargas-aframe-colorwheel-component?path=
-  * https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html
-  * https://github.com/mokargas/aframe-colorwheel-component/issues/1
-* https://github.com/supermedium/superframe/tree/master/components/event-set
-* https://glitch.com/~getusermedia
-  * https://glitch.com/~webcam-as-aframe-texture# GetUserMedia
+* <https://github.com/caseyyee/aframe-ui-widgets#> 3D Widgets
+  * <https://github.com/caseyyee/aframe-ui-widgets/pull/17#> (Merged)
+  * <https://glitch.com/edit/#!/caseyyee-aframe-ui-widgets>
+  * <https://caseyyee-aframe-ui-widgets.glitch.me/>
+* <https://github.com/etiennepinchon/aframe-material#> 2D Widgets
+  * <https://etiennepinchon.github.io/aframe-material/>
+  * <https://github.com/etiennepinchon/aframe-material/issues/38#>
+* <https://github.com/mokargas/aframe-colorwheel-component#> Color
+  * <https://glitch.com/edit/#!/mokargas-aframe-colorwheel-component?path=>
+  * <https://mokargas.github.io/aframe-colorwheel-component/examples/basic/index-sky.html>
+  * <https://github.com/mokargas/aframe-colorwheel-component/issues/1>
+* <https://github.com/supermedium/superframe/tree/master/components/event-set>
+* <https://glitch.com/~getusermedia>
+  * <https://glitch.com/~webcam-as-aframe-texture#> GetUserMedia
 
 
 ### CONTROLLER: ###
@@ -371,7 +379,8 @@ sudo snap install --classic  blender # 2.80
 /snap/blender/current/blender assets/house/house.blend 
 ```
 
-* https://www.youtube.com/watch?v=ITfkvQdWaRA
+* <https://www.youtube.com/watch?v=ITfkvQdWaRA>
+
 
 ### LINKS: ###
 
