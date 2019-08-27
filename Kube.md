@@ -144,9 +144,14 @@ curl -k -i https://localhost:6443
 # curl -sfL https://get.k3s.io | K3S_URL=https://myserver:6443 K3S_TOKEN=${token} sh -
 ```
 
+
 ## MINIKUBE ##
 
 An other K8S system designed for prototyping (WIP)
+
+To get started see README.md of :
+
+* <https://github.com/rzr/iotjs-express/>
 
 
 ## KUBERNETES/ KADMIN ##
