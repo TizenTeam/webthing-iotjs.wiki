@@ -14,7 +14,7 @@ While those pages mention tips not specific to WebThings on IoT.js :
 * [[Gateway]] page is the starting point to connect your [[Home]]'s Webthings
 * [[WebApp]] gives hints about creating offline webapps for browsing [[Gateway]]'s things
 * [[Addons]] about adapters ([[I2C]], [[Sensor]], [[Actuator]], [[Social]] ...)
-* [[Ardiuno]]
+* [[Arduino]] other candidates [[MCU]]
 * [[Docker]], [[Kube]] about containerization
 
 
