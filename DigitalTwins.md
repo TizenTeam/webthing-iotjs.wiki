@@ -6,12 +6,20 @@ https://image.slidesharecdn.com/web-of-twins-20190604rzr-190604205255/95/weboftw
 http://www.slideshare.net/slideshow/embed_code/key/16GRRsNuiRCfa6#weboftwins20190604rzr#
 "weboftwins20190604rzr")
 
-[![PoC](https://i.giphy.com/media/XCsnIn6WlWNOeT2etZ/giphy.gif)](https://purl.org/rzr/digitaltwins-webthings-iotjs-20190512rzr#digitaltwins-webthings-iotjs-20190512rzr# "digitaltwins-webthings-iotjs-20190512rzr")
+[![PoC](
+https://i.giphy.com/media/XCsnIn6WlWNOeT2etZ/giphy.gif
+)](
+https://purl.org/rzr/digitaltwins-webthings-iotjs-20190512rzr#digitaltwins-webthings-iotjs-20190512rzr#
+"digitaltwins-webthings-iotjs-20190512rzr")
 
 
 ## TUTORIAL: ##
 
-[![Tutorial](https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-1-638.jpg)](https://www.slideshare.net/slideshow/embed_code/key/LFn36BB9qPDRTn#digitaltwinswebthingsiotjs20190512rzr "tutorial")
+[![Tutorial](
+https://image.slidesharecdn.com/digital-twins-webthings-iotjs-20190512rzr-190522152521/95/digitaltwinswebthingsiotjs20190512rzr-1-638.jpg
+)](
+https://www.slideshare.net/slideshow/embed_code/key/LFn36BB9qPDRTn#digitaltwinswebthingsiotjs20190512rzr
+"tutorial")
 
 
 ## USAGE: ##
@@ -63,9 +71,9 @@ STM32F7 based [[MCU]] is running webthing-iotjs with [[IoTjs]] for NuttX (until 
 
 More details soon:
 
-* https://github.com/pando-project/iotjs/pull/1884# (Merged)
-* https://github.com/pando-project/iotjs/pull/1886# (Review)
-* https://bitbucket.org/nuttx/nuttx/pull-requests/494/generic-auto-romfs/diff
+* <https://github.com/pando-project/iotjs/pull/1884#> (Merged)
+* <https://github.com/pando-project/iotjs/pull/1886#> (Merged)
+* <https://bitbucket.org/nuttx/nuttx/pull-requests/494/generic-auto-romfs/diff>
 
 
 
@@ -118,7 +126,7 @@ wsUrl:
 wss://sosg.mozilla-iot.org/things/http---192.100.0.13-8888-
 bearer:
 eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IjQxNjFiY2M4LTg2MTgtNGZhNy1iNDFhLTgwNGMyZjJjY2JlZiJ9.eyJjbGllbnRfaWQiOiJsb2NhbC10b2tlbiIsInJvbGUiOiJhY2Nlc3NfdG9rZW4iLCJzY29wZSI6Ii90aGluZ3M6cmVhZHdyaXRlIiwiaWF0IjoxNTYyMTYxNzI0LCJpc3MiOiJodHRwczovL3Nvc2cubW96aWxsYS1pb3Qub3JnIn0.Qvya9ozJo4VogfEDL0Gs1EFQhe_DgFp_2GICmOk-swTjGbFzpOFyo5DMDEJF2qu5NT5zq0AHig5l_ktT7fP5Ig
-````
+```
 
 
 * <http://purl.org/rzr/tmp/example>
@@ -158,3 +166,5 @@ Then twin can be visualized using:
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * <https://creativecommons.org/licenses/by-sa/4.0/>
+
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/DigitalTwins>
