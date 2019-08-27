@@ -54,7 +54,6 @@ sudo snap remove microk8s
 sudo systemctl restart k3s.service
 sudo systemctl status k3s.service
 
-
 $kubectl get nodes
 #| ...   Ready    master   51s   v1.14.4-k3s.1
 
@@ -85,4 +84,6 @@ curl -k -i https://localhost:6443
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * <https://creativecommons.org/licenses/by-sa/4.0/>
-* URL: <https://github.com/rzr/webthing-iotjs/wiki/Docker>
+
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/Kube>
+
