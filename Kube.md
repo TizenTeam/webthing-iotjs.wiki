@@ -79,13 +79,14 @@ name="webthing-iotjs"
 url="https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/$name.yml"
 public_port=30080
 port=8888
+
 unit=microk8s
-export PATH="/snap/microk8s/current/:/snap/bin/:$PATH"
-kubectl="microk8s.kubectl"
-namespace="k8s.io" # https://microk8s.io/docs/working
+export PATH="/snap/$unit/current/:/snap/bin/:$PATH"
+kubectl="$unit.kubectl"
+
 
 time $kubectl apply -f "${url}" \
-    ||  curl "$url"
+  || curl "$url"
 
 #| deployment.extensions/webthing-iotjs created
 #| service/webthing-iotjs created
@@ -94,13 +95,66 @@ public_port=$($kubectl get svc ${name} -o=jsonpath="{.spec.ports[?(@.port==$port
 public_url="http://127.0.0.1:${public_port}" && echo "# log: public_url=${public_url}"
 #| log: public_url=http://127.0.0.1:30080
 
-curl -i ${public_url}/1/properties 
+time $kubectl get all --all-namespaces | grep "pod/$name" # wait "Running" status
+#| default     pod/webthing-iotjs-FFFFFFFFFF-FFFFF   1/1     Running   0          72s
+
+curl -i ${public_url}/1/properties \
+  || curl -i ${public_url}
 #| {"level":3.9673602144479743}
 ```
 
 
 Next step is to setup ingress and public backend.
 
+
+### MICROKS: INGRESS ###
+
+```sh
+name="webthing-iotjs"
+url="https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/$name.yml"
+port=8888
+hostname=localhost
+service_port=30080
+service_port=$port
+# K8s env
+unit=microk8s
+export PATH="/snap/$unit/current/:/snap/bin/:$PATH"
+kubectl="$unit.kubectl"
+
+# Creating deployent then service from yaml script
+time $kubectl apply -f "${url}" || curl "$url" 
+
+microk8s.enable ingress
+$kubectl get deployment ${name} # Ready 1/1
+
+$kubectl delete ingress.extensions/${name} \
+  || $kubectl get ingress.extensions
+
+cat<<EOF | $kubectl create -f -
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: ${name}
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+
+spec:
+  rules:
+  - host: ${name}.${hostname}
+    http:
+      paths:
+      - backend:
+          serviceName: ${name}
+          servicePort: ${service_port}
+EOF
+  
+curl -kLi http://${name}.${hostname}/
+#| [{"id":"urn:dev:ops:my-lamp-1234"
+
+microk8s.enable dns # Will restart kubelet
+
+$kubectl delete ingress.extensions/${name}
+```
 
 ## K3S ##
 
