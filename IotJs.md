@@ -11,7 +11,6 @@ For up to date information check upstream links:
 * <https://github.com/samsung/iotjs>
 * <https://github.com/samsung/iotjs/wiki>
 
-
 This page will explain how to install iotjs runtime to run  webthing-iotjs project  on contrainted devices.
 
 [![Javascript4IoT](
@@ -53,7 +52,6 @@ if using GNU/Linux rebuild it from scratch or install snapshot debian packages:
 Even if iotjs-1.0 landed in debian (and derived: Ubuntu, Raspbian):
 
 * <https://packages.qa.debian.org/i/iotjs.html>
-
 
 We'll use a snapshot version 
 (
