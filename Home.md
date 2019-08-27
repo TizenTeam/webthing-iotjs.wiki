@@ -87,7 +87,7 @@ For [Demo Concept and Architecture](Concept) overview, please visit [[Concept]] 
 
 Watch this short video about different webthings working along:
 
-* https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm
+* <https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm>
 
 [![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
 
@@ -104,7 +104,7 @@ Many components were demonstrated as proof of [[Concept]], each will be document
 This Web of Thing demo "world first smart orchid ever" is not that new, I am sure
 but I hope those hints will inspire you to create different projects, let it know.
 
-* https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/
+* <https://discourse.mozilla.org/t/send-us-photos-of-your-things-gateway-in-action/26177/>
 
 
 ## USAGE: ##
@@ -121,7 +121,7 @@ Note: if no "Done" button visble at bottom of page.
 just click on the "back" arrow,
 to show the thing's icon on dashboard:
 
-* https://github.com/mozilla-iot/gateway/issues/1393
+* <https://github.com/mozilla-iot/gateway/issues/1393>
 
 
 See next chapters for details.
@@ -267,8 +267,8 @@ this is demonstrated by "Clap [[Sensor]]" part of "Smart Orchid" demo
 
 More details how to run or rebuild IoT.js at:
 
-* https://s-opensource.org/2018/03/13/using-iotjs-raspberrypi0/
-* https://s-opensource.org/2018/04/20/iot-js-landed-raspbian/
+* <https://s-opensource.org/2018/03/13/using-iotjs-raspberrypi0/>
+* <https://s-opensource.org/2018/04/20/iot-js-landed-raspbian/>
 
 
 #### WEBTHING-IOTJS ON INTEL EDISON: ###
@@ -276,7 +276,7 @@ More details how to run or rebuild IoT.js at:
 You can also try a blinky example on Intel Edison (x86) on Jubilinux (a community Debian port)
 by following instructions on this blog post:
 
-* https://s-opensource.org/2018/06/21/webthing-iotjs/
+* <https://s-opensource.org/2018/06/21/webthing-iotjs/>
 
 For reference the simplest thing was used as base to manage GPIO (as output):
 
@@ -294,8 +294,7 @@ It was tested on ARTIK530 or 710.
 
 Success was reported by installing WSL's Ubuntu on top of Windows 10, firewall might be disabled to connect from outside gateway:
 
-* https://docs.microsoft.com/en-us/windows/wsl/install-win10
-
+* <https://docs.microsoft.com/en-us/windows/wsl/install-win10>
 
 #### WEBTHINGS-IOTJS WITH NODEJS: ####
 
@@ -305,8 +304,8 @@ and IO modules ([[Sensor]]) can be stubbed.
 For future I plan to try align IoT.js API for IO modules for node,
 or provide wrappers, to be tracked:
 
-* https://github.com/TizenTeam/GpiO
-* https://github.com/tizenteam/bh1750
+* <https://github.com/TizenTeam/GpiO>
+* <https://github.com/tizenteam/bh1750>
 
 
 ## EXTRA: ##
@@ -371,3 +370,5 @@ Probably port is used by other process, change to something different (check usi
 ## LICENSE: CC-BY-SA-4.0  ##
 
 * <https://creativecommons.org/licenses/by-sa/4.0/>
+
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/Home>
