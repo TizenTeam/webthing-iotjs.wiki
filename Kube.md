@@ -153,6 +153,11 @@ To get started see README.md of :
 
 * <https://github.com/rzr/iotjs-express/>
 
+Or try the webthing-go version as explained at:
+
+* <https://github.com/rzr/webthing-go/blob/master/docs/kube.md>
+* <https://github.com/rzr/webthing-go/tree/master/docs>
+
 
 ## KUBERNETES/ KADMIN ##
 
