@@ -1,6 +1,6 @@
 # WEBTHING-IOTJS #
 
-* URL: https://github.com/rzr/webthing-iotjs
+* URL: <https://github.com/rzr/webthing-iotjs>
 
 [![GitHub forks](https://img.shields.io/github/forks/rzr/webthing-iotjs.svg?style=social&label=Fork&maxAge=2592000)](https://GitHub.com/rzr/webthing-iotjs/network/)
 
@@ -22,9 +22,9 @@ So called Webthings are serving resources using Web technologies (WebOfThings or
 
 Several languages are supported (including javascript):
 
-* https://iot.mozilla.org/
-* https://iot.mozilla.org/things/
-* https://github.com/mozilla-iot/webthing-node
+* <https://iot.mozilla.org/>
+* <https://iot.mozilla.org/things/>
+* <https://github.com/mozilla-iot/webthing-node>
 
 Node.js is used to build and run WebThings that are designed to be connected to [[Gateway]] 
 and controlled by only owner or eventually shared.
@@ -39,10 +39,14 @@ Webthing-iotjs project is trying to support both range of devices with the same 
 this is possible thanks to IoT.js runtime powered by Jerryscript engine 
 targeting constrained devices for IoT applications.
 
-* http://www.iotjs.net/
-* http://jerryscript.net/
+* <http://www.iotjs.net/>
+* <http://jerryscript.net/>
 
-[![Javascript4IoT](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13 "Javascript for IoT")
+[![Javascript4IoT](
+https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-13-638.jpg#
+)](
+https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/13
+"Javascript for IoT")
 
 As IoT.js tries to mimic Node.js,
 this Webthing library wants to stay aligned to webthing-node (designed for Node.js) too,
