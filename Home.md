@@ -78,7 +78,9 @@ and the code has been downgraded to earlier ECMA standards,
 since the code base was very small that task was partially done manually
 and then helped by babel transpiler.
 
-![ARTIK05x](https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067)
+![ARTIK05x](
+https://camo.githubusercontent.com/c3db9783f1c00fe24ac29d19d007b9b9c0bddb24/68747470733a2f2f7062732e7477696d672e636f6d2f6d656469612f446a716f4a56415734414577354a342e6a7067
+)
 
 
 ## DEMO: ##
@@ -89,7 +91,11 @@ Watch this short video about different webthings working along:
 
 * <https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm>
 
-[![web-of-things-agriculture-20180712rzr.webm](https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif)](https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo")
+[![web-of-things-agriculture-20180712rzr.webm](
+https://s-opensource.org/wp-content/uploads/2018/07/web-of-things-agriculture-20180712rzr.gif
+)](
+https://player.vimeo.com/video/279677314#web-of-things-agriculture-20180712rzr.webm "Video Demo"
+)
 
 Many components were demonstrated as proof of [[Concept]], each will be documented separately:
 
@@ -123,12 +129,10 @@ to show the thing's icon on dashboard:
 
 * <https://github.com/mozilla-iot/gateway/issues/1393>
 
-
 See next chapters for details.
 
 
 ### INSTALL IOTJS ###
-
 
 Latest version is IoT.js is 1.0 but we need to install a more recent "snapshot" version
 
@@ -136,7 +140,6 @@ Check [[IotJs]] page about installing Jerryscript powered runtime on various dev
 
 * GNU/Linux Debian, Ubuntu, Raspbian
 * [[TizenRT]] for ARTIK05x boards
-
 
 You can check if IoT.js is properly installed using:
 
@@ -238,11 +241,14 @@ iotjs example/multiple-things
 
 ## EXAMPLE: ##
 
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
+[![schemas](
+http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-24-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/24 "Schema")
 
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
+[![schemas](
+http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-25-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/25 "Schema")
 
-[![schemas](http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
+[![schemas](
+http://image.slidesharecdn.com/iot-javascript-2019-fosdem-190206130525/95/iotjavascript2019fosdem-26-638.jpg)](https://www.slideshare.net/rzrfreefr/iotjavascript2019fosdem/26 "Schema")
 
 See [[Sensor]] page for more
 
@@ -256,7 +262,7 @@ Check [[TizenRT]] page for detailed instructions to deploy on ARTIK05x devices.
 
 #### WEBTHING-IOTJS ON RASPBIAN: ####
 
-Raspbian is a fork of Debian OS recompiled for Raspberry Pi, check [[IoTjs]] to install IoT.js,
+[[Raspbian]] is a fork of Debian [[GnuLinux]]] OS recompiled for [[RaspberryPi]], check [[IoTjs]] to install IoT.js,
 it was used in the "Smart Orchid" demo,
 while showing interactions between the RaspberryPi's button 
 and ARTIK05x's on board LED (also running an a webthing-iot on [[TizenRT]].
@@ -295,6 +301,7 @@ It was tested on ARTIK530 or 710.
 Success was reported by installing WSL's Ubuntu on top of Windows 10, firewall might be disabled to connect from outside gateway:
 
 * <https://docs.microsoft.com/en-us/windows/wsl/install-win10>
+
 
 #### WEBTHINGS-IOTJS WITH NODEJS: ####
 
