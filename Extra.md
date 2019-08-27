@@ -15,6 +15,7 @@ While those pages mention tips not specific to WebThings on IoT.js :
 * [[WebApp]] gives hints about creating offline webapps for browsing [[Gateway]]'s things
 * [[Addons]] about adapters ([[I2C]], [[Sensor]], [[Actuator]], [[Social]] ...)
 * [[Ardiuno]]
+* [[Docker]], [[Kube]] about containerization
 
 
 ## LICENSE: CC-BY-SA-4.0  ##
