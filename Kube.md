@@ -345,6 +345,20 @@ Resources:
 * <https://certbot.eff.org/lets-encrypt/debianbuster-other>
 
 
+### MICROK8S: ISTEO (TODO) ###
+
+```sh
+microk8s.enable istio
+```
+
+
+### MICROK8S: LINKERD (TODO) ###
+
+* <https://linkerd.io/>
+* <https://linkerd.io/2/overview/>
+* <https://www.redhat.com/en/topics/microservices/what-is-a-service-mesh>
+
+
 ### DNS (WIP) ###
 
 ```sh
