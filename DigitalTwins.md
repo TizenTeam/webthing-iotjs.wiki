@@ -62,7 +62,6 @@ Some params can be added to configure app:
 Next the device can be connected to mozilla-iot [[Gateway]]
 
 
-
 ### PHYSICAL: ###
 
 STM32F7 based [[MCU]] is running webthing-iotjs with [[IoTjs]] for NuttX (until [[TizenRT]] is supporting this board).
@@ -152,6 +151,40 @@ curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 Then twin can be visualized using:
 
 * <http://rzr.github.io/twins/aframe/?url=http://localhost:8888>
+
+
+## DEVEL: ##
+
+
+I think this one is a good entry door, 
+tell me if you’re able to replicate:
+
+* <https://github.com/rzr/aframe-smart-home>
+
+Once you have replicated the earlier example,
+this one is good about XR binding:
+
+* <https://github.com/rzr/aframe-webthing>
+
+Last one about the REST API to define abstract things
+and deal with I/O (sensors etc):
+
+* <https://github.com/rzr/webthing-iotjs>
+
+
+For your curiosity other related subprojects, 
+once you’re comfortable with ones I just mentioned above.
+
+* <https://github.com/rzr/twins>
+* <https://github.com/rzr/generic-sensors-lite>
+* <https://github.com/rzr/webthing-go>
+* <https://github.com/rzr/iotjs-express>
+* <https://github.com/rzr/color-sensor-js>
+* <https://github.com/rzr/webthings-webapp>
+* <https://github.com/rzr/mozilla-iot-generic-sensors-adapter>
+* <https://github.com/rzr/mastodon-lite>
+
+Good luck
 
 
 ## MORE: ##
