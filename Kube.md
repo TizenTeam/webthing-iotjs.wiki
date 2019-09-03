@@ -280,6 +280,71 @@ make -C extra/tools/kube delete apply enable ingress status proxy client \
  domain=volatile.${USER}.cloudns.org
 ```
 
+### MICROK8S: HTTPS ###
+
+Work In progress:
+
+```sh
+domain=$USER.localhost # TODO: replace with user one
+email="$USER@example.com" # TODO: replace with user one
+name=iotjs-express
+host=${name}.${domain}
+port=8888
+kubectl=/snap/bin/microk8s.kubectl
+$kubectl create namespace cert-manager
+$kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true
+$kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v0.9.1/cert-manager.yaml
+$kubectl get pods --namespace cert-manager # Expect Running
+
+cat<<EOF | $kubectl apply -f -
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-staging
+spec:
+  acme:
+    email: ${email}
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: ${USER}-key
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+EOF
+$kubectl describe clusterissuer letsencrypt-staging # Type: Ready
+# curl -iKL  https://${name}.${domain}/
+
+cat<<EOF | $kubectl apply -f -
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: ${name}
+spec:
+  tls:
+  - hosts:
+    - ${host}
+    secretName: ${host}.key
+  rules:
+  - host: ${host}
+    http:
+      paths:
+      - backend:
+          serviceName: ${name}
+          servicePort: ${port}
+EOF
+$kubectl describe ingress.networking.k8s.io/${name}
+curl -ikL  https://${name}.${domain}/
+
+```
+
+Resources:
+
+* <https://docs.cert-manager.io/en/latest/getting-started/install/kubernetes.html>
+* <https://docs.cert-manager.io/en/latest/tasks/issuers/setup-acme/index.html>
+* <https://certbot.eff.org/lets-encrypt/debianbuster-other>
+
+
 ### DNS (WIP) ###
 
 ```sh
@@ -296,6 +361,7 @@ TODO avoid definition of each domain and only register a portal hostname
 * <https://microk8s.io/docs/working>
 * <https://ubuntu.com/blog/single-node-kubernetes-on-raspberry-pi-microk8s-ubuntu>
 * <https://github.com/ubuntu/microk8s/issues/235>
+* <https://github.com/ubuntu/microk8s/pull/626>
 
 
 ## K3S ##
