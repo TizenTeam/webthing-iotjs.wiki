@@ -286,17 +286,18 @@ Work In progress:
 
 ```sh
 domain=$USER.localhost # TODO: replace with user one
-email="$USER@example.com" # TODO: replace with user one
+email="$USER@example.tld" # TODO: replace with user one
+#
 name=iotjs-express
 host=${name}.${domain}
 port=8888
 kubectl=/snap/bin/microk8s.kubectl
 $kubectl create namespace cert-manager
-$kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true
+$kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true --overwrite
 $kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v0.9.1/cert-manager.yaml
 $kubectl get pods --namespace cert-manager # Expect Running
 
-cat<<EOF | $kubectl apply -f -
+cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
 metadata:
@@ -304,16 +305,16 @@ metadata:
 spec:
   acme:
     email: ${email}
-    server: https://acme-staging-v02.api.letsencrypt.org/directory
     privateKeySecretRef:
       name: ${USER}-key
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
     solvers:
     - http01:
         ingress:
           class: nginx
 EOF
-$kubectl describe clusterissuer letsencrypt-staging # Type: Ready
-# curl -iKL  https://${name}.${domain}/
+
+$kubectl describe clusterissuer letsencrypt-prod # Type: Ready
 
 cat<<EOF | $kubectl apply -f -
 apiVersion: networking.k8s.io/v1beta1
@@ -324,7 +325,7 @@ spec:
   tls:
   - hosts:
     - ${host}
-    secretName: ${host}.key
+    secretName: ${host}-crt
   rules:
   - host: ${host}
     http:
@@ -333,8 +334,115 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
+
 $kubectl describe ingress.networking.k8s.io/${name}
-curl -ikL  https://${name}.${domain}/
+curl -ikL https://${name}.${domain}/ # OK
+
+curl -i https://${host}/ # OK
+#| curl: (60) SSL certificate problem: unable to get local issuer certificate
+
+openssl s_client -connect $host:443 -showcerts
+#| (...)
+#| 0 s:O = Acme Co, CN = Kubernetes Ingress Controller Fake Certificate
+#| (...)
+
+curl -vLi  -H "Host: $host" https://localhost
+#| * TLSv1.2 (OUT), TLS alert, unknown CA (560):
+#| * SSL certificate problem: unable to get local issuer certificate
+
+cat<<EOF | ${kubectl} apply -f -
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    email: ${email}
+    privateKeySecretRef:
+      name: ${USER}-key
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+EOF
+$kubectl describe clusterissuer.certmanager.k8s.io/letsencrypt-prod
+
+$kubectl delete certificate.certmanager.k8s.io/iotjs-express
+
+cat<<EOF | ${kubectl} apply -f -
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: Certificate
+metadata:
+  name: ${name}
+spec:
+  secretName: ${name}-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: ${domain}
+  dnsNames:
+  - ${host}
+  acme:
+    config:
+    - http01:
+        ingressClass: nginx
+      domains:
+      - ${domain}
+    - http01:
+        ingress: ${name}
+      domains:
+      - ${host}
+EOF
+$kubectl describe certificate ${name}
+$kubectl get secret ${name}-tls -o yaml
+
+
+$kubectl delete ingress.networking.k8s.io/${name}
+cat<<EOF | $kubectl apply -f -
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: ${name}
+spec:
+  tls:
+  - hosts:
+    - ${host}
+    secretName: ${host}-tls
+  rules:
+  - host: ${host}
+    http:
+      paths:
+      - backend:
+          serviceName: ${name}
+          servicePort: ${port}
+EOF
+
+$kubectl get events
+#| (...)
+#| 52m         Normal    GenerateSelfSigned    certificate/iotjs-express   Generated temporary self signed certificate
+#| (...)
+
+$kubectl get challenges --all-namespaces
+#| No resources found.
+
+$kubectl get order
+#| iotjs-express-786239982   pending   5m45s
+
+
+curl -i https://${host}/ #
+
+
+```
+
+Websites prove their identity via certificates. Firefox does not trust this site because it uses a certificate that is not valid for iotjs-express.tmp.teuz.eu. The certificate is only valid for ingress.local.
+
+Error code: MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT
+
+
+```sh
+
+
 
 ```
 
