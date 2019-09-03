@@ -245,6 +245,41 @@ nodePort=32016
 Each service will run on separate hostname.
 
 
+### MICROK8S HELPER ###
+
+From Dockerfile to cluster:
+
+```sh
+export PATH=${PATH}:/snap/bin
+git clone https://github.com/rzr/iotjs-express ; cd iotjs-express
+make -C extra/tools/kube delete setup start
+make -C extra/tools/kube status client
+#| curl -kLi http://iotjs-express.localhost/
+#| HTTP/1.1 200 OK
+#| Server: nginx/1.15.10
+#| (...)
+#| x-powered-by: iotjs-express
+#| {}
+
+curl -kLi http://iotjs-express.$HOSTNAME.local
+#| curl: (6) Could not resolve host: iotjs-express.duo.local
+
+make -C extra/tools/kube status ingress domain=$HOSTNAME
+
+make -C extra/tools/kube status host client domain=$HOSTNAME
+curl -kLi http://iotjs-express.$HOSTNAME.local
+```
+
+Rebuild docker image is optional, latest published one can be also used,
+here public domain is also assigned (it must be registered before):
+
+```sh
+export PATH=${PATH}:/snap/bin
+make -C extra/tools/kube delete apply enable ingress status proxy client \
+ username=rzrfreefr \
+ domain=volatile.${USER}.cloudns.org
+```
+
 ### DNS (WIP) ###
 
 ```sh
@@ -318,6 +353,8 @@ Or try the webthing-go version as explained at:
 
 * <https://github.com/rzr/webthing-go/blob/master/docs/kube.md>
 * <https://github.com/rzr/webthing-go/tree/master/docs>
+
+
 
 
 ## KUBERNETES/ KADMIN ##
