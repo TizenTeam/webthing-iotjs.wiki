@@ -306,7 +306,7 @@ spec:
   acme:
     email: ${email}
     privateKeySecretRef:
-      name: ${USER}-key
+      name: letsencrypt-staging
     server: https://acme-staging-v02.api.letsencrypt.org/directory
     solvers:
     - http01:
@@ -314,18 +314,19 @@ spec:
           class: nginx
 EOF
 
-$kubectl describe clusterissuer letsencrypt-prod # Type: Ready
+$kubectl describe clusterissuer letsencrypt-staging # Type: Ready
 
+$kubectl delete ingress.networking.k8s.io/${name}
 cat<<EOF | $kubectl apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
-  name: ${name}
+  name: ${domain}
 spec:
   tls:
   - hosts:
-    - ${host}
-    secretName: ${host}-crt
+    - ${domain}
+    secretName: letsencrypt-staging
   rules:
   - host: ${host}
     http:
@@ -334,32 +335,26 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
+$kubectl describe ingress.networking.k8s.io/${domain}
 
-$kubectl describe ingress.networking.k8s.io/${name}
-curl -ikL https://${name}.${domain}/ # OK
+curl -ikL https://${host}/ # OK
 
 curl -i https://${host}/ # OK
 #| curl: (60) SSL certificate problem: unable to get local issuer certificate
 
-openssl s_client -connect $host:443 -showcerts
-#| (...)
-#| 0 s:O = Acme Co, CN = Kubernetes Ingress Controller Fake Certificate
-#| (...)
 
-curl -vLi  -H "Host: $host" https://localhost
-#| * TLSv1.2 (OUT), TLS alert, unknown CA (560):
-#| * SSL certificate problem: unable to get local issuer certificate
-
+$kubectl delete clusterissuer.certmanager.k8s.io/letsencrypt-prod
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
 metadata:
   name: letsencrypt-prod
+  namespace: cert-manager
 spec:
   acme:
     email: ${email}
     privateKeySecretRef:
-      name: ${USER}-key
+      name: letsencrypt-prod
     server: https://acme-v02.api.letsencrypt.org/directory
     solvers:
     - http01:
@@ -368,47 +363,51 @@ spec:
 EOF
 $kubectl describe clusterissuer.certmanager.k8s.io/letsencrypt-prod
 
-$kubectl delete certificate.certmanager.k8s.io/iotjs-express
+$kubectl get secret 
+# $kubectl describe secret letsencrypt-prod
 
+$kubectl delete certificate.certmanager.k8s.io/${name}
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: Certificate
 metadata:
   name: ${name}
 spec:
-  secretName: ${name}-tls
+  secretName: ${name}-crt
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
+    namespace: cert-manager
   commonName: ${domain}
   dnsNames:
-  - ${host}
-  acme:
-    config:
-    - http01:
-        ingressClass: nginx
-      domains:
-      - ${domain}
-    - http01:
-        ingress: ${name}
-      domains:
-      - ${host}
+  - ${name}.${domain}
 EOF
-$kubectl describe certificate ${name}
-$kubectl get secret ${name}-tls -o yaml
+$kubectl get certificate ${name}
+#| iotjs-express   True    iotjs-express-crt   3m33s
 
+$kubectl describe certificate ${name}
+#|  Message:               Certificate is up to date and has not expired
+
+$kubectl describe challenges
+
+$kubectl logs -n cert-manager deploy/cert-manager -f
+# $kubectl log -n cert-manager  pod/cert-manager-*
+
+$kubectl get ing
 
 $kubectl delete ingress.networking.k8s.io/${name}
 cat<<EOF | $kubectl apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
-  name: ${name}
+  name: ${name}-prod
+  annotations:
+    certmanager.k8s.io/cluster-issuer: letsencrypt-prod
 spec:
   tls:
   - hosts:
     - ${host}
-    secretName: ${host}-tls
+    secretName: ${name}-prod
   rules:
   - host: ${host}
     http:
@@ -417,6 +416,18 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
+
+curl -i https://${host}/ 
+
+curl -vLi  -H "Host: $host" https://localhost
+#| * TLSv1.2 (OUT), TLS alert, unknown CA (560):
+#| * SSL certificate problem: unable to get local issuer certificate
+
+openssl s_client -connect $host:443 -showcerts
+#| (...)
+#| 0 s:O = Acme Co, CN = Kubernetes Ingress Controller Fake Certificate
+#| (...)
+
 
 $kubectl get events
 #| (...)
@@ -429,20 +440,65 @@ $kubectl get challenges --all-namespaces
 $kubectl get order
 #| iotjs-express-786239982   pending   5m45s
 
+$kubectl describe order
+#|  Warning  NoMatchingSolver  47s   cert-manager  Failed to create challenge for domain "example.tld": no configured challenge solvers can be used for this challenge
+
+$kubectl get certificates 
+#| NAME            READY   SECRET              AGE
+#| iotjs-express   False   iotjs-express-tls   7m6s
+
+$kubectl describe certificates 
+#| Message:               Certificate issuance in progress. Temporary certificate issued.
+
+$kubectl log -n cert-manager  pod/cert-manager-78d45b9d8-m8rst
+
 
 curl -i https://${host}/ #
+
+$kubectl get events
+
+$kubectl describe challenges
 
 
 ```
 
-Websites prove their identity via certificates. Firefox does not trust this site because it uses a certificate that is not valid for iotjs-express.tmp.teuz.eu. The certificate is only valid for ingress.local.
+Websites prove their identity via certificates. Firefox does not trust this site because it uses a certificate that is not valid for iotjs-express.example.tld. The certificate is only valid for ingress.local.
 
 Error code: MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT
 
 
 ```sh
+kubectl  delete  clusterissuer/letsencrypt-staging # Type: Ready
+ 
+cat<<EOF | ${kubectl} apply -f -
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: Certificate
+metadata:
+  name: ${domain}
+spec:
+  secretName: ${domain}-crt
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+    namespace: cert-manager
+  commonName: ${domain}
+  dnsNames:
+  - "*.${domain}"
+EOF
 
+$kubectl describe certificate ${domain}
 
+#| Status:                False
+#| Type:                  Ready
+
+$kubectl get order
+#| example.tld-324294416              pending   119s
+
+$kubectl get clusterissuer.certmanager.k8s.io/letsencrypt-prod
+
+$kubectl logs -n cert-manager deploy/cert-manager -f
+#| I0903 14:09:13.202698       1 logger.go:93] Calling HTTP01ChallengeResponse
+#| I0903 14:09:13.203411       1 logger.go:73] Calling GetAuthorization
 
 ```
 
@@ -451,7 +507,7 @@ Resources:
 * <https://docs.cert-manager.io/en/latest/getting-started/install/kubernetes.html>
 * <https://docs.cert-manager.io/en/latest/tasks/issuers/setup-acme/index.html>
 * <https://certbot.eff.org/lets-encrypt/debianbuster-other>
-
+* <https://docs.cert-manager.io/en/latest/reference/orders.html#debugging-order-resources>
 
 ### MICROK8S: ISTEO (TODO) ###
 
