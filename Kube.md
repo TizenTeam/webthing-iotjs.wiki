@@ -285,18 +285,61 @@ make -C extra/tools/kube delete apply enable ingress status proxy client \
 Work In progress:
 
 ```sh
-domain=$USER.localhost # TODO: replace with user one
-email="$USER@example.tld" # TODO: replace with user one
+domain="example.tld.localhost" # TODO: replace with user one
+email="$USER@$domain" # TODO: replace with user one
 #
 name=iotjs-express
+spec_url=https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/${name}.yml
 host=${name}.${domain}
 port=8888
 kubectl=/snap/bin/microk8s.kubectl
+export PATH=${PATH}:/snap/bin
+
+#
+sudo microk8s.reset # Will erase all env
+
+$kubectl get all
+$kubectl get all --all-namespaces
+$kubectl delete all
+$kubectl delete namespace cert-manager
+# $kubectl delete apiservice --all
+sudo reboot
+
+microk8s.enable dns
+microk8s.enable ingress
+
+$kubectl apply -f "${spec_url}"
+
+$kubectl delete ingress.networking.k8s.io/${name}
+cat<<EOF | $kubectl apply -f -
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: ${name}
+spec:
+  rules:
+  - host: ${host}
+    http:
+      paths:
+      - backend:
+          serviceName: ${name}
+          servicePort: ${port}
+EOF
+$kubectl describe ingress.networking.k8s.io/${name}
+
+$kubectl get all # ContainerCreating , then Running
+curl -ikL http://${host}/ # OK
+
+# Install Cert Manager for LetsEncrypt
 $kubectl create namespace cert-manager
 $kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true --overwrite
 $kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v0.9.1/cert-manager.yaml
-$kubectl get pods --namespace cert-manager # Expect Running
+$kubectl get pods --namespace cert-manager 
 
+# Wait: Expected Status: ContainerCreating, Running
+
+# Create staging https
+$kubectl delete clusterissuer letsencrypt-staging # ErrRegisterACMEAccount
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
@@ -313,15 +356,41 @@ spec:
         ingress:
           class: nginx
 EOF
-
 $kubectl describe clusterissuer letsencrypt-staging # Type: Ready
+# ErrRegisterACMEAccount
+
+ping -c 1 ${domain}
+
+$kubectl delete certificate ${name}
+cat<<EOF | ${kubectl} apply -f -
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: Certificate
+metadata:
+  name: ${name}
+spec:
+  secretName: ${name}-crt
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+    namespace: cert-manager
+  commonName: ${domain}
+  dnsNames:
+  - ${name}.${domain}
+EOF
+$kubectl describe certificate ${name}
+$kubectl get certificate
+
+$kubectl logs -n cert-manager deploy/cert-manager -f
+$kubectl get all
 
 $kubectl delete ingress.networking.k8s.io/${name}
 cat<<EOF | $kubectl apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
-  name: ${domain}
+  name: ${name}
+  annotations:
+    certmanager.k8s.io/cluster-issuer: letsencrypt-staging
 spec:
   tls:
   - hosts:
@@ -335,8 +404,11 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
-$kubectl describe ingress.networking.k8s.io/${domain}
+$kubectl describe ingress.networking.k8s.io/${name} # TLS
+#|   Normal  CreateCertificate  2s    cert-manager  Successfully created Certificate "letsencrypt-staging"
 
+ping -c 1 ${host}
+curl -iL http://${host}/ # OK
 curl -ikL https://${host}/ # OK
 
 curl -i https://${host}/ # OK
@@ -382,8 +454,9 @@ spec:
   dnsNames:
   - ${name}.${domain}
 EOF
-$kubectl get certificate ${name}
-#| iotjs-express   True    iotjs-express-crt   3m33s
+
+$kubectl get certificate ${name} # wait True
+#| iotjs-express   True    iotjs-express-crt   69s
 
 $kubectl describe certificate ${name}
 #|  Message:               Certificate is up to date and has not expired
@@ -416,6 +489,12 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
+$kubectl describe ingress.networking.k8s.io/${name}
+
+#     nginx.ingress.kubernetes.io/rewrite-target: /
+
+
+$kubectl describe ingress.networking.k8s.io/${name}
 
 curl -i https://${host}/ 
 
@@ -500,14 +579,23 @@ $kubectl logs -n cert-manager deploy/cert-manager -f
 #| I0903 14:09:13.202698       1 logger.go:93] Calling HTTP01ChallengeResponse
 #| I0903 14:09:13.203411       1 logger.go:73] Calling GetAuthorization
 
+
+ Warning  Failed     50s   cert-manager  Accepting challenge authorization failed: acme: authorization for identifier example.tld.teuz.eu is invalid
+
+
 ```
+
+
 
 Resources:
 
+* <https://github.com/jetstack/cert-manager/>
 * <https://docs.cert-manager.io/en/latest/getting-started/install/kubernetes.html>
 * <https://docs.cert-manager.io/en/latest/tasks/issuers/setup-acme/index.html>
 * <https://certbot.eff.org/lets-encrypt/debianbuster-other>
 * <https://docs.cert-manager.io/en/latest/reference/orders.html#debugging-order-resources>
+* <https://github.com/jetstack/cert-manager/issues/1399>
+
 
 ### MICROK8S: ISTEO (TODO) ###
 
