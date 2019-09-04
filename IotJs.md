@@ -84,7 +84,7 @@ file="/etc/apt/sources.list.d/home:rzrfreefr:snapshot.list"
 curl -s ${url}/Release.key | gpg --with-fingerprint
 curl ${url}/Release.key | sudo apt-key add -v -
 echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
-curl "$url/Release.key" | apt-key add -
+curl "$url/Release.key" | sudo apt-key add -
 sudo apt-get update -y
 apt-cache show iotjs
 apt-cache show iotjs-snapshot
