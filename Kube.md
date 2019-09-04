@@ -11,7 +11,7 @@ from simplest to more hazardous environments.
 
 ## MICROK8S: ##
 
-Cannonical is providing to community a simplified K8S snap package,
+Cannonical is providing to the community a simplified K8S snap package,
 Even if snap is part of Ubuntu, it is also also supported by others [[GnuLinux]] distros:
 
 Note that MicroK8s was designed to build a single node cluster (WIP for multinode) :
