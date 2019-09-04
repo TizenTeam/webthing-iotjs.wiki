@@ -6,16 +6,20 @@ Work in progress to be documented in separate pages.
 
 IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
 
-* https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22
+* <https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22>
 
 Then it could be a good exercise to port nanomsg to IoT.js, and then make an adapter for moziot,
 the other simpler approach is to use nodejs (I can share ported code ask me)
 
 And then next one can try to do a RUST version:
 
-* https://github.com/hobinjk/mqtt-adapter/issues/2 (Open)
+* <https://github.com/hobinjk/mqtt-adapter/issues/2> (Open)
 
-[![mqtt](http://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-22-638.jpg?cb=1549557034)](https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22 "MQTT")
+[![mqtt](
+http://image.slidesharecdn.com/mozilla-things-fosdem-2019-190207162845/95/mozillathingsfosdem2019-22-638.jpg?cb=1549557034
+)](
+https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22
+"MQTT")
 
 
 ## XR ##
