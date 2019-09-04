@@ -295,7 +295,6 @@ port=8888
 kubectl=/snap/bin/microk8s.kubectl
 export PATH=${PATH}:/snap/bin
 
-#
 sudo microk8s.reset # Will erase all env
 
 $kubectl get all
@@ -309,6 +308,8 @@ microk8s.enable dns
 microk8s.enable ingress
 
 $kubectl apply -f "${spec_url}"
+
+ping -c 1 ${host} # Should resolve to public ip
 
 $kubectl delete ingress.networking.k8s.io/${name}
 cat<<EOF | $kubectl apply -f -
@@ -325,10 +326,12 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
-$kubectl describe ingress.networking.k8s.io/${name}
+$kubectl get ingress.networking.k8s.io/${name} # ADDRESS
+curl -ikL http://${host}/ # OK
 
 $kubectl get all # ContainerCreating , then Running
-curl -ikL http://${host}/ # OK
+
+ping -c 1 ${domain} # TODO
 
 # Install Cert Manager for LetsEncrypt
 $kubectl create namespace cert-manager
@@ -340,7 +343,7 @@ $kubectl get pods --namespace cert-manager
 
 # Create staging https
 $kubectl delete clusterissuer letsencrypt-staging # ErrRegisterACMEAccount
-cat<<EOF | ${kubectl} apply -f -
+cat<<EOF | $kubectl apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
 metadata:
@@ -356,10 +359,8 @@ spec:
         ingress:
           class: nginx
 EOF
-$kubectl describe clusterissuer letsencrypt-staging # Type: Ready
-# ErrRegisterACMEAccount
+$kubectl describe clusterissuer letsencrypt-staging # ACMEAccountRegistered
 
-ping -c 1 ${domain}
 
 $kubectl delete certificate ${name}
 cat<<EOF | ${kubectl} apply -f -
@@ -377,10 +378,15 @@ spec:
   dnsNames:
   - ${name}.${domain}
 EOF
-$kubectl describe certificate ${name}
-$kubectl get certificate
+$kubectl describe certificate ${name} # OrderCreated, wait CertIssued
+$kubectl get certificate # TODO READY
 
 $kubectl logs -n cert-manager deploy/cert-manager -f
+#| I0903 16:48:26.160021       1 logger.go:58] Calling FinalizeOrder
+#| I0903 16:48:27.029928       1 logger.go:43] Calling GetOrder
+#| I0903 16:48:27.536371       1 conditions.go:143] Found status change for Certificate "iotjs-express" condition "Ready": "False" -> "True"; setting lastTransitionTime to 2019-09-03 16:48:27.536364705 +0000 UTC m=+780.621478774
+
+
 $kubectl get all
 
 $kubectl delete ingress.networking.k8s.io/${name}
@@ -407,13 +413,15 @@ EOF
 $kubectl describe ingress.networking.k8s.io/${name} # TLS
 #|   Normal  CreateCertificate  2s    cert-manager  Successfully created Certificate "letsencrypt-staging"
 
-ping -c 1 ${host}
+$kubectl get all
+
 curl -iL http://${host}/ # OK
+#| HTTP/1.1 308 Permanent Redirect
+
 curl -ikL https://${host}/ # OK
 
 curl -i https://${host}/ # OK
 #| curl: (60) SSL certificate problem: unable to get local issuer certificate
-
 
 $kubectl delete clusterissuer.certmanager.k8s.io/letsencrypt-prod
 cat<<EOF | ${kubectl} apply -f -
