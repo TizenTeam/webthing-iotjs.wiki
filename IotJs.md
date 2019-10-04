@@ -97,6 +97,7 @@ dpkg -s iotjs' # Should print a 0.0* version
 
 This above snipped was tested on:
 
+* debian-10: amd64
 * ubuntu-19.0
 
 Note that snapshots packages' versions are in 0.0.* form,
