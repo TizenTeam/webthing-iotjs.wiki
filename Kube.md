@@ -639,7 +639,7 @@ TODO avoid definition of each domain and only register a portal hostname
 * <https://microk8s.io/docs/working>
 * <https://ubuntu.com/blog/single-node-kubernetes-on-raspberry-pi-microk8s-ubuntu>
 * <https://github.com/ubuntu/microk8s/issues/235>
-* <https://github.com/ubuntu/microk8s/pull/616> (Status: Released)
+* <https://github.com/ubuntu/microk8s/pull/616#> (Status: Released in 1.16)
 
 
 ## K3S ##
