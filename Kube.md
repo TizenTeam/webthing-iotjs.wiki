@@ -118,7 +118,7 @@ $kubectl delete service/${name}
 Next step is to setup ingress and public backend.
 
 
-### MICROKS: LOCAL INGRESS ###
+### MICROK8S: LOCAL INGRESS ###
 
 ```sh
 name="webthing-iotjs"
@@ -134,7 +134,7 @@ export PATH="/snap/$unit/current/:/snap/bin/:$PATH"
 kubectl="$unit.kubectl"
 
 # Creating deployent then service from yaml script
-
+	
 # Creating deployent then service from yaml script
 curl "${specUrl}" | sed -e "s|nodePort: .*|nodePort: ${nodePort}|g" \
   | $kubectl apply -f -
@@ -250,9 +250,13 @@ Each service will run on separate hostname.
 From Dockerfile to cluster:
 
 ```sh
+sudo snap install microk8s --classic.
+sudo usermod -a -G docker ${USER} && sudo su -l $USER
+sudo usermod -a -G microk8s ${USER} && sudo su -l $USER
 export PATH=${PATH}:/snap/bin
 git clone https://github.com/rzr/iotjs-express ; cd iotjs-express
-make -C extra/tools/kube delete setup start
+make -C extra/tools/kube delete setup 
+make -C extra/tools/kube start status
 make -C extra/tools/kube status client
 #| curl -kLi http://iotjs-express.localhost/
 #| HTTP/1.1 200 OK
@@ -635,7 +639,7 @@ TODO avoid definition of each domain and only register a portal hostname
 * <https://microk8s.io/docs/working>
 * <https://ubuntu.com/blog/single-node-kubernetes-on-raspberry-pi-microk8s-ubuntu>
 * <https://github.com/ubuntu/microk8s/issues/235>
-* <https://github.com/ubuntu/microk8s/pull/626>
+* <https://github.com/ubuntu/microk8s/pull/616> (Status: Released)
 
 
 ## K3S ##
@@ -706,6 +710,11 @@ https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsungi
 )](
 https://social.samsunginter.net/@rzr/102468318322846331#
 "#kubernetes")
+
+
+## TODO ##
+
+* <https://en.wikipedia.org/wiki/Function_as_a_service>
 
 
 ## RESOURCES ##
