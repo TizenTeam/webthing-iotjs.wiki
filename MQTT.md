@@ -1,5 +1,6 @@
 # MQTT #
 
+
 ## IOTJS ##
 
 IoT.js is supporting MQTT protocol, so it's straight forward to build a bridge:
@@ -22,7 +23,13 @@ Resources:
 
 ### SYSTEMD: ###
 
-Bridge can be installed on [[Gateway]] itself along [[IoTjs]], then service can be started on boot using this scriptlet:
+Bridge can be installed on [[Gateway]] itself along [[IoTjs]], along MQTT broker:
+```sh
+ssh pi@gateway.local
+sudo apt-get install mosquitto
+```
+
+Then service can be started on boot using this scriptlet:
 
 First set some variables we will use in our script:
 
@@ -54,12 +61,17 @@ $sudo mkdir -p "$dir"
     cat<<EOF | $sudo tee $exe && $sudo chmod a+rx $exe
 #!/bin/sh
 set -x
+set -e
+# TODO: service should wait DCHP answer
+ip addr show
+ping -c 1 1.1.1.1 || sleep 10 && echo "warning: offline"
+curl http://ifconfig.io/all
 
 if [ ! -d ${srcdir} ] ; then
-rm -rf "${srcdir}.tmp"
-mkdir -p "${srcdir}.tmp"
-git clone --depth 1 ${url} -b ${branch} "${srcdir}.tmp"
-mv "${srcdir}.tmp" "${srcdir}"
+  rm -rf "${srcdir}.tmp"
+  mkdir -p "${srcdir}.tmp"
+  git clone --depth 1 ${url} -b ${branch} "${srcdir}.tmp"
+  mv "${srcdir}.tmp" "${srcdir}"
 fi
 
 make \
@@ -77,21 +89,18 @@ EOF
 Create systemd service:
 
 ```sh
-  cat<<EOF | sudo tee "$service"
+cat<<EOF | sudo tee "$service"
 [Unit]
-Description=$unit
-Documentation=${url}
-After=network.target
-Before=network-online.target
+Description=$unit $branch $property
+Documentation=${url}/tree/$branch
+After=network-online.target
+Wants=network-online.target
+Before=mozilla-iot-gateway.target
 
 [Service]
-Type=simple
-StandardOutput=journal
-StandardError=journal
-ExecStart=/bin/sh -c "$exe"
+ExecStart=$exe
+User=pi
 Restart=always
-#User=pi
-RestartSec=10s
 
 [Install]
 WantedBy=multi-user.target
@@ -116,6 +125,17 @@ $sudo sync \
 	&& $sudo systemctl status $unit \
 	    || sudo journalctl -u $unit -xe --no-pager
 ```
+
+
+Make sure it working as expected:
+
+```sh
+${unit} - $unit
+   Loaded: loaded (.../${unit}.service; enabled; vendor preset: enabled)
+   Active: inactive (dead)
+```
+
+* <https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/>
 
 
 ## NATIVE: ##
