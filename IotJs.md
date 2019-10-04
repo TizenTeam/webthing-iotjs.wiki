@@ -99,6 +99,7 @@ This above snipped was tested on:
 
 * debian-10: amd64
 * ubuntu-19.0
+* raspbian-10: armhf
 
 Note that snapshots packages' versions are in 0.0.* form,
 because we don't want to upgrade automatically released versions of iotjs 
@@ -333,7 +334,7 @@ for (var arg in process.argv) {
   * <https://github.com/Samsung/iotjs/pull/1780#> (Status: Closed)
 * <https://github.com/jerryscript-project/iotjs-modules/pull/3#> (Status: Open)
 * <https://github.com/Samsung/TizenRT/pull/2z009#> (Status: Merged)
-* <https://github.com/the-benchmarker/web-frameworks/issues/1643> (Status: Open)
+* <https://github.com/the-benchmarker/web-frameworks/issues/1643#> (Status: Closed)
 
 
 ## RESOURCES: ##
