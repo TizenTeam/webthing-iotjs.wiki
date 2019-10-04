@@ -646,6 +646,21 @@ curl -k -H 'Accept: application/json' -H "Authorization: Bearer $token" "$url"
 [![RESTful](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/11)](https://image.slidesharecdn.com/webthing-floss-iot-20180607rzr-180609030543/95/the-complex-iot-equation-and-floss-solutions-11-638.jpg "RESTful")
 
 
+## TROUBLESHOOT: ##
+
+```sh
+ping gateway.local
+nmap -p8080 gateway.local
+#8080/tcp closed http-proxy
+sudo arp -a | grep -i 'B8:27:EB:' # (Raspberry Pi Foundation)
+curl -4i http://gateway.local
+# pi # raspberry # sudo touch /boot/ssh # reboot
+
+```
+
+* <https://iot.mozilla.org/docs/gateway-getting-started-guide.html>
+
+
 ## TODO ##
 
 * <https://github.com/mozilla-iot/thing-url-adapter>
@@ -669,6 +684,7 @@ npm install @abandonware/bluetooth-hci-socket
 ## RESOURCES: ##
 
 * <https://github.com/mozilla-iot/thing-url-adapter#>
+* <https://hub.samsunginter.net/adding-sensors-to-the-web-of-things/>
 
 
 ## LICENSE ##
