@@ -126,8 +126,7 @@ $sudo sync \
 	    || sudo journalctl -u $unit -xe --no-pager
 ```
 
-
-Make sure it working as expected:
+Make sure it is working as expected:
 
 ```sh
 ${unit} - $unit
@@ -140,7 +139,8 @@ ${unit} - $unit
 
 ## NATIVE: ##
 
-Note that some [[MCU]] platforms ([[TizenRT]], [[Arduino]]) are also supporting MQTT API, 
+Note that some [[MCU]] platforms ([[TizenRT]], [[Arduino]]) 
+are also supporting MQTT API, 
 so MQTT can be used in device firmware too.
 
 
