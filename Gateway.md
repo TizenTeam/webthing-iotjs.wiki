@@ -655,7 +655,6 @@ nmap -p8080 gateway.local
 sudo arp -a | grep -i 'B8:27:EB:' # (Raspberry Pi Foundation)
 curl -4i http://gateway.local
 # pi # raspberry # sudo touch /boot/ssh # reboot
-
 ```
 
 * <https://iot.mozilla.org/docs/gateway-getting-started-guide.html>
@@ -664,7 +663,7 @@ curl -4i http://gateway.local
 ## TODO ##
 
 * <https://github.com/mozilla-iot/thing-url-adapter>
-  * Issues with Node10
+  * Issues with Node10 (TODO: check)
 
 ```sh
 npm install @abandonware/bluetooth-hci-socket
