@@ -66,7 +66,7 @@ Next the device can be connected to mozilla-iot [[Gateway]]
 
 STM32F7 based [[MCU]] is running webthing-iotjs with [[IoTjs]] for NuttX (until [[TizenRT]] is supporting this board).
 
-* http://twins.thing.cloudns.org/aframe/?url=http://webthing-host:8888
+* <http://rzr.github.io/twins/aframe/?url=http://webthing-host:8888#> (on HTTP)
 
 More details soon:
 
@@ -144,7 +144,7 @@ url=https://twins.glitch.me
 curl -X PUT -d '{ "arm": 42 }' $url/properties/arm
 ```
 
-* <http://twins.thing.cloudns.org/aframe/>
+* <http://rzr.github.io/twins/aframe/#> (on HTTP)
 * <https://twins.glitch.me/properties>
 * <https://glitch.com/edit/#!/twins>
 
