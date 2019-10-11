@@ -588,7 +588,7 @@ It would be nice to have it packaged in debian to support various arch
 Unfortunalely node/npm was not shipped it Debian 9 aka scretch.
 So we advise you to install nvm instead.
 
-* <http://nvm.sh>
+* <http://nvm.sh/>
 
 Alternatively node can be installed too, but nvm is more flexible, anyway here are some hints if you don't want to setup NVM:
 
@@ -660,6 +660,15 @@ curl -4i http://gateway.local
 * <https://iot.mozilla.org/docs/gateway-getting-started-guide.html>
 
 
+Remote access:
+
+```sh
+nmap -p 8443 api.mozilla-iot.org
+#| 8443/tcp open  https-alt
+
+```
+
+
 ## TODO ##
 
 * <https://github.com/mozilla-iot/thing-url-adapter>
@@ -678,6 +687,7 @@ npm install @abandonware/bluetooth-hci-socket
 * <https://github.com/noble/noble/issues/805#> (Status: Open)
 * <https://github.com/abandonware/noble/pull/1#> (Status: Merged)
 * <https://github.com/sandeepmistry/node-eddystone-beacon-scanner/pull/26#>
+
 
 
 ## RESOURCES: ##

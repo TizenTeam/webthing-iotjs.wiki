@@ -7,6 +7,7 @@ This wiki contain extra documentation use webthign API with IoT.js.
 * [[MCU]] page is listing some developements on other Microcontrollers ([[Arduino]], ESP, but not [[TizenRT]])
 * [[Social]] explains how IoT can interact with humans with user's data control
 * [[Sensor]] page gives more hints interacting with physical world
+* [[MQTT]] bridge using webthing API using [[IotJs]] native module
 
 While those pages mention tips not specific to WebThings on IoT.js :
 

@@ -112,7 +112,6 @@ curl -i ${service_url}/1/properties \
 
 $kubectl delete deployment ${name}
 $kubectl delete service/${name}
-
 ```
 
 Next step is to setup ingress and public backend.
@@ -250,12 +249,15 @@ Each service will run on separate hostname.
 From Dockerfile to cluster:
 
 ```sh
-sudo snap install microk8s --classic.
-sudo usermod -a -G docker ${USER} && sudo su -l $USER
-sudo usermod -a -G microk8s ${USER} && sudo su -l $USER
-export PATH=${PATH}:/snap/bin
-git clone https://github.com/rzr/iotjs-express ; cd iotjs-express
-make -C extra/tools/kube delete setup 
+export PATH="${PATH}:/snap/bin"
+
+
+sudo usermod -a -G docker ${USER} && sudo su -l ${USER}
+sudo usermod -a -G microk8s ${USER} && sudo su -l ${USER}
+
+git clone --depth 1 https://github.com/rzr/iotjs-express && cd iotjs-express
+
+make -C extra/tools/kube delete setup # v1.15.4
 make -C extra/tools/kube start status
 make -C extra/tools/kube status client
 #| curl -kLi http://iotjs-express.localhost/
@@ -265,24 +267,20 @@ make -C extra/tools/kube status client
 #| x-powered-by: iotjs-express
 #| {}
 
-curl -kLi http://iotjs-express.$HOSTNAME.local
+
+domain="${HOSTNAME}"
+curl -kLi http://iotjs-express.${domain}
 #| curl: (6) Could not resolve host: iotjs-express.duo.local
 
-make -C extra/tools/kube status ingress domain=$HOSTNAME
+make -C extra/tools/kube status domain="${domain}" ingress 
+make -C extra/tools/kube status domain="${domain}" host status client
+curl -kLi http://iotjs-express.${domain}
+# x-powered-by: iotjs-express
 
-make -C extra/tools/kube status host client domain=$HOSTNAME
-curl -kLi http://iotjs-express.$HOSTNAME.local
+domain="${HOSTNAME}.local"
+make -C extra/tools/kube status domain="${domain}" ingress host host status client # OK
 ```
 
-Rebuild docker image is optional, latest published one can be also used,
-here public domain is also assigned (it must be registered before):
-
-```sh
-export PATH=${PATH}:/snap/bin
-make -C extra/tools/kube delete apply enable ingress status proxy client \
- username=rzrfreefr \
- domain=volatile.${USER}.cloudns.org
-```
 
 ### MICROK8S: HTTPS ###
 
@@ -297,7 +295,7 @@ spec_url=https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/$
 host=${name}.${domain}
 port=8888
 kubectl=/snap/bin/microk8s.kubectl
-export PATH=${PATH}:/snap/bin
+export PATH="/snap/bin:${PATH}"
 
 sudo microk8s.reset # Will erase all env
 
@@ -590,14 +588,8 @@ $kubectl get clusterissuer.certmanager.k8s.io/letsencrypt-prod
 $kubectl logs -n cert-manager deploy/cert-manager -f
 #| I0903 14:09:13.202698       1 logger.go:93] Calling HTTP01ChallengeResponse
 #| I0903 14:09:13.203411       1 logger.go:73] Calling GetAuthorization
-
-
- Warning  Failed     50s   cert-manager  Accepting challenge authorization failed: acme: authorization for identifier example.tld.teuz.eu is invalid
-
-
+Warning  Failed     50s   cert-manager  Accepting challenge authorization failed: acme: authorization for identifier example.tld.teuz.eu is invalid
 ```
-
-
 
 Resources:
 
@@ -607,6 +599,117 @@ Resources:
 * <https://certbot.eff.org/lets-encrypt/debianbuster-other>
 * <https://docs.cert-manager.io/en/latest/reference/orders.html#debugging-order-resources>
 * <https://github.com/jetstack/cert-manager/issues/1399>
+
+
+
+### MICROK8S TROUBLESHOOT: ###
+
+```sh
+export kubectl=microk8s.kubectl
+
+
+make -C extra/tools/kube status
+default       pod/iotjs-express-7c8fb4cfbf-td8cc            0/1     ImagePullBackOff    0          20m
+make -C extra/tools/kube log/iotjs-express
+#| Warning  Failed          1s                     kubelet, duo       Failed to pull image "tmp/iotjs-express:v0.0.11-3-ga399167": rpc error: code = Unknown desc = failed to resolve image "docker.io/tmp/iotjs-express:v0.0.11-3-ga399167": no available registry endpoint: pull access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+```
+
+Ingress : if does not work make sure node was not evicted:
+
+```sh
+make -C extra/tools/kube log/nginx-ingress
+ Warning  Evicted              5s (x3 over 85s)   kubelet, duo       The node was low on resource: ephemeral-storage.
+file=/var/snap/microk8s/current/args/kubelet
+grep eviction "$file"
+sudo sed -b -e 's|1Gi|100Mi|g' -i "$file"
+sudo systemctl restart snap.microk8s.daemon-containerd.service
+```
+        
+Rebuild docker image is optional, latest published one can be also used,
+here public internet domain is also assigned (it must be registered before):
+
+```sh
+export PATH="/snap/microk8s/current/:/snap/bin:${PATH}"
+make -C extra/tools/kube delete apply enable ingress status proxy client \
+ username=rzrfreefr \
+ domain=volatile.${USER}.cloudns.org
+```
+
+```sh
+make -C extra/tools/kube status
+microk8s.ctr --namespace k8s.io image list | grep "tmp/iotjs-express:v0.0.11-3-ga399167"
+#| ctr: failed to dial "/var/snap/microk8s/common/run/containerd.sock": context deadline exceeded
+```
+
+```sh
+unpacking docker.io/rzr/iotjs-express:v0.0.11-3-ga399167 (sha256:22a3cda14fb4d35f2c6c70ccc778bc14cf015097d9f38b32de8b1909b0ac3e0c)...
+```
+
+
+```sh
+Warning  FailedScheduling  <unknown>            default-scheduler  0/1 nodes are available: 1 node(s) had taints that the pod didn't tolerate.
+time $kubectl describe pod/iotjs-express-55ffd7c4d8-65qs2
+
+```
+
+* <https://managedkube.com/kubernetes/k8sbot/troubleshooting/imagepullbackoff/2019/02/23/imagepullbackoff.html>
+
+
+If low on storage:
+
+```sh
+sudo journalctl --vacuum-size=100M
+sudo rm -rfv /var/lib/snapd/cache
+
+```
+
+
+```sh
+journalctl -xe
+# Oct 11 10:23:15 duo microk8s.daemon-kubelet[6137]: I1011 10:23:15.461030    6137 image_gc_manager.go:300] [imageGCManager]: Disk usage on image filesystem is at 88% which is over the high threshold (85%). Trying to free 1124634624 bytes down to the low threshold (80%).
+```
+
+
+#### ISSUE: INGRESS SSE  ####
+
+```sh
+microk8s.kubectl get pods --all-namespaces
+# ingress       nginx-ingress-microk8s-controller-qnp45   0/1     CrashLoopBackOff   17         14h
+
+
+microk8s.kubectl describe pod/nginx-ingress-microk8s-controller-qnp45  --namespace ingress
+# Normal   Created         14h (x4 over 14h)     kubelet, duo       Created container nginx-ingress-microk8s
+# Warning  Unhealthy       14h (x10 over 14h)    kubelet, duo       Liveness probe failed: HTTP probe failed with statuscode: 500
+# Warning  BackOff         14h (x21 over 14h)    kubelet, duo       Back-off restarting failed container
+# Normal   SandboxChanged  28m                   kubelet, duo       Pod sandbox changed, it will be killed and re-created.
+
+pod=pod/nginx-ingress-microk8s-controller-qnp45 # TODO
+microk8s.kubectl logs  $pod  --namespace ingress | less 
+# E1011 08:19:05.189636       6 controller.go:145] Unexpected failure reloading the backend:
+# -------------------------------------------------------------------------------
+# Error: signal: illegal instruction (core dumped)
+# (..)
+# I1011 08:21:06.375221      11 nginx.go:417] Stopping NGINX process
+# I1011 08:21:06.699118      11 main.go:158] Error during shutdown: signal: illegal instruction (core dumped)
+# I1011 08:21:06.699598      11 main.go:162] Handled quit, awaiting Pod deletion
+
+dmesg
+# [  839.958430] traps: nginx[15621] trap invalid opcode ip:7fbe63ac0cf2 sp:7ffff82c1ff0 error:0 in libluajit-5.1.so.2.1.0[7fbe63ac0000+73000]
+grep --color  sse4_2  /proc/cpuinfo 
+```
+
+* <https://github.com/kubernetes/ingress-nginx/issues/4311>
+* <https://github.com/openresty/luajit2/pull/75> (Open)
+* <https://en.wikipedia.org/wiki/SSE4>
+
+Workaround:
+
+```sh
+make -C ~/local/tmp/iotjs-express/extra/tools/kube setup snap_install_args="--channel 1.15/stable"    
+sudo snap info microk8s
+# installed:        v1.15.4             (876) 171MB classic
+```
+
 
 
 ### MICROK8S: ISTEO (TODO) ###
@@ -639,7 +742,8 @@ TODO avoid definition of each domain and only register a portal hostname
 * <https://microk8s.io/docs/working>
 * <https://ubuntu.com/blog/single-node-kubernetes-on-raspberry-pi-microk8s-ubuntu>
 * <https://github.com/ubuntu/microk8s/pull/616#> (Status: Released in 1.16)
-* <https://github.com/ubuntu/microk8s/issues/235> (Status: Open)
+* <https://github.com/ubuntu/microk8s/issues/235#> (Status: Open)
+
 
 ## K3S ##
 

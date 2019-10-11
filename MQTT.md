@@ -153,3 +153,11 @@ the other simpler approach is to use nodejs (I can share ported code ask me)
 And then next one can try to do a RUST version:
 
 * <https://github.com/hobinjk/mqtt-adapter/issues/2> (Open)
+
+
+## LICENSE: ##
+
+* <https://creativecommons.org/licenses/by-sa/4.0/>
+
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/XR>
+

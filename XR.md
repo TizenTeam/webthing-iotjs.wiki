@@ -55,9 +55,9 @@ Misc:
 
 ### TWINS ###
 
-* <http://rzr.github.io/twins#> (on HTTP)
-* <http://rzr.github.io/twins/?url=https://rzr-twins.glitch.me> (on HTTP)
-* <http://rzr.github.io/twins/?url=http://192.168.1.13:8888> (on HTTP)
+* <http://rzr.github.io/twins/aframe/> (on HTTP)
+* <http://rzr.github.io/twins/aframe/?url=https://rzr-twins.glitch.me> (on HTTP)
+* <http://rzr.github.io/twins/aframe/?url=http://192.168.1.13:8888> (on HTTP)
 * <https://rzr-twins.glitch.me/properties>
 * <https://rzr-twins.glitch.me/>
 
