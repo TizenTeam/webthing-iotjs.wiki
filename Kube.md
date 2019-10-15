@@ -31,29 +31,29 @@ sudo snap install microk8s --classic --channel=1.14/stable
 
 microk8s.status --wait-ready
 
-$kubectl cluster-info
+${kubectl} cluster-info
 #| Kubernetes master is running at https://127.0.0.1:16443
 
-$kubectl get services
+${kubectl} get services
 #| kubernetes   ClusterIP   10.152.183.1   <none>        443/TCP   14h
 
 microk8s.enable dns # Will restart kubelet
 
-$kubectl run "${project}" --image="${image}"
+${kubectl} run "${project}" --image="${image}"
 
-$kubectl describe deployment/$name
+${kubectl} describe deployment/$name
 
 # Wait running pod
-time $kubectl get all --all-namespaces | grep "pod/$name"  | grep ' Running ' \
-    || time $kubectl get all --all-namespaces 
+time ${kubectl} get all --all-namespaces | grep "pod/$name"  | grep ' Running ' \
+    || time ${kubectl} get all --all-namespaces 
     
-pod=$($kubectl get all --all-namespaces \
+pod=$(${kubectl} get all --all-namespaces \
   | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' \
   || echo failure) && echo "# pod=${pod}"
 
 # Wait until ready
-$kubectl describe pod "$pod" | grep 'Status: * Running' \
-   || $kubectl describe pod "$pod"
+${kubectl} describe pod "$pod" | grep 'Status: * Running' \
+   || ${kubectl} describe pod "$pod"
    
 # Try server (direct to pod)
 ip=$(microk8s.kubectl describe pod "$pod" | grep 'IP:' | awk '{ print $2 }') && echo "# log: ip=${ip}"
@@ -64,8 +64,8 @@ curl -i $url/1/properties
 #| {"level":42.8888}
 
 # Remove service and uninstall
-$kubectl delete deployment/${name}
-$kubectl get all --all-namespaces | grep ${name}
+${kubectl} delete deployment/${name}
+${kubectl} get all --all-namespaces | grep ${name}
 
 microk8s.reset
 
@@ -88,30 +88,30 @@ unit=microk8s
 export PATH="/snap/$unit/current/:/snap/bin/:$PATH"
 kubectl="$unit.kubectl"
 
-time $kubectl apply -f "${specUrl}" \
+time ${kubectl} apply -f "${specUrl}" \
   || curl "$url"
 
 #| deployment.extensions/webthing-iotjs created
 #| service/webthing-iotjs created
 
 # Check ports: container port (docker) and kube port (public)
-$kubectl get svc ${name} 
+${kubectl} get svc ${name} 
 #| NAME             TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
 #| webthing-iotjs   NodePort   10.152.183.83   <none>        8888:30080/TCP   3s
 
-service_port=$($kubectl get svc ${name} -o=jsonpath="{.spec.ports[?(@.port==$port)].nodePort}") && echo $service_port
+service_port=$(${kubectl} get svc ${name} -o=jsonpath="{.spec.ports[?(@.port==$port)].nodePort}") && echo $service_port
 service_url="http://127.0.0.1:${service_port}" && echo "# log: service_url=${service_url}"
 #| log: service_url=http://127.0.0.1:30080
 
-time $kubectl get all --all-namespaces | grep "pod/$name" # wait "Running" status
+time ${kubectl} get all --all-namespaces | grep "pod/$name" # wait "Running" status
 #| default     pod/webthing-iotjs-FFFFFFFFFF-FFFFF   1/1     Running   0          72s
 
 curl -i ${service_url}/1/properties \
   || curl -i ${service_url}
 #| {"level":42}
 
-$kubectl delete deployment ${name}
-$kubectl delete service/${name}
+${kubectl} delete deployment ${name}
+${kubectl} delete service/${name}
 ```
 
 Next step is to setup ingress and public backend.
@@ -136,15 +136,15 @@ kubectl="$unit.kubectl"
 	
 # Creating deployent then service from yaml script
 curl "${specUrl}" | sed -e "s|nodePort: .*|nodePort: ${nodePort}|g" \
-  | $kubectl apply -f -
+  | ${kubectl} apply -f -
   
 microk8s.enable ingress
-$kubectl get deployment ${name} # Ready 1/1
+${kubectl} get deployment ${name} # Ready 1/1
 
-$kubectl delete ingress.extensions/${name} \
-  || $kubectl get ing
+${kubectl} delete ingress.extensions/${name} \
+  || ${kubectl} get ing
 
-cat<<EOF | $kubectl create -f -
+cat<<EOF | ${kubectl} create -f -
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
@@ -165,7 +165,7 @@ curl -kLi ${url}
 
 # Extra
 microk8s.enable dns # Will restart kubelet
-$kubectl delete ingress.extensions/${name}
+${kubectl} delete ingress.extensions/${name}
 ```
 
 ### MICROK8S: PUBLIC INGRESS ###
@@ -187,28 +187,28 @@ unit=microk8s
 export PATH="/snap/$unit/current/:/snap/bin/:$PATH"
 kubectl="$unit.kubectl"
 
-$kubectl version
-$kubectl get ingress.extensions
+${kubectl} version
+${kubectl} get ingress.extensions
 
-$kubectl delete ${ingressObject}
+${kubectl} delete ${ingressObject}
 
-$kubectl get all --all-namespaces  | grep ${name} | awk '{ print $2 }' \
-  | xargs -n 1 $kubectl delete \
-  || $kubectl get all --all-namespaces
+${kubectl} get all --all-namespaces  | grep ${name} | awk '{ print $2 }' \
+  | xargs -n 1 ${kubectl} delete \
+  || ${kubectl} get all --all-namespaces
 # wait Terminating pod:
-$kubectl get all --all-namespaces  | grep ${name}
+${kubectl} get all --all-namespaces  | grep ${name}
 
 # Creating deployent then service from yaml script
 curl "${specUrl}" | sed -e "s|nodePort: .*|nodePort: ${nodePort}|g" \
-  | $kubectl apply -f -
+  | ${kubectl} apply -f -
         
 microk8s.enable ingress # TODO Adapt for other K8S
-$kubectl get deployment ${name} # Ready 1/1
+${kubectl} get deployment ${name} # Ready 1/1
 
-$kubectl delete ingress.extensions/${name} \
-  || $kubectl get ingress.extensions
+${kubectl} delete ingress.extensions/${name} \
+  || ${kubectl} get ingress.extensions
 
-    cat<<EOF | $kubectl apply -f -
+    cat<<EOF | ${kubectl} apply -f -
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
@@ -228,7 +228,7 @@ ping -c 1 ${host} && curl -kLi "${url}"
 #| Server: nginx/1.15.10
 #| [{"id":"urn:dev:ops:my-lamp-1234"
 
-$kubectl delete ingress.extensions/${name}
+${kubectl} delete ingress.extensions/${name}
 ```
 
 For multiple services it's same just update, run again but replace:
@@ -252,12 +252,11 @@ From Dockerfile to cluster:
 export PATH="${PATH}:/snap/bin"
 
 
-sudo usermod -a -G docker ${USER} && sudo su -l ${USER}
-sudo usermod -a -G microk8s ${USER} && sudo su -l ${USER}
-
 git clone --depth 1 https://github.com/rzr/iotjs-express && cd iotjs-express
 
-make -C extra/tools/kube delete setup # v1.15.4
+sudo systemctl stop apt-daily.timer
+make -C extra/tools/kube delete setup user # v1.15.4
+make -C extra/tools/kube user && sudo su -l ${USER} # If needed
 make -C extra/tools/kube start status
 make -C extra/tools/kube status client
 #| curl -kLi http://iotjs-express.localhost/
@@ -281,14 +280,16 @@ domain="${HOSTNAME}.local"
 make -C extra/tools/kube status domain="${domain}" ingress host host status client # OK
 ```
 
+* TODO: Client should wait ingress container ("ContainerCreating", "Running")
+
 
 ### MICROK8S: HTTPS ###
 
 Work In progress:
 
 ```sh
-domain="example.tld.localhost" # TODO: replace with user one
-email="$USER@$domain" # TODO: replace with user one
+domain="example.tld.localhost" # TODO: replace with user's one
+email="$USER@$domain" # TODO: replace with user's one
 #
 name=iotjs-express
 spec_url=https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/${name}.yml
@@ -299,22 +300,22 @@ export PATH="/snap/bin:${PATH}"
 
 sudo microk8s.reset # Will erase all env
 
-$kubectl get all
-$kubectl get all --all-namespaces
-$kubectl delete all
-$kubectl delete namespace cert-manager
-# $kubectl delete apiservice --all
+${kubectl} get all
+${kubectl} get all --all-namespaces
+${kubectl} delete all
+${kubectl} delete namespace cert-manager
+# ${kubectl} delete apiservice --all
 sudo reboot
 
 microk8s.enable dns
 microk8s.enable ingress
 
-$kubectl apply -f "${spec_url}"
+${kubectl} apply -f "${spec_url}"
 
 ping -c 1 ${host} # Should resolve to public ip
 
-$kubectl delete ingress.networking.k8s.io/${name}
-cat<<EOF | $kubectl apply -f -
+${kubectl} delete ingress.networking.k8s.io/${name}
+cat<<EOF | ${kubectl} apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -328,24 +329,24 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
-$kubectl get ingress.networking.k8s.io/${name} # ADDRESS
+${kubectl} get ingress.networking.k8s.io/${name} # ADDRESS
 curl -ikL http://${host}/ # OK
 
-$kubectl get all # ContainerCreating , then Running
+${kubectl} get all # ContainerCreating , then Running
 
 ping -c 1 ${domain} # TODO
 
 # Install Cert Manager for LetsEncrypt
-$kubectl create namespace cert-manager
-$kubectl label namespace cert-manager certmanager.k8s.io/disable-validation=true --overwrite
-$kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v0.9.1/cert-manager.yaml
-$kubectl get pods --namespace cert-manager 
+${kubectl} create namespace cert-manager
+${kubectl} label namespace cert-manager certmanager.k8s.io/disable-validation=true --overwrite
+${kubectl} apply -f https://github.com/jetstack/cert-manager/releases/download/v0.9.1/cert-manager.yaml
+${kubectl} get pods --namespace cert-manager 
 
-# Wait: Expected Status: ContainerCreating, Running
+# Wait: Expected Status: ContainerCreating, Running (cainjector, webhook...)
 
 # Create staging https
-$kubectl delete clusterissuer letsencrypt-staging # ErrRegisterACMEAccount
-cat<<EOF | $kubectl apply -f -
+${kubectl} delete clusterissuer letsencrypt-staging # ErrRegisterACMEAccount
+cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
 metadata:
@@ -361,10 +362,10 @@ spec:
         ingress:
           class: nginx
 EOF
-$kubectl describe clusterissuer letsencrypt-staging # ACMEAccountRegistered
+${kubectl} describe clusterissuer letsencrypt-staging # ACMEAccountRegistered
 
 
-$kubectl delete certificate ${name}
+${kubectl} delete certificate ${name}
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: Certificate
@@ -373,26 +374,26 @@ metadata:
 spec:
   secretName: ${name}-crt
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt-prod
     kind: ClusterIssuer
     namespace: cert-manager
   commonName: ${domain}
   dnsNames:
   - ${name}.${domain}
 EOF
-$kubectl describe certificate ${name} # OrderCreated, wait CertIssued
-$kubectl get certificate # TODO READY
+${kubectl} describe certificate ${name} # OrderCreated, wait CertIssued
+${kubectl} get certificate # TODO READY
 
-$kubectl logs -n cert-manager deploy/cert-manager -f
+${kubectl} logs -n cert-manager deploy/cert-manager -f
 #| I0903 16:48:26.160021       1 logger.go:58] Calling FinalizeOrder
 #| I0903 16:48:27.029928       1 logger.go:43] Calling GetOrder
 #| I0903 16:48:27.536371       1 conditions.go:143] Found status change for Certificate "iotjs-express" condition "Ready": "False" -> "True"; setting lastTransitionTime to 2019-09-03 16:48:27.536364705 +0000 UTC m=+780.621478774
 
 
-$kubectl get all
+${kubectl} get all
 
-$kubectl delete ingress.networking.k8s.io/${name}
-cat<<EOF | $kubectl apply -f -
+${kubectl} delete ingress.networking.k8s.io/${name}
+cat<<EOF | ${kubectl} apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -412,10 +413,10 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
-$kubectl describe ingress.networking.k8s.io/${name} # TLS
+${kubectl} describe ingress.networking.k8s.io/${name} # TLS
 #|   Normal  CreateCertificate  2s    cert-manager  Successfully created Certificate "letsencrypt-staging"
 
-$kubectl get all
+${kubectl} get all
 
 curl -iL http://${host}/ # OK
 #| HTTP/1.1 308 Permanent Redirect
@@ -425,7 +426,7 @@ curl -ikL https://${host}/ # OK
 curl -i https://${host}/ # OK
 #| curl: (60) SSL certificate problem: unable to get local issuer certificate
 
-$kubectl delete clusterissuer.certmanager.k8s.io/letsencrypt-prod
+${kubectl} delete clusterissuer.certmanager.k8s.io/letsencrypt-prod
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: ClusterIssuer
@@ -443,12 +444,12 @@ spec:
         ingress:
           class: nginx
 EOF
-$kubectl describe clusterissuer.certmanager.k8s.io/letsencrypt-prod
+${kubectl} describe clusterissuer.certmanager.k8s.io/letsencrypt-prod
 
-$kubectl get secret 
-# $kubectl describe secret letsencrypt-prod
+${kubectl} get secret 
+# ${kubectl} describe secret letsencrypt-prod
 
-$kubectl delete certificate.certmanager.k8s.io/${name}
+${kubectl} delete certificate.certmanager.k8s.io/${name}
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
 kind: Certificate
@@ -465,21 +466,21 @@ spec:
   - ${name}.${domain}
 EOF
 
-$kubectl get certificate ${name} # wait True
+${kubectl} get certificate ${name} # wait True
 #| iotjs-express   True    iotjs-express-crt   69s
 
-$kubectl describe certificate ${name}
+${kubectl} describe certificate ${name}
 #|  Message:               Certificate is up to date and has not expired
 
-$kubectl describe challenges
+${kubectl} describe challenges
 
-$kubectl logs -n cert-manager deploy/cert-manager -f
-# $kubectl log -n cert-manager  pod/cert-manager-*
+${kubectl} logs -n cert-manager deploy/cert-manager -f
+# ${kubectl} log -n cert-manager  pod/cert-manager-*
 
-$kubectl get ing
+${kubectl} get ing
 
-$kubectl delete ingress.networking.k8s.io/${name}
-cat<<EOF | $kubectl apply -f -
+${kubectl} delete ingress.networking.k8s.io/${name}
+cat<<EOF | ${kubectl} apply -f -
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -499,16 +500,16 @@ spec:
           serviceName: ${name}
           servicePort: ${port}
 EOF
-$kubectl describe ingress.networking.k8s.io/${name}
+${kubectl} describe ingress.networking.k8s.io/${name}
 
 #     nginx.ingress.kubernetes.io/rewrite-target: /
 
 
-$kubectl describe ingress.networking.k8s.io/${name}
+${kubectl} describe ingress.networking.k8s.io/${name}
 
 curl -i https://${host}/ 
 
-curl -vLi  -H "Host: $host" https://localhost
+curl -vLi  -H "Host: ${host}" https://localhost
 #| * TLSv1.2 (OUT), TLS alert, unknown CA (560):
 #| * SSL certificate problem: unable to get local issuer certificate
 
@@ -518,37 +519,35 @@ openssl s_client -connect $host:443 -showcerts
 #| (...)
 
 
-$kubectl get events
+${kubectl} get events
 #| (...)
 #| 52m         Normal    GenerateSelfSigned    certificate/iotjs-express   Generated temporary self signed certificate
 #| (...)
 
-$kubectl get challenges --all-namespaces
+${kubectl} get challenges --all-namespaces
 #| No resources found.
 
-$kubectl get order
+${kubectl} get order
 #| iotjs-express-786239982   pending   5m45s
 
-$kubectl describe order
+${kubectl} describe order
 #|  Warning  NoMatchingSolver  47s   cert-manager  Failed to create challenge for domain "example.tld": no configured challenge solvers can be used for this challenge
 
-$kubectl get certificates 
+${kubectl} get certificates 
 #| NAME            READY   SECRET              AGE
 #| iotjs-express   False   iotjs-express-tls   7m6s
 
-$kubectl describe certificates 
+${kubectl} describe certificates 
 #| Message:               Certificate issuance in progress. Temporary certificate issued.
 
-$kubectl log -n cert-manager  pod/cert-manager-78d45b9d8-m8rst
+${kubectl} log -n cert-manager  pod/cert-manager-78d45b9d8-m8rst
 
 
 curl -i https://${host}/ #
 
-$kubectl get events
+${kubectl} get events
 
-$kubectl describe challenges
-
-
+${kubectl} describe challenges
 ```
 
 Websites prove their identity via certificates. Firefox does not trust this site because it uses a certificate that is not valid for iotjs-express.example.tld. The certificate is only valid for ingress.local.
@@ -575,17 +574,17 @@ spec:
   - "*.${domain}"
 EOF
 
-$kubectl describe certificate ${domain}
+${kubectl} describe certificate ${domain}
 
 #| Status:                False
 #| Type:                  Ready
 
-$kubectl get order
+${kubectl} get order
 #| example.tld-324294416              pending   119s
 
-$kubectl get clusterissuer.certmanager.k8s.io/letsencrypt-prod
+${kubectl} get clusterissuer.certmanager.k8s.io/letsencrypt-prod
 
-$kubectl logs -n cert-manager deploy/cert-manager -f
+${kubectl} logs -n cert-manager deploy/cert-manager -f
 #| I0903 14:09:13.202698       1 logger.go:93] Calling HTTP01ChallengeResponse
 #| I0903 14:09:13.203411       1 logger.go:73] Calling GetAuthorization
 Warning  Failed     50s   cert-manager  Accepting challenge authorization failed: acme: authorization for identifier example.tld.teuz.eu is invalid
@@ -599,7 +598,6 @@ Resources:
 * <https://certbot.eff.org/lets-encrypt/debianbuster-other>
 * <https://docs.cert-manager.io/en/latest/reference/orders.html#debugging-order-resources>
 * <https://github.com/jetstack/cert-manager/issues/1399>
-
 
 
 ### MICROK8S TROUBLESHOOT: ###
@@ -648,7 +646,7 @@ unpacking docker.io/rzr/iotjs-express:v0.0.11-3-ga399167 (sha256:22a3cda14fb4d35
 
 ```sh
 Warning  FailedScheduling  <unknown>            default-scheduler  0/1 nodes are available: 1 node(s) had taints that the pod didn't tolerate.
-time $kubectl describe pod/iotjs-express-55ffd7c4d8-65qs2
+time ${kubectl} describe pod/iotjs-express-55ffd7c4d8-65qs2
 
 ```
 
@@ -693,14 +691,17 @@ microk8s.kubectl logs  $pod  --namespace ingress | less
 # I1011 08:21:06.699118      11 main.go:158] Error during shutdown: signal: illegal instruction (core dumped)
 # I1011 08:21:06.699598      11 main.go:162] Handled quit, awaiting Pod deletion
 
+grep --color sse /proc/cpuinfo  # sse sse2 
 dmesg
 # [  839.958430] traps: nginx[15621] trap invalid opcode ip:7fbe63ac0cf2 sp:7ffff82c1ff0 error:0 in libluajit-5.1.so.2.1.0[7fbe63ac0000+73000]
-grep --color  sse4_2  /proc/cpuinfo 
+
 ```
 
 * <https://github.com/kubernetes/ingress-nginx/issues/4311>
 * <https://github.com/openresty/luajit2/pull/75> (Open)
-* <https://en.wikipedia.org/wiki/SSE4>
+* <https://github.com/amazeeio/lagoon/issues/649>
+* <https://en.wikipedia.org/wiki/SSE4#SSE4.2> ~2008
+* <https://software.intel.com/en-us/articles/schema-validation-with-intel-streaming-simd-extensions-4-intel-sse4/>
 
 Workaround:
 
@@ -761,16 +762,16 @@ sudo snap remove microk8s
 sudo systemctl restart k3s.service
 sudo systemctl status k3s.service
 
-$kubectl get nodes
+${kubectl} get nodes
 #| ...   Ready    master   51s   v1.14.4-k3s.1
 
-$kubectl run "${project}" --image="${image}"
+${kubectl} run "${project}" --image="${image}"
 
-pod=$($kubectl get all --all-namespaces \
+pod=$(${kubectl} get all --all-namespaces \
   | grep -o "pod/${project}.*" | cut -d/ -f2 | awk '{ print $1}' \
   || echo failure) && echo pod="$pod"
-$kubectl describe pod "$pod"  | grep 'Status:             Running' 
-ip=$($kubectl describe pod "$pod" | grep 'IP:' | awk '{ print $2 }') && echo "ip=${ip}"
+${kubectl} describe pod "$pod"  | grep 'Status:             Running' 
+ip=$(${kubectl} describe pod "$pod" | grep 'IP:' | awk '{ print $2 }') && echo "ip=${ip}"
 
 curl http://$ip:8888
 #| [{"name":"My Lamp"," ...
@@ -818,6 +819,11 @@ https://social.samsunginter.net/@rzr/102468318322846331#
 ## TODO ##
 
 * <https://en.wikipedia.org/wiki/Function_as_a_service>
+
+
+## MISC ##
+
+* https://github.com/kubernetes/kubernetes/issues/19317
 
 
 ## RESOURCES ##
