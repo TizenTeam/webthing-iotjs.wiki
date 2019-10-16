@@ -712,7 +712,6 @@ sudo snap info microk8s
 ```
 
 
-
 ### MICROK8S: ISTEO (TODO) ###
 
 ```sh
@@ -815,10 +814,32 @@ https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsungi
 https://social.samsunginter.net/@rzr/102468318322846331#
 "#kubernetes")
 
-
-## TODO ##
+## FASS: ##
 
 * <https://en.wikipedia.org/wiki/Function_as_a_service>
+
+
+* <http://www.jsonstore.io/84382ea020cdf924ee3a030ba2182d91c7ed89ad130385b33bba52f99a04fd23>
+
+Example: making a proxy using HTTP API.
+
+```sh
+url="https://rzr.o6s.io/iotjs-express"
+json_url="http://www.jsonstore.io/84382ea020cdf924ee3a030ba2182d91c7ed89ad130385b33bba52f99a04fd23"
+hostname="www.jsonstore.io"
+path="/84382ea020cdf924ee3a030ba2182d91c7ed89ad130385b33bba52f99a04fd23"
+port="80"
+
+echo "{ \"date\": \"$(LANG=C date -u)\"} " | curl -H "Content-Type: application/json" -X POST -d@- "$json_url"
+#| {"ok":true}
+
+curl "$json_url"
+#| {"result":{"date":"Wed 16 Oct 2019 02:26:49 PM UTC"},
+
+echo "{ \"hostname\": \"$hostname\", \"port\": $port , \"path\":\"$path\" }" \
+  | curl -H "Content-Type: application/json" -X POST -d @- "$url"
+#| {"result":{"date":"Wed 16 Oct 2019 02:26:49 PM UTC"},
+```
 
 
 ## MISC ##
