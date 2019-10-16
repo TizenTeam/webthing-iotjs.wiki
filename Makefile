@@ -31,3 +31,5 @@ open:
 build:
 	sync
 
+docker: docker-compose.yml
+	docker-compose up
