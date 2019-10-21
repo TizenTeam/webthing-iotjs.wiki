@@ -21,6 +21,7 @@ Note that MicroK8s was designed to build a single node cluster (WIP for multinod
 
 ```sh
 project="webthing-iotjs"
+name="$project"
 org="rzrfreefr"
 image="${org}/${project}:latest"
 kubectl=microk8s.kubectl
@@ -41,7 +42,7 @@ microk8s.enable dns # Will restart kubelet
 
 ${kubectl} run "${project}" --image="${image}"
 
-${kubectl} describe deployment/$name
+${kubectl} describe deployment/${name}
 
 # Wait running pod
 time ${kubectl} get all --all-namespaces | grep "pod/$name"  | grep ' Running ' \
@@ -556,7 +557,7 @@ Error code: MOZILLA_PKIX_ERROR_SELF_SIGNED_CERT
 
 
 ```sh
-kubectl  delete  clusterissuer/letsencrypt-staging # Type: Ready
+kubectl delete clusterissuer/letsencrypt-staging # Type: Ready
  
 cat<<EOF | ${kubectl} apply -f -
 apiVersion: certmanager.k8s.io/v1alpha1
@@ -802,8 +803,6 @@ Or try the webthing-go version as explained at:
 * <https://github.com/rzr/webthing-go/tree/master/docs>
 
 
-
-
 ## KUBERNETES/ KADMIN ##
 
 Kadmin is the tool for multi node clustering
@@ -814,14 +813,14 @@ https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsungi
 https://social.samsunginter.net/@rzr/102468318322846331#
 "#kubernetes")
 
-## FASS: ##
+
+## FAAS: ##
 
 * <https://en.wikipedia.org/wiki/Function_as_a_service>
 
-
 * <http://www.jsonstore.io/84382ea020cdf924ee3a030ba2182d91c7ed89ad130385b33bba52f99a04fd23>
 
-Example: making a proxy using HTTP API.
+Example: making a proxy using HTTP client API (on node runtime).
 
 ```sh
 url="https://rzr.o6s.io/iotjs-express"
@@ -840,6 +839,9 @@ echo "{ \"hostname\": \"$hostname\", \"port\": $port , \"path\":\"$path\" }" \
   | curl -H "Content-Type: application/json" -X POST -d @- "$url"
 #| {"result":{"date":"Wed 16 Oct 2019 02:26:49 PM UTC"},
 ```
+
+* <https://github.com/openfaas/openfaas-cloud/pull/523#> (Merged)
+* <https://system.o6s.io/dashboard/rzr>
 
 
 ## MISC ##
