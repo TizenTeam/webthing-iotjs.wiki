@@ -42,7 +42,7 @@ microk8s.enable dns # Will restart kubelet
 
 ${kubectl} run "${project}" --image="${image}"
 
-${kubectl} describe deployment/${name}
+${kubectl} describe "deployment/${name}"
 
 # Wait running pod
 time ${kubectl} get all --all-namespaces | grep "pod/$name"  | grep ' Running ' \
@@ -840,16 +840,79 @@ echo "{ \"hostname\": \"$hostname\", \"port\": $port , \"path\":\"$path\" }" \
 #| {"result":{"date":"Wed 16 Oct 2019 02:26:49 PM UTC"},
 ```
 
+Other simpler example:
+
+```sh
+echo '{ "hostname": "ifconfig.io", "port": 80 , "path":"/all.json" }' \
+      | time curl -H "Content-Type: application/json" -X POST -d @- \
+      https://rzr.o6s.io/iotjs-express
+#| 
+```
+
+* <https://rzr.o6s.io/iotjs-express>
 * <https://github.com/openfaas/openfaas-cloud/pull/523#> (Merged)
 * <https://system.o6s.io/dashboard/rzr>
+* <https://github.com/bluzi/jsonstore>
 
 
-## MISC ##
+## OPENSHIFT: ##
+
+Just create application from repo, 
+
+Adminstrator / Create Project : 
+"webthing-iotjs"
+
+Developer / Topology / From Git / URL: http://github.com/rzr/webthing-iotjs
+/ Builder / Node / 10 / (default) / Create
+
+Then adjust port in menu:
+
+Administrator / Networking/ Service / webthing-iotjs/ YAML:
+
+
+```yaml
+spec:
+  ports:
+    - name: 8080-tcp
+      protocol: TCP
+      port: 8888
+      targetPort: 8888
+```
+
+
+Developer / Topology / webthing-iotjs / Route / URL
+
+* <https://console-openshift-console.apps.us-west-1.starter.openshift-online.com/k8s/ns/iotjs-express/services/iotjs-express/yaml>
+* <https://console-openshift-console.apps.us-west-1.starter.openshift-online.com/k8s/ns/iotjs-express/services/iotjs-express/yaml>
+* <http://iotjs-express-iotjs-express.apps.us-west-1.starter.openshift-online.com/>
+
+
+## VAGRANT: ##
+
+```sh
+vagrant init hashicorp/bionic64 || vagrant init .
+time vagrant up --provision
+
+make client/demo
+vagrant ssh iotjs -h
+
+vagrant ssh -- "sudo killall iotjs"
+
+vagrant halt
+pidof VBoxHeadless # none
+cat .vagrant/machines/default/virtualbox
+du -hsc "$HOME/VirtualBox VMs/iotjs-express_default_"*"_"*/ # 2.5GB
+vagrant destroy -f
+sudo killall VBoxHeadless
+```
+
+
+## MISC: ##
 
 * https://github.com/kubernetes/kubernetes/issues/19317
 
 
-## RESOURCES ##
+## RESOURCES: ##
 
 * <https://cheatsheet.dennyzhang.com/cheatsheet-kubernetes-a4>
 
