@@ -50,7 +50,8 @@ Stopping webthingnode_web_1 ... done
 ## WINDOWS ##
 
 * Use docker on windows or try WSL:
-  * <https://docs.microsoft.com/en-us/windows/wsl/install-win10>
+  * <https://docs.microsoft.com/en-us/windows/wsl/install-win10> 
+  * <https://www.npmjs.com/package/shx>
 
 
 ## ADAPTER ##
