@@ -802,6 +802,55 @@ Or try the webthing-go version as explained at:
 * <https://github.com/rzr/webthing-go/blob/master/docs/kube.md>
 * <https://github.com/rzr/webthing-go/tree/master/docs>
 
+```sh
+name=iotjs-express
+url="https://raw.githubusercontent.com/rzr/${name}/master/extra/tools/kube/${name}.yml"
+
+sudo snap remove kubeadm ||: 
+
+dpkg -s minikube | grep 'Version: ' | cut -d' ' -f2
+#| 1.5.0~beta.0
+
+minikube version
+#| minikube version: v1.5.0-beta.0
+#| commit: c2a0ac0147abdb457dba3e3c454829ab1959b490
+
+time minikube start || minikube logs --alsologtostderr
+#| 🎉  minikube 1.5.1 is available! Download it: https://github.com/kubernetes/minikube/releases/tag/v1.5.1
+
+#| (...)
+#|     > minikube-v1.5.0-beta.0.iso: 124.25 MiB / 143.77 MiB  86.43% 9.20 MiB p/s 
+#| (...)
+#| 🔥  Creating virtualbox VM (CPUs=2, Memory=2000MB, Disk=20000MB) ...
+#| (...)
+#| 💾  Downloading kubelet v1.16.1
+#| 💾  Downloading kubeadm v1.16.1
+#| (...)
+# 🏄  Done! kubectl is now configured to use "minikube"
+
+kubectl=kubectl
+kubectl version || kubectl="sudo kubectl" # Maybe you'd better check your env
+
+$kubectl version
+#| Client Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.2", GitCommit:"c97fe5036ef3df2967d086711e6c0c405941e14b", GitTreeState:"clean", BuildDate:"2019-10-17T17:16:09Z", GoVersion:"go1.12.10", Compiler:"gc", Platform:"linux/amd64"}
+#| Server Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.1", GitCommit:"d647ddbd755faf07169599a625faf302ffc34458", GitTreeState:"clean", BuildDate:"2019-10-02T16:51:36Z", GoVersion:"go1.12.10", Compiler:"gc", Platform:"linux/amd64"}
+
+time $kubectl apply -f "${url}"
+#| deployment.apps/iotjs-express created
+#| service/iotjs-express created
+
+$kubectl get services
+#| iotjs-express   NodePort    10.111.152.126   <none>        8080:30253/TCP   35s
+
+minikube service ${name} --url
+#| http://192.168.99.105:30253
+
+time minikube service ${name} # {}
+
+# Try
+# http://192.168.99.105:30253/.well-known/security.txt
+```
+
 
 ## KUBERNETES/ KADMIN ##
 
@@ -812,6 +861,10 @@ https://cf.mastohost.com/v1/AUTH_91eb37814936490c95da7b85993cc2ff/socialsamsungi
 )](
 https://social.samsunginter.net/@rzr/102468318322846331#
 "#kubernetes")
+
+```sh
+
+```
 
 
 ## FAAS: ##
@@ -906,10 +959,15 @@ vagrant destroy -f
 sudo killall VBoxHeadless
 ```
 
+## KUBEEDGE (TODO): ##
+
+* <https://docs.kubeedge.io/en/latest/>
+* <https://github.com/kubeedge/kubeedge/blob/master/docs/modules/edge/devicetwin.md>
+
 
 ## MISC: ##
 
-* https://github.com/kubernetes/kubernetes/issues/19317
+* <https://github.com/kubernetes/kubernetes/issues/19317> (Closed)
 
 
 ## RESOURCES: ##
