@@ -60,11 +60,17 @@ to enable all features in full profile
 </a>
 )
 
-The snapshot package can be installed from community repo:
+Install deb using script:
+```sh
+curl https://raw.githubusercontent.com/rzr/iotjs-express/master/extra/tools/iotjs/setup.sh | bash -x -e
+```
+
+Alternatively, the snapshot package can be installed from community repo:
 
 * <https://software.opensuse.org//download.html?project=home%3Arzrfreefr%3Asnapshot&package=iotjs>
 * <https://build.opensuse.org/package/show/home:rzrfreefr:snapshot/iotjs>
 * <http://download.opensuse.org/repositories/home:/rzrfreefr:/snapshot/Debian_9.0/>
+
 
 To avoid rebuilding let's add a third party source and install snapshot package
 (that would eventually "downgrade" iotjs to unreleased version):
