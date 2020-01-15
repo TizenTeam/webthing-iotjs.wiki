@@ -849,6 +849,10 @@ time minikube service ${name} # {}
 
 # Try
 # http://192.168.99.105:30253/.well-known/security.txt
+
+minikube stop
+    
+minikube delete
 ```
 
 
@@ -863,6 +867,14 @@ https://social.samsunginter.net/@rzr/102468318322846331#
 "#kubernetes")
 
 ```sh
+minikube stop
+minikube delete
+sudo apt-get remove minikube 
+sudo apt-get remove kubeadm
+sudo apt-get remove kubectl
+
+sudo /usr/bin/keadm init
+
 
 ```
 
@@ -964,6 +976,38 @@ sudo killall VBoxHeadless
 * <https://docs.kubeedge.io/en/latest/>
 * <https://github.com/kubeedge/kubeedge/blob/master/docs/modules/edge/devicetwin.md>
 
+```sh
+dpkg -s kubeedge | grep Version: 
+#| Version: 0.0.0+v1.1.0+beta.0+176+g4a75b7c2-0~rzr0+v1.1.0+beta.0+184+g432f6fea
+
+dpkg -L kubeedge
+
+sudo apt-get install kubeadm
+
+
+/usr/bin/keadm version
+#| version: version.Info{Major:"1", Minor:"1+", GitVersion:"v1.1.0-beta.0.185+bcc89d618aa98e", GitCommit:"bcc89d618aa98e21349d48cc0bf5ea8964d46c0a", GitTreeState:"clean", BuildDate:"2019-10-30T18:47:16Z", GoVersion:"go1.12.12", Compiler:"gc", Platform:"linux/amd64"}
+
+/usr/bin/keadm reset
+#| sh: 1: kubeadm: not found
+
+sudo apt-get update && sudo apt-get install -y apt-transport-https curl
+curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+echo 'deb https://apt.kubernetes.io/ kubernetes-xenial main' | sudo tee /etc/apt/sources.list.d/kubernetes.list
+sudo apt-get update
+sudo apt-get install -y kubelet kubeadm kubectl
+sudo apt-mark hold kubelet kubeadm kubectl
+sudo /usr/bin/keadm init
+
+sudo keadm init
+
+# TODO
+sudo ./certgen.sh genCertAndKey edge
+kubectl create -f devices_v1alpha1_devicemodel.yaml
+kubectl create -f devices_v1alpha1_device.yaml
+```
+
+* <https://github.com/docker/for-linux/issues/832>
 
 ## MISC: ##
 
