@@ -26,6 +26,7 @@ So to recap, MCUs can serve WebThings API for Mozilla [[Gateway]] either in nati
 or using script runtime ([[IotJs]], uPython, enventually Lua too?)
 but [[Gateway]] is too resource consuming for that.
 
+
 ### MORE WITH IOTJS ###
 
 Alternatively check other non-arduino frameworks for [[MCU]] supporting [[IotJs]].
@@ -44,7 +45,6 @@ A moisture [[sensor]] is just plugged on analog pin
 (and +5v GND, the digital pin was not used here,
 but it can be used for other boards without analog like RaspberryPi 
 and use potentiometer as "hardware threshold").
-
 
 
 ## ESP8266: RGB LAMP ##
@@ -73,7 +73,6 @@ Watch video for more:
 [![webthing-esp8266-webapp-20180602rzr](https://i.vimeocdn.com/video/704744529.jpg)](https://www.slideshare.net/SamsungOSG/the-complex-iot-equation-and-floss-solutions-101449596/10 "webthing-esp8266-webapp-20180602rzr Demo video")
 
 
-
 ## ARDUINO: LEVELSENSOR ##
 
 Note: [[IotJs]] is not used here, only [[Arduino]] API.
@@ -87,8 +86,9 @@ it was used to monitor the moisture of the ground of a plant, or any analogic se
 To rebuild, just use GNU make: 
 
 ```sh
-git clone https://github.com/mozilla-iot/webthing-arduino ; cd webthing-arduino
+git clone --depth 1 --recursive https://github.com/mozilla-iot/webthing-arduino ; cd webthing-arduino
 make
+make -C examples/LevelSensor upload monitor
 ```
 
 for reference a docker file has been upstreamed:
